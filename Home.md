@@ -6,17 +6,15 @@ Welcome to the rose wiki!
 
 Problem when running ./build
 
-'''
-checking for glibtool...
-+ /usr/bin/libtoolize --force --copy --ltdl --automake
-libtoolize: `COPYING.LIB' not found in `/usr/share/libtool/libltdl'
-libtool error: you may need to install libtool development package
-'''
 
+    checking for glibtool...
+    + /usr/bin/libtoolize --force --copy --ltdl --automake
+    libtoolize: `COPYING.LIB' not found in `/usr/share/libtool/libltdl'
+    libtool error: you may need to install libtool development package
 
 Solution: 
 
-sudo yum install libtool-ltdl-devel
+    sudo yum install libtool-ltdl-devel
 
 # How to decide the number of processes to build ROSE
 
