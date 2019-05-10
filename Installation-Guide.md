@@ -1,21 +1,28 @@
-# **Description**
+# Description
 
 How to install ROSE from source code.
 
 # Downloading ROSE
 
-ROSE is distributed under a [**modified BSD license**](http://rosecompiler.org/ROSE_HTML_Reference/group__license.html). The ROSE team at Lawrence Livermore National Laboratory makes two kinds of public source releases both as Git repositories.
-
-* **Development Branch (recommended)**: The development "Level-1" releases occur on the "master" branch of [http://rosecompiler.org/ROSE_HTML_Reference/group__license.html](http://rosecompiler.org/ROSE_HTML_Reference/group__license.html). These releases undergo a limited amount of testing and are intended for those users that require the latest bleeding edge versions and aren't afraid to get their hands dirty in source code. The "limited" testing includes running more than 50,000 tests on numerous operating systems and backend compilers for approximately three hours.
-* **Release Candidate**: Once every few weeks the development release goes through a more extensive testing process and a "Level-2" release is pushed to the "master" branch of [https://github.com/rose-compiler/rose-develop](https://github.com/rose-compiler/rose-develop) if all tests pass. In general, bug fixes are not backported from the Level-1 release to Level-2.
-ROSE can be downloaded with standard Git commands. Do not use Github's "Download ZIP" button since this strips necessary version information from the ZIP archive.
+ROSE is distributed under a [**modified BSD license**](http://rosecompiler.org/ROSE_HTML_Reference/group__license.html). The ROSE team at Lawrence Livermore National Laboratory makes both the development and release branches available through GitHub.
 
 ROSE can be downloaded with standard Git commands. _Do not use Github's "Download ZIP" button since this strips necessary version information from the ZIP archive_.
 
-~~~~
-git clone https://github.com/rose-compiler/rose-develop rose
-cd rose
-~~~~
+## Release Branch (recommended)
+
+Once every few weeks the development branch goes through extensive testing process. If successful a release is pushed to the ["release" branch](https://github.com/rose-compiler/rose) on GitHub.
+
+```
+git clone -b release https://github.com/rose-compiler/rose
+```
+
+## Development Branch
+
+This [branch](https://github.com/rose-compiler/rose/tree/develop) undergo a limited amount of testing and is intended for those users that require the latest bleeding edge versions and aren't afraid to get their hands dirty in source code. The "limited" testing includes running more than 50,000 tests on numerous operating systems and backend compilers for approximately three hours.
+
+```
+git clone -b develop https://github.com/rose-compiler/rose
+```
 
 # Hardware requirements
 
@@ -93,29 +100,29 @@ The following command lines are usually used to install rose on RedHat 7 systems
 JAVA_PATH=/nfs/casc/overture/ROSE/opt/rhel7/x86_64/java/jdk/1.8.0_131
 BOOST_ROOT=/nfs/casc/overture/ROSE/opt/rhel7/x86_64/boost/1_60_0/gcc/4.9.3
 export LD_LIBRARY_PATH="$BOOST_ROOT/lib:$LD_LIBRARY_PATH"
-git clone https://github.com/rose-compiler/rose-develop
-cd rose-develop
+git clone https://github.com/rose-compiler/rose
+cd rose
 ./build
 cd ..
 mkdir buildrose 
 cd buildrose
-../rose-develop/configure --prefix=$HOME/my-rose-installation --enable-languages=c,c++ --with-boost=$BOOST_ROOT --with-java=$JAVA_PATH
+../rose/configure --prefix=$HOME/my-rose-installation --enable-languages=c,c++ --enable-edg_version=5.0 --with-boost=$BOOST_ROOT --with-java=$JAVA_PATH
 make rose-core -j32
 make install-core -j32
 ```
 
-The following command lines show how to install rose-develop on Ubuntu 18.04 systems:
+The following command lines show how to install on Ubuntu 18.04 systems:
 
 ```son
 sudo apt-get update
 sudo apt-get install git wget build-essential libtool flex bison python3-dev unzip perl-doc doxygen texlive libboost-all-dev gdb gcc g++ gfortran autoconf automake libxml2-dev libdwarf-dev graphviz openjdk-8-jdk-headless openjdk-8-jre-headless
-git clone https://github.com/rose-compiler/rose-develop
-cd rose-develop/
+git clone https://github.com/rose-compiler/rose
+cd rose/
 ./build
 cd ..
 mkdir buildrose
 cd buildrose/
-../rose-develop/configure --prefix=/home/demo/opt/rose-inst --enable-edg_version=4.12 --with-boost-libdir=/usr/lib/x86_64-linux-gnu --with-boost=/usr
+../rose/configure --prefix=/home/demo/opt/rose-inst --enable-edg_version=5.0 --with-boost-libdir=/usr/lib/x86_64-linux-gnu --with-boost=/usr
 make rose-core -j4
 make install-core -j4
 ```
