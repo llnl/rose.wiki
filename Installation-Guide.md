@@ -2,11 +2,6 @@
 
 How to install ROSE from source code.
 
-
-# Virtual Machine Images
-
-If you don't want to install ROSE from scratch, you can try to use the virtual machine image with ROSE installed. See more at [https://en.wikibooks.org/wiki/ROSE_Compiler_Framework/Virtual_Machine_Image](https://en.wikibooks.org/wiki/ROSE_Compiler_Framework/Virtual_Machine_Image)
-
 # Downloading ROSE
 
 ROSE is distributed under a [**modified BSD license**](http://rosecompiler.org/ROSE_HTML_Reference/group__license.html). The ROSE team at Lawrence Livermore National Laboratory makes two kinds of public source releases both as Git repositories.
