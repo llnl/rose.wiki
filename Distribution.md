@@ -1,0 +1,22 @@
+ROSE is distributed under a [**modified BSD license**](http://rosecompiler.org/ROSE_HTML_Reference/group__license.html).
+
+# Source code on GitHub
+
+The ROSE team at Lawrence Livermore National Laboratory makes both the development and release branches available through GitHub.
+ROSE can be downloaded with standard Git commands. _Do not use Github's "Download ZIP" button since this strips necessary version information from the ZIP archive_.
+
+## Release Branch (recommended)
+
+Once every few weeks the development branch goes through extensive testing process. If successful a release is pushed to the ["release" branch](https://github.com/rose-compiler/rose) on GitHub.
+
+```
+git clone -b release https://github.com/rose-compiler/rose
+```
+
+## Development Branch
+
+This [branch](https://github.com/rose-compiler/rose/tree/develop) undergo a limited amount of testing and is intended for those users that require the latest bleeding edge versions and aren't afraid to get their hands dirty in source code. The "limited" testing includes running more than 50,000 tests on numerous operating systems and backend compilers for approximately three hours.
+
+```
+git clone -b develop https://github.com/rose-compiler/rose
+```
