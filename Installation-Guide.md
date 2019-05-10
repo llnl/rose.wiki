@@ -1,4 +1,9 @@
-Other pages will tell you more about how ROSE is [distributed](https://github.com/rose-compiler/rose/wiki/Distribution) and the [requirements](https://github.com/rose-compiler/rose/wiki/Requirements) to compile and utilize ROSE.
+This page focuses on the configuration and compilation process for ROSE Compiler.
+Other pages will tell you more about how ROSE is [distributed](https://github.com/rose-compiler/rose/wiki/Distribution) and the [requirements](https://github.com/rose-compiler/rose/wiki/Requirements) to compile and utilize ROSE. If you encounter an issue, you might find a solution on the [troubleshooting page](https://github.com/rose-compiler/rose/wiki/Troubleshooting).
+
+We provide system specific step-by-step instructions for:
+ * [Ubuntu](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-Ubuntu)
+ * [CentOS](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-CentOS)
 
 # Configuring ROSE
 
