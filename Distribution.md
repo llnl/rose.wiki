@@ -1,4 +1,4 @@
-ROSE is distributed under a [**modified BSD license**](http://rosecompiler.org/ROSE_HTML_Reference/group__license.html).
+ROSE is distributed under a [**modified BSD license**](https://raw.githubusercontent.com/rose-compiler/rose/release/COPYRIGHT).
 
 # Source code on GitHub
 
