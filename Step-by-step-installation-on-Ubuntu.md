@@ -1,1 +1,115 @@
-TODO
+In this tutorial, we show how to build ROSE Compiler on Ubuntu 18.04 (current LTS ; we also test 16.04). This tutorial is part of ROSE's release process where it is tested using Docker (`docker run -ti ubuntu:18.04`). This tutorial is restricted to installing ROSE for C/C++ and binaries.
+
+## From source code
+
+In this section, we explain each step in details.
+The resulting directory will look like:
+```
+/path/for/ROSE/
+  |- rose/
+  |    |- ... # ROSE source tree
+  |- build/
+  |    |- ... # ROSE build tree
+  |- install/
+  |    |- bin/
+  |    |   |- rose-config
+  |    |   |- rose-cimpiler
+  |    |   |- rose-cc
+  |    |   |- rose-c++
+  |    |- lib/
+  |    |   |- ... # installed libraries
+```
+If you are impatient, skip to the end to get all the commands in a single code section.
+
+### Initial Setup
+
+To install ROSE, you will need the following packages:
+ * `git` to obtain the source code
+ * `wget` to download the EDG binary
+ * `automake`, `make` and `libtool` to configure and build
+ * `gcc` and `g++` to compile
+ * `libboost-all-dev` is used by ROSE (esp. filesystem)
+ * `flex`, `bison` and `ghostscript` are currently necessary dependencies
+```
+apt-get update -y
+apt-get install -y git wget make automake libtool gcc g++ libboost-all-dev flex bison ghostscript
+```
+
+### ROSE's source-code
+
+ROSE's source-code is distributed on [GitHub](https://github.com/rose-compiler/rose).
+We advice people to clone the release branch with: 
+```
+cd /path/for/ROSE/
+git clone -b release https://github.com/rose-compiler/rose.git
+```
+Any version of ROSE (include latest development) can be obtained through tagged git commits. For example, the release as of the time of writing is tagged `v0.9.11.0` and can be cloned with `git clone -b v0.9.11.0 https://github.com/rose-compiler/rose.git`. Careful, releases version of ROSE have a tag ending with `.0` and are the only version for which this tutorial is tested.
+
+### Build step
+
+This step translate Makefiles written for automake and generate the configuration script.
+```
+cd /path/for/ROSE/rose
+./build
+```
+
+### Configure step
+
+In this step, we use autoconf to generate the Makefile for the specific configuration of ROSE that we want to install. The argument to the configure script are the following:
+ * specify the installation directory with: `--prefix=/path/for/ROSE/install`
+ * enable only C/C++ and binaries support with: `--enable-languages=c,c++,binaries`
+ * Ubuntu's distribution of Boost installs the libraries in a non-standard directory: `--with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu`
+ * To get the nost recent version of the C/C++ frontend use: `--enable-edg_version=5.0` (this should become the default soon)
+```
+mkdir /path/for/ROSE/build
+cd /path/for/ROSE/build
+../rose/configure --prefix=/path/for/ROSE/install \
+                  --enable-languages=c,c++,binaries \
+                  --with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu \
+                  --enable-edg_version=5.0
+```
+
+### Compile step
+
+Finally, ROSE is compiled by running `make`. You should select an appropriate level of parallelism. A safe rule-of-thumb is one for each 1.4GB of RAM if you do not have SWAP (do not forget to factor in the base load) that is because a few files require that much memory to compile.
+```
+cd /path/for/ROSE/build
+make install-core -j10 # Assume 16GB of RAM
+make check-core
+```
+The commands above install and check ROSE's core. If you want to install some of ROSE supported tools, you can run:
+```
+cd /path/for/ROSE/build
+make install-tools -j10
+```
+
+### Summary
+
+The folllowing code section shows all the command required to install ROSE.
+If you are not running as root in a docker image do not forget to add `sudo` to the first two lines.
+Finally, you only need the last line if you interested into one of the ROSE's tool maintained internally.
+```
+apt-get update -y
+apt-get install -y git wget make automake libtool gcc g++ libboost-all-dev flex bison ghostscript
+cd /path/for/ROSE/
+git clone -b release https://github.com/rose-compiler/rose.git /path/for/ROSE/rose
+cd /path/for/ROSE/rose
+./build
+mkdir /path/for/ROSE/build
+cd /path/for/ROSE/build
+../rose/configure --prefix=/path/for/ROSE/install \
+                  --enable-languages=c,c++,binaries \
+                  --with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu \
+                  --enable-edg_version=5.0
+make install-core -j10 # Assume 16GB of RAM
+make check-core
+make install-tools -j10
+```
+
+## With aptitude
+
+The ROSE Team is working on releasing ROSE using aptitude to make it super simple to install ROSE on Ubuntu. As soon as this process is finalized we will describe it here.
+
+## ROSE's binary installer
+
+Another way to install ROSE is to use a binary installer, this installer is meant for users without `sudo` privileges. As soon as this process is finalized we will describe it here.
