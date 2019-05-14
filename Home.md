@@ -10,7 +10,7 @@
 
 # Latest versions
 
-|   Branch    |  Version  |    Date    | GitHub | Doxygen |
-| ----------- | --------- | ---------- | ------ | ------- |
-| **release** | v0.9.11.0 | 05/07/2019 |        |         |
-| **develop** | v0.9.11.1 |            |        |         |
+|   Branch    |  Version  |    Date    |
+| ----------- | --------- | ---------- |
+| **release** | v0.9.11.0 | 05/07/2019 |
+| **develop** | v0.9.11.2 | 05/14/2019 |
