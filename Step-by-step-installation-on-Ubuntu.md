@@ -6,7 +6,7 @@ In this section, we explain each step in details.
 The resulting directory will look like:
 ```
 /path/for/ROSE/
-  |- rose/
+  |- src/
   |    |- ... # ROSE source tree
   |- build/
   |    |- ... # ROSE build tree
@@ -41,7 +41,7 @@ ROSE's source-code is distributed on [GitHub](https://github.com/rose-compiler/r
 We advice people to clone the release branch with: 
 ```
 cd /path/for/ROSE/
-git clone -b release https://github.com/rose-compiler/rose.git
+git clone -b release https://github.com/rose-compiler/rose.git src
 ```
 Any version of ROSE (include latest development) can be obtained through tagged git commits. For example, the release as of the time of writing is tagged `v0.9.11.0` and can be cloned with `git clone -b v0.9.11.0 https://github.com/rose-compiler/rose.git`. Careful, releases version of ROSE have a tag ending with `.0` and are the only version for which this tutorial is tested.
 
@@ -49,7 +49,7 @@ Any version of ROSE (include latest development) can be obtained through tagged 
 
 This step translate Makefiles written for automake and generate the configuration script.
 ```
-cd /path/for/ROSE/rose
+cd /path/for/ROSE/src
 ./build
 ```
 
@@ -63,7 +63,7 @@ In this step, we use autoconf to generate the Makefile for the specific configur
 ```
 mkdir /path/for/ROSE/build
 cd /path/for/ROSE/build
-../rose/configure --prefix=/path/for/ROSE/install \
+../src/configure --prefix=/path/for/ROSE/install \
                   --enable-languages=c,c++,binaries \
                   --with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu \
                   --enable-edg_version=5.0
@@ -86,18 +86,19 @@ make install-tools -j10
 ### Summary
 
 The folllowing code section shows all the command required to install ROSE.
+You simply need to define the environment variable **ROSE_HOME**.
 If you are not running as root in a docker image do not forget to add `sudo` to the first two lines.
 Finally, you only need the last line if you interested into one of the ROSE's tool maintained internally.
 ```
 apt-get update -y
 apt-get install -y git wget make automake libtool gcc g++ libboost-all-dev flex bison ghostscript
-cd /path/for/ROSE/
-git clone -b release https://github.com/rose-compiler/rose.git /path/for/ROSE/rose
-cd /path/for/ROSE/rose
+mkdir -p $ROSE_HOME
+git clone -b release https://github.com/rose-compiler/rose.git $ROSE_HOME/src
+cd $ROSE_HOME/src
 ./build
-mkdir /path/for/ROSE/build
-cd /path/for/ROSE/build
-../rose/configure --prefix=/path/for/ROSE/install \
+mkdir $ROSE_HOME/build
+cd $ROSE_HOME/build
+$ROSE_HOME/src/configure --prefix=$ROSE_HOME/install \
                   --enable-languages=c,c++,binaries \
                   --with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu \
                   --enable-edg_version=5.0
