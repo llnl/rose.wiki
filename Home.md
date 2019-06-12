@@ -1,4 +1,4 @@
-# Table of Content
+# Basic Info
 
  * [How is ROSE distributed?](https://github.com/rose-compiler/rose/wiki/Distribution)
  * [How to configure ROSE?](https://github.com/rose-compiler/rose/wiki/Configuration)
@@ -15,15 +15,16 @@
 | **release** | v0.9.11.0 | 05/07/2019 |
 | **develop** | v0.9.11.2 | 05/14/2019 |
 
-# Documentation for Users of ROSE-based Tools
+# For Users of ROSE-based Tools
   * ROSE-based Tools ([html](http://rosecompiler.org/ROSE_HTML_Reference/rosetools.html))
   
-# Documentation for Developers of ROSE-based Tools 
+# For Developers of ROSE-based Tools 
   * [FAQ](https://en.wikibooks.org/wiki/ROSE_Compiler_Framework/FAQ)
   * General Tutorials:[pdf](http://rosecompiler.org/ROSE_Tutorial/ROSE-Tutorial.pdf)
   * Binary Analysis Tutorials: [hmtl](http://rosecompiler.org/ROSE_HTML_Reference/binary_tutorial.html)
   * ROSE Library API Doxygen docs: [hmtl](http://rosecompiler.org/ROSE_HTML_Reference/index.html)
-# Documentation for Developers of ROSE Core libraries
+
+# For Developers of ROSE Core libraries
   * Developer's Guide ([pdf](http://rosecompiler.org/docs/snapshots/ROSE_DeveloperInstructions%20w%20Dis.pdf))
   * User Manaual ([pdf](http://rosecompiler.org/docs/snapshots/Edited%20ROSE-UserManual%209_10_231.pdf))
   * Documentation snapshots are available for download to use offline here: rosecompiler.org/docs/snapshots/.
