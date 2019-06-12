@@ -31,7 +31,8 @@
 
 # Community 
   * The ROSE [Wikibook](http://wiki.rosecompiler.org/) is the community editable documentation.
-# Project Documentation
+
+# Individual Projects
   * Compass Manual ([pdf](http://rosecompiler.org/compass.pdf))
   * Autotuning Tutorials ([pdf](http://rosecompiler.org/autoTuning.pdf))
   * QROSE Manual ([pdf](http://rosecompiler.org/QROSE.pdf))
