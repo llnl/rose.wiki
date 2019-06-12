@@ -15,6 +15,9 @@
 | **release** | v0.9.11.0 | 05/07/2019 |
 | **develop** | v0.9.11.2 | 05/14/2019 |
 
+# Users of ROSE-based Tools
+  * ROSE-based Tools ([html](http://rosecompiler.org/ROSE_HTML_Reference/rosetools.html))
+
 # Documentation for ROSE Core Developers
   * Developer's Guide ([pdf](http://rosecompiler.org/docs/snapshots/ROSE_DeveloperInstructions%20w%20Dis.pdf))
   * User Manaual ([pdf](http://rosecompiler.org/docs/snapshots/Edited%20ROSE-UserManual%209_10_231.pdf))
