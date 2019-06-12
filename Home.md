@@ -8,13 +8,6 @@
  * [Reporting Issues or Bugs](https://github.com/rose-compiler/rose/wiki/Reporting-Issues-or-Bugs)
  * [Step by step Guides](https://github.com/rose-compiler/rose/wiki/Step-by-step-Guides)
 
-# Latest versions
-
-|   Branch    |  Version  |    Date    |
-| ----------- | --------- | ---------- |
-| **release** | v0.9.11.0 | 05/07/2019 |
-| **develop** | v0.9.11.2 | 05/14/2019 |
-
 # For Users of ROSE-based Tools
   * ROSE-based Tools ([html](http://rosecompiler.org/ROSE_HTML_Reference/rosetools.html))
   
@@ -38,3 +31,10 @@
   * QROSE Manual ([pdf](http://rosecompiler.org/QROSE.pdf))
   * Doxygen Documentation for ROSE Qt Widgets ([html](http://rosecompiler.org/RoseQtWidgets/index.html))
   * Doxygen Documentation for ROSE Haskell Binding API ([html](http://rosecompiler.org/ROSE_HaskellAPI/index.html))
+
+# Latest versions
+
+|   Branch    |  Version  |    Date    |
+| ----------- | --------- | ---------- |
+| **release** | v0.9.11.0 | 05/07/2019 |
+| **develop** | v0.9.11.2 | 05/14/2019 |
