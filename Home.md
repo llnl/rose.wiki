@@ -15,6 +15,13 @@
 | **release** | v0.9.11.0 | 05/07/2019 |
 | **develop** | v0.9.11.2 | 05/14/2019 |
 
+# Documentation for ROSE Core Developers
+  * Developer's Guide ([pdf](http://rosecompiler.org/docs/snapshots/ROSE_DeveloperInstructions%20w%20Dis.pdf))
+  * User Manaual ([pdf](http://rosecompiler.org/docs/snapshots/Edited%20ROSE-UserManual%209_10_231.pdf))
+  * Documentation snapshots are available for download to use offline here: rosecompiler.org/docs/snapshots/.
+
+# Community 
+  * The ROSE [Wikibook](http://wiki.rosecompiler.org/) is the community editable documentation.
 # Project Documentation
   * Compass Manual ([pdf](http://rosecompiler.org/compass.pdf))
   * Autotuning Tutorials ([pdf](http://rosecompiler.org/autoTuning.pdf))
