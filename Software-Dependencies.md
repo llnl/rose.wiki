@@ -291,3 +291,100 @@ When compiling boost versions 1.53 and earlier, add "-sNO_COMPRESSION=1 -sNO_ZLI
 The "serialization" library is optional, used by the binary analysis support to save and restore analysis states (although the headers are required and installed by default during the boost build).
 
 Make sure your LD_LIBRARY_PATH environment variable contains the "lib" directory under your boost installation prefix.
+
+## Installing Python
+
+Instructions for installing Python, a ROSE software dependency.
+
+If you encounter the error "configure: error: this package requires Python >= 0.0.0 and < 3.1.4." when configuring ROSE, then edit $ROSE_SRC/config/support-rose.m4 and change "[3.1.4]" to "[4.0.0]" and then rerun ROSE's "build" and "configure" steps.
+
+**Red Hat Enterprise Linux 7**
+
+Run yum `install python-dev` as the administrator.
+
+**Debian 7 "Wheezy"**
+
+Run `apt-get install python3-dev` as the administrator.
+
+**Debian 8 "Jessie"**
+
+Run `apt-get install python3-dev` as the administrator.
+
+**Ubuntu 14.04 "Trusty Tahr"**
+
+Run `apt-get install python3-dev` as the administrator.
+
+**Ubuntu 16.04 "Xenial Xerus"**
+
+Run `apt-get install python3-dev` as the administrator.
+
+## Installing Doxygen
+
+Instructions for installing Doxygen, a ROSE software dependency.
+
+**Red Hat Enterprise Linux 7**
+
+Run `yum install doxygen` as the administrator.
+
+**Debian 7 "Wheezy"**
+
+Run `apt-get install doxygen` as the administrator.
+
+**Debian 8 "Jessie"**
+
+Run `apt-get install doxygen` as the administrator.
+
+**Ubuntu 14.04 "Trusty Tahr"**
+
+Run `apt-get install doxygen` as the administrator.
+
+**Ubuntu 16.04 "Xenial Xerus"**
+
+Run `apt-get install doxygen` as the administrator.
+
+## Installing GraphViz
+
+Instructions for installing GraphViz, a ROSE software dependency.
+
+**Red Hat Enterprise Linux 7**
+
+Run `yum install graphviz` as the administrator.
+
+**Debian 7 "Wheezy"**
+
+Run `apt-get install graphviz-dev` as the administrator.
+
+**Debian 8 "Jessie"**
+
+Run `apt-get install graphviz-dev` as the administrator.
+
+**Ubuntu 14.04 "Trusty Tahr"**
+
+Run `apt-get install graphviz-dev` as the administrator.
+
+**Ubuntu 16.04 "Xenial Xerus"**
+
+Run `apt-get install graphviz-dev` as the administrator.
+
+## Installing ZGRViewer
+
+Instructions for installing [ZGRViewer](http://zvtm.sourceforge.net/zgrviewer.html), a ROSE software dependency.
+
+**Red Hat Enterprise Linux 7**
+**Debian 8 "Jessie"**
+
+Download and untar the ZGRViewer distribution.
+
+Edit it's "run.sh" script so that the `ZGRV_HOME` variable has the correct value. The scripts/zgrviewerExampleScript has some additional java switches that are useful.
+
+If your shell is bash, edit your ~/.bashrc and add an alias that allows you to run ZGRViewer by typing "zgrviewer":
+
+`alias zgrviewer='/path/to/zgrviewer/run.sh'`
+
+**Ubuntu 14.04 "Trusty Tahr"**
+
+Follow the Debian 8 instructions.
+
+**Ubuntu 16.04 "Xenial Xerus"**
+
+Follow the Debian 8 instructions
