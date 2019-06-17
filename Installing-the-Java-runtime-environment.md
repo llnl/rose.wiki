@@ -1,10 +1,10 @@
 Instructions for installing the Java runtime environment, a ROSE software dependency.
 
-#Red Hat Enterprise Linux 7
-#Debian 7 "Wheezy"
+# Red Hat Enterprise Linux 7
+# Debian 7 "Wheezy"
 See Debian 8 "Jessie".
 
-#Debian 8 "Jessie"
+# Debian 8 "Jessie"
 Download the required version of the Java Runtime Environment (JRE). At the time of this writing (Sep 2015) ROSE requires Sun/Oracle Java 7. These instructions assume you've jumped through the appropriate download hoops and have a file named ~/Downloads/jdk-7u51-linux-x64.tar.gz. Then run these commands as the administrator:
 
     mkdir -p /usr/lib/jvm
@@ -20,8 +20,8 @@ Make sure the "apt" command doesn't point to a symbolic link in /etc/alternative
 
 Ensure that the LD_LIBRARY_PATH contains both the java-7-sun/lib directory and the java-7-sun/jre/lib/amd64/server directory when building ROSE and when running ROSE java analysis or you may experience segmentation faults during the analysis.
 
-#Ubuntu 14.04 "Trusty Tahr"
+# Ubuntu 14.04 "Trusty Tahr"
 Follow the instructions for Debian 8.
 
-#Ubuntu 16.04 "Xenial Xerus"
+# Ubuntu 16.04 "Xenial Xerus"
 Follow the instructions for Debian 8, except use "1082" instead of "1072".
