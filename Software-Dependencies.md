@@ -5,7 +5,7 @@ In order to build ROSE from source code, software dependencies should first be i
 
 | __Software component__ | __Necessity__ | __Supported Versions__ | __Purpose__ |
 |-------------|------------|------------|------------|
-| [Git](https://git-scm.com)      | Required    | Any recent version     | Used for cloning the ROSE release repository to your local machine. See [**Installing Git**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__git.html). |
+| [Git](https://git-scm.com)      | Required    | Any recent version     | Used for cloning the ROSE release repository to your local machine. See [Installing Git](#Installing Git). |
 | [wget](https://www.gnu.org/software/wget/)      | Required | Any recent version    | Used to download the EDG binary tarball, a C/C++ parser. This is currently (Sep 2015) required even when ROSE is configured without the C/C++ frontend languages. See [**Installing wget**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__wget.html).|
 | [GUN Compiler Collection](https://gcc.gnu.org)     | Required | GCC-4.2.4 or later  | To compile ROSE. The gcc, g++, and gfortran compilers are required. Furthermore, all libraries on which ROSE depends should be compiled with the same compiler for best results. See [**Installing the GUN Compiler Collection**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__gcc.html). |
 | GNU autotools  | Required (or cmake) | [automake](https://www.gnu.org/software/automake/)-1.11.1 or later; [autoconf](https://www.gnu.org/software/autoconf/autoconf.html)-2.59 or later; libtool-1.5.6 or later | Automake, autoconf, and libtool are used to configure ROSE and generate makefiles. You can install either this dependency or the cmake dependency. See [**Installing GUN Autotools**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__autotools.html). |
@@ -42,3 +42,28 @@ The following table lists optional packages for advanced users.
 | [libdwarf](https://www.prevanders.net/dwarf.html) and [libel](https://sourceware.org/elfutils/) | Optional | dwarf-20160613 - 20170416; libelf-0.133 - 0.169 |  Used by binary analysis to parse DWARF debugging information. ROSE has its own internal, portable ELF parser, but libdwarf depends on the libelf parser. See [**Installing libdwarf and libelf**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__dwarf.html). |
 
 In the tables above, the "Regularly tested" column lists the versions that are used during integration testing and portability testing. Integration testing is part of the ROSE software release process, but portability testing occurs on a separate schedule and covers only selected ROSE releases. Additional software versions are tested by ROSE authors and users in an ad hoc manner and not recorded in these tables.
+
+
+## Installing Git
+
+Instructions for installing [Git](https://git-scm.com), a ROSE software dependency.
+
+Red Hat Enterprise Linux 7
+
+To install Git, run yum group install "Development Tools" as the administrator.
+
+Debian 7 "Wheezy"
+
+Run apt-get install git as the administrator.
+
+Debian 8 "Jessie"
+
+Run apt-get install git as the administrator.
+
+Ubuntu 14.04 "Trusty Tahr"
+
+Run apt-get install git as the administrator.
+
+Ubuntu 16.04 "Xenial Xerus"
+
+Run apt-get install git as the administrator.
