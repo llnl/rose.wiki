@@ -1,6 +1,7 @@
 
 In order to build ROSE from source code, software dependencies should first be installed.
 
+# Required
 
 | __Software component__ | __Necessity__ | __Supported Versions__ | __Purpose__ |
 |-------------|------------|------------|------------|
@@ -14,6 +15,7 @@ In order to build ROSE from source code, software dependencies should first be i
 | Java Development Kit | Required (cmake) | Any version 7 | A JDK is required when configuring ROSE with cmake, even if the Java and Fortran frontends are disabled. See [**Installing the Java development kit**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__jdk.html). Avoid Sun/Oracle version 1.7.0_25. |
 | [Boost](https://www.boost.org) | Required | 1.57 through 1.69 | C++ portable runtime features. ROSE and/or software used by ROSE requires the following Boost libraries: chrono, date_time, filesystem, iostreams, program_options, random, regex, signals, system, thread, and wave. See [**Installing Boost**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__boost.html). More info [here](https://theboostcpplibraries.com). |
 
+# Optional
 The following table lists optional packages for advanced users.
 
 | __Software component__ | __Necessity__ | __Supported Versions__ | __Purpose__ |
