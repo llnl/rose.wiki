@@ -44,7 +44,7 @@ The following table lists optional packages for advanced users.
 In the tables above, the "Regularly tested" column lists the versions that are used during integration testing and portability testing. Integration testing is part of the ROSE software release process, but portability testing occurs on a separate schedule and covers only selected ROSE releases. Additional software versions are tested by ROSE authors and users in an ad hoc manner and not recorded in these tables.
 
 
-### Installing Git
+## Installing Git
 
 Instructions for installing [Git](https://git-scm.com), a ROSE software dependency.
 
