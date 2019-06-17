@@ -10,7 +10,7 @@ In order to build ROSE from source code, software dependencies should first be i
 | [GUN Compiler Collection](https://gcc.gnu.org)     | Required | GCC-4.2.4 or later  | To compile ROSE. The gcc, g++, and gfortran compilers are required. Furthermore, all libraries on which ROSE depends should be compiled with the same compiler for best results. See [Installing the GNU Compiler Collection](#installing-the-gnu-compiler-collection). |
 | GNU autotools  | Required (or cmake) | [automake](https://www.gnu.org/software/automake/)-1.11.1 or later; [autoconf](https://www.gnu.org/software/autoconf/autoconf.html)-2.59 or later; libtool-1.5.6 or later | Automake, autoconf, and libtool are used to configure ROSE and generate makefiles. You can install either this dependency or the cmake dependency. See [Installing GNU Autotools](#installing-gnu-autotools). |
 | [CMake](https://cmake.org)  | Required (or autotools) | 2.8.12 or later | Configures ROSE and generates makefiles. You can install either this dependency or the GNU autotools. See [Installing CMake](#installing-cmake). |
-| [Flex](https://github.com/westes/flex) and [bison](https://www.gnu.org/software/bison/)  | Required | bison-2.4.1 or later | Generates code for lexical analyzers and parsers. See [**Installing flex and bison**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__flexbison.html). |
+| [Flex](https://github.com/westes/flex) and [bison](https://www.gnu.org/software/bison/)  | Required | bison-2.4.1 or later | Generates code for lexical analyzers and parsers. See [Installing flex and bison](#installing-flex-and-bison). |
 | Java Virtual Machine | Required | Sun/Oracle version 8 | Runtime for Java and Fortran frontends in ROSE. See [**Installing the Java runtime environment**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__jre.html). |
 | Java Development Kit | Required (cmake) | Any version 8 | A JDK is required when configuring ROSE with cmake, even if the Java and Fortran frontends are disabled. See [**Installing the Java development kit**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__jdk.html). |
 | [Boost](https://www.boost.org) | Required | 1.57 through 1.69 | C++ portable runtime features. ROSE and/or software used by ROSE requires the following Boost libraries: chrono, date_time, filesystem, iostreams, program_options, random, regex, signals, system, thread, and wave. See [**Installing Boost**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__boost.html). More info [here](https://theboostcpplibraries.com). |
@@ -184,3 +184,63 @@ Run `apt-get install cmake` as the administrator.
 
 Run `apt-get install cmake` as the administrator.
 
+## Installing flex and bison
+
+Instructions for installing [Flex](https://github.com/westes/flex) and [bison](https://www.gnu.org/software/bison/), ROSE software dependencies.
+
+**Red Hat Enterprise Linux 7**
+
+Run `yum group install "Development Tools"` as the administrator.
+
+**Debian 7 "Wheezy"**
+
+Run `apt-get install flex bison` as the administrator.
+
+**Debian 8 "Jessie"**
+
+Run `apt-get install flex bison` as the administrator.
+
+**Ubuntu 14.04 "Trusty Tahr"**
+
+Run `apt-get install flex bison` as the administrator.
+
+**Ubuntu 16.04 "Xenial Xerus"**
+
+Run `apt-get install flex bison` as the administrator.
+
+## Installing the Java runtime environment
+
+Instructions for installing the Java runtime environment, a ROSE software dependency.
+
+**Red Hat Enterprise Linux 7**
+
+**Debian 7 "Wheezy"**
+
+See Debian 8 "Jessie".
+
+**Debian 8 "Jessie"**
+
+Download the required version of the Java Runtime Environment (JRE). At the time of this writing (Sep 2015) ROSE requires Sun/Oracle Java 7. These instructions assume you've jumped through the appropriate download hoops and have a file named ~/Downloads/jdk-7u51-linux-x64.tar.gz. Then run these commands as the administrator:
+
+```
+mkdir -p /usr/lib/jvm
+cd /usr/lib/jvm
+tar xf ~/Downloads/jdk-7u51-linux-x64.tar.gz
+ln -s jdk1.7.0_51 java-7-sun
+cd java-7-sun/bin
+for f in $(find . -maxdepth 1 -type f -perm -500 -printf '%f\n'); do \
+    [ "$f" != "./apt" ] && update-alternatives --install /usr/bin/$f $f /usr/lib/jvm/java-7-sun/bin/$f 1072; \
+done
+```
+
+Make sure the "apt" command doesn't point to a symbolic link in /etc/alternatives (e.g., run `ls -l $(which apt)`). Once you've completed these steps, make sure that `javac -version` reports 1.7.0_51.
+
+Ensure that the `LD_LIBRARY_PATH` contains both the java-7-sun/lib directory and the java-7-sun/jre/lib/amd64/server directory when building ROSE and when running ROSE java analysis or you may experience segmentation faults during the analysis.
+
+**Ubuntu 14.04 "Trusty Tahr"**
+
+Follow the instructions for Debian 8.
+
+**Ubuntu 16.04 "Xenial Xerus"**
+
+Follow the instructions for Debian 8, except use "1082" instead of "1072".
