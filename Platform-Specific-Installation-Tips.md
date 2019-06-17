@@ -18,9 +18,10 @@ Solution:
 
 
 Typical configuration we use
-* Boost 1.60.0
+* Boost 1.60.0: 
 * GCC 4.9.3
-* JDK 1.8.0_131
+* JDK 1.8.0_131: export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/jdk1.8.0_131/jre/lib/amd64/server
+
 * configure --with-ROSE_LONG_MAKE_CHECK_RULE=yes --enable-tests-directory --with-boost=/opt/rhel7/x86_64/boost/1_60_0/gcc/4.9.3 --prefix=/export/RHEL7/rhel/7/install_tree
 
 # How to decide the number of processes to build ROSE
