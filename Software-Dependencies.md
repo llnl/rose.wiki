@@ -50,20 +50,20 @@ Instructions for installing [Git](https://git-scm.com), a ROSE software dependen
 
 Red Hat Enterprise Linux 7
 
-To install Git, run yum group install "Development Tools" as the administrator.
+To install Git, run `yum group install` "Development Tools" as the administrator.
 
 Debian 7 "Wheezy"
 
-Run apt-get install git as the administrator.
+Run `apt-get install git` as the administrator.
 
 Debian 8 "Jessie"
 
-Run apt-get install git as the administrator.
+Run `apt-get install git` as the administrator.
 
 Ubuntu 14.04 "Trusty Tahr"
 
-Run apt-get install git as the administrator.
+Run `apt-get install git` as the administrator.
 
 Ubuntu 16.04 "Xenial Xerus"
 
-Run apt-get install git as the administrator.
+Run `apt-get install git` as the administrator.
