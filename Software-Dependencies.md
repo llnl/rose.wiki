@@ -11,9 +11,9 @@ In order to build ROSE from source code, software dependencies should first be i
 | GNU autotools  | Required (or cmake) | [automake](https://www.gnu.org/software/automake/)-1.11.1 or later; [autoconf](https://www.gnu.org/software/autoconf/autoconf.html)-2.59 or later; libtool-1.5.6 or later | Automake, autoconf, and libtool are used to configure ROSE and generate makefiles. You can install either this dependency or the cmake dependency. See [Installing GNU Autotools](#installing-gnu-autotools). |
 | [CMake](https://cmake.org)  | Required (or autotools) | 2.8.12 or later | Configures ROSE and generates makefiles. You can install either this dependency or the GNU autotools. See [Installing CMake](#installing-cmake). |
 | [Flex](https://github.com/westes/flex) and [bison](https://www.gnu.org/software/bison/)  | Required | bison-2.4.1 or later | Generates code for lexical analyzers and parsers. See [Installing flex and bison](#installing-flex-and-bison). |
-| Java Virtual Machine | Required | Sun/Oracle version 8 | Runtime for Java and Fortran frontends in ROSE. See [**Installing the Java runtime environment**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__jre.html). |
-| Java Development Kit | Required (cmake) | Any version 8 | A JDK is required when configuring ROSE with cmake, even if the Java and Fortran frontends are disabled. See [**Installing the Java development kit**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__jdk.html). |
-| [Boost](https://www.boost.org) | Required | 1.57 through 1.69 | C++ portable runtime features. ROSE and/or software used by ROSE requires the following Boost libraries: chrono, date_time, filesystem, iostreams, program_options, random, regex, signals, system, thread, and wave. See [**Installing Boost**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__boost.html). More info [here](https://theboostcpplibraries.com). |
+| Java Virtual Machine | Required | Sun/Oracle version 8 | Runtime for Java and Fortran frontends in ROSE. See [Installing the Java runtime environment](#installing-the-java-runtime-environment). |
+| Java Development Kit | Required (cmake) | Any version 8 | A JDK is required when configuring ROSE with cmake, even if the Java and Fortran frontends are disabled. See [Installing the Java development kit](#installing-the-java-development-kit). |
+| [Boost](https://www.boost.org) | Required | 1.57 through 1.69 | C++ portable runtime features. ROSE and/or software used by ROSE requires the following Boost libraries: chrono, date_time, filesystem, iostreams, program_options, random, regex, signals, system, thread, and wave. See [Installing Boost](#installing-boost). More info [here](https://theboostcpplibraries.com). |
 
 # Optional
 The following table lists optional packages for advanced users.
@@ -244,3 +244,50 @@ Follow the instructions for Debian 8.
 **Ubuntu 16.04 "Xenial Xerus"**
 
 Follow the instructions for Debian 8, except use "1082" instead of "1072".
+
+## Installing the Java development kit
+
+Instructions for installing the Java development kit, a ROSE software dependency.
+
+**Red Hat Enterprise Linux 7**
+
+A suitable JDK can be installed by running `yum install java-1.7.0-openjdk-devel` as the administrator.
+
+**Debian 7 "Wheezy"**
+
+A suitable JDK can be installed by running `apt-get install default-jdk `as the administrator.
+
+**Debian 8 "Jessie"**
+
+A suitable JDK can be installed by running `apt-get install default-jdk` as the administrator.
+
+**Ubuntu 14.04 "Trusty Tahr"**
+
+A suitable JDK can be installed by running `apt-get install default-jdk` as the administrator.
+
+**Ubuntu 16.04 "Xenial Xerus"**
+
+A suitable JDK can be installed by running `apt-get install default-jdk` as the administrator.
+
+## Installing Boost
+
+Instructions for installing [Boost](https://www.boost.org), a ROSE software dependency.
+
+It is best to install your own version of Boost from source code. The Boost website has the definitive instructions, but since Boost uses an uncommon build system that has some strange characteristics, use these instructions instead:
+
+Do not use Boost-1.54.0 with GCC-4.8.4
+
+```
+BOOST_ROOT=$HOME/boost/1.50.0  # or whatever you want
+wget -O boost-1.50.0.tar.bz2 http://sourceforge.net/projects/boost/files/boost/1.50.0/boost_1_50_0.tar.bz2/download
+tar xf boost-1.50.0.tar.bz2
+cd boost_1_50_0
+./bootstrap.sh --prefix=$BOOST_ROOT --with-libraries=chrono,date_time,filesystem,iostreams,program_options,random,regex,serialization,signals,system,thread,wave
+./b2 --prefix=$BOOST_ROOT -sNO_BZIP2=1 install
+```
+
+When compiling boost versions 1.53 and earlier, add "-sNO_COMPRESSION=1 -sNO_ZLIB=1" to the "b2" command before or after the other "-s" switch.
+
+The "serialization" library is optional, used by the binary analysis support to save and restore analysis states (although the headers are required and installed by default during the boost build).
+
+Make sure your LD_LIBRARY_PATH environment variable contains the "lib" directory under your boost installation prefix.
