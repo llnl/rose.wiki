@@ -6,7 +6,7 @@ In order to build ROSE from source code, software dependencies should first be i
 | __Software component__ | __Necessity__ | __Supported Versions__ | __Purpose__ |
 |-------------|------------|------------|------------|
 | [Git](https://git-scm.com)      | Required    | Any recent version     | Used for cloning the ROSE release repository to your local machine. See [Installing Git](#installing-git). |
-| [wget](https://www.gnu.org/software/wget/)      | Required | Any recent version    | Used to download the EDG binary tarball, a C/C++ parser. This is currently (Sep 2015) required even when ROSE is configured without the C/C++ frontend languages. See [**Installing wget**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__wget.html).|
+| [wget](https://www.gnu.org/software/wget/)      | Required | Any recent version    | Used to download the EDG binary tarball, a C/C++ parser. This is currently (Sep 2015) required even when ROSE is configured without the C/C++ frontend languages. See [Installing wget](#installing-wget).|
 | [GUN Compiler Collection](https://gcc.gnu.org)     | Required | GCC-4.2.4 or later  | To compile ROSE. The gcc, g++, and gfortran compilers are required. Furthermore, all libraries on which ROSE depends should be compiled with the same compiler for best results. See [**Installing the GUN Compiler Collection**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__gcc.html). |
 | GNU autotools  | Required (or cmake) | [automake](https://www.gnu.org/software/automake/)-1.11.1 or later; [autoconf](https://www.gnu.org/software/autoconf/autoconf.html)-2.59 or later; libtool-1.5.6 or later | Automake, autoconf, and libtool are used to configure ROSE and generate makefiles. You can install either this dependency or the cmake dependency. See [**Installing GUN Autotools**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__autotools.html). |
 | [CMake](https://cmake.org)  | Required (or autotools) | 2.8.12 or later | Configures ROSE and generates makefiles. You can install either this dependency or the GNU autotools. See [**Installing CMake**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__cmake.html). |
@@ -48,22 +48,85 @@ In the tables above, the "Regularly tested" column lists the versions that are u
 
 Instructions for installing [Git](https://git-scm.com), a ROSE software dependency.
 
-Red Hat Enterprise Linux 7
+**Red Hat Enterprise Linux 7:**
 
 To install Git, run `yum group install` "Development Tools" as the administrator.
 
-Debian 7 "Wheezy"
+**Debian 7 "Wheezy":**
 
 Run `apt-get install git` as the administrator.
 
-Debian 8 "Jessie"
+**Debian 8 "Jessie":**
 
 Run `apt-get install git` as the administrator.
 
-Ubuntu 14.04 "Trusty Tahr"
+**Ubuntu 14.04 "Trusty Tahr":**
 
 Run `apt-get install git` as the administrator.
 
-Ubuntu 16.04 "Xenial Xerus"
+**Ubuntu 16.04 "Xenial Xerus":**
 
 Run `apt-get install git` as the administrator.
+
+## Installing wget
+
+Instructions for installing [wget](https://www.gnu.org/software/wget/), a ROSE software dependency.
+
+**Red Hat Enterprise Linux 7:**
+
+Run `yum install wget` as the administrator.
+
+**Debian 7 "Wheezy":**
+
+Run `apt-get install wget` as the administrator.
+
+**Debian 8 "Jessie":**
+
+Run `apt-get install wget` as the administrator.
+
+**Ubuntu 14.04 "Trusty Tahr":**
+
+Run `apt-get install wget` as the administrator.
+
+**Ubuntu 16.04 "Xenial Xerus":**
+
+Run `apt-get install wget` as the administrator.
+
+## Installing the GNU Compiler Collection
+
+Instructions for installing [GCC](https://gcc.gnu.org), a ROSE software dependency.
+
+**Red Hat Enterprise Linux 7:**
+
+The default compiler on RHEL 7 is GCC-4.8.5, which is supported by ROSE. To install it, run this command as the adminstrator:
+
+`yum group install "Development Tools"`
+
+**Debian 7 "Wheezy"**
+
+The default compiler on Wheezy is GCC-4.7, which is supported by ROSE at this time (Jan 2016). Run these commands as the administrator:
+
+`apt-get install build-essential`
+`apt-get install gfortran`
+`g++ --version # make sure it says 4.7`
+
+**Debian 8 "Jessie"**
+
+The default compiler on Jessie is GCC-4.9, which supported by ROSE at this time (Oct 2016).
+
+**Ubuntu 14.04 "Trusty Tahr"**
+
+The default compiler collection on Trusty Tahr is GCC-4.8.4. To install it, run these commands as the administrator:
+
+apt-get install build-essential
+apt-get install g++ gfortran
+g++ --version # make sure it says 4.8
+
+**Ubuntu 16.04 "Xenial Xerus"**
+
+The default compiler collection on Xenial Xerus is GCC-5.4.0. To install it, run these commands as the administrator:
+
+apt-get install build-essential
+apt-get install g++ gfortran
+g++ --version # make sure it says 5.4.0
+
