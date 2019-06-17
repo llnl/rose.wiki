@@ -21,4 +21,11 @@ Binary analysis tools all show a Unix-style man page when invoked with "--help".
 * ROSE: You can find the source code for the tool in the ROSE repository, usually under the "projects" directory, and most often in "projects/BinaryAnalysisTools".
 * Megachiropteran: these tools are available to collaborators and are mostly useful for debugging. BTW, megachiropteran means "big BAT" and "BAT" stands for "binary analysis tool". It also has the distinction of being one half of the most complex common anagram pair in the English language (I'll leave it to you to find the other word, which is much more common than megachiropteran).
 
-
+| __Name__ | __Location__ | __Purpose__ |
+|-------------|------------|------------|
+| astDiffBinary | ROSE | Computes various edit distance metrics to measure the distance between two binary functions. |
+| bat-ana | Megachiropteran | This tool runs the initial steps needed by almost all other analysis tools: parsing ELF and PE containers, initializing simulated virtual memory; deciding which addresses are instructions and decoding them; partitioning decoded addresses into basic blocks and functions; generating the global control flow graph (CFG) and address usage map (AUM); optionally running post-partitioning analyses such as may-return, stack-delta, calling-convention, etc. The results are saved in a binary analysis state file (*.rba) that can be read by other tools. |
+| astDiffBinary | ROSE | Computes various edit distance metrics to measure the distance between two binary functions. |
+| astDiffBinary | ROSE | Computes various edit distance metrics to measure the distance between two binary functions. |
+| astDiffBinary | ROSE | Computes various edit distance metrics to measure the distance between two binary functions. |
+| astDiffBinary | ROSE | Computes various edit distance metrics to measure the distance between two binary functions. |
