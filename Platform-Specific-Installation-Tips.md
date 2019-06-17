@@ -16,6 +16,11 @@ Solution:
 
     sudo yum install libtool-ltdl-devel
 
+
+Typical configuration we use
+* Boost 1.60.0
+* GCC 4.9.3
+
 # How to decide the number of processes to build ROSE
 
 ```
