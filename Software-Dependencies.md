@@ -7,9 +7,9 @@ In order to build ROSE from source code, software dependencies should first be i
 |-------------|------------|------------|------------|
 | [Git](https://git-scm.com)      | Required    | Any recent version     | Used for cloning the ROSE release repository to your local machine. See [Installing Git](#installing-git). |
 | [wget](https://www.gnu.org/software/wget/)      | Required | Any recent version    | Used to download the EDG binary tarball, a C/C++ parser. This is currently (Sep 2015) required even when ROSE is configured without the C/C++ frontend languages. See [Installing wget](#installing-wget).|
-| [GUN Compiler Collection](https://gcc.gnu.org)     | Required | GCC-4.2.4 or later  | To compile ROSE. The gcc, g++, and gfortran compilers are required. Furthermore, all libraries on which ROSE depends should be compiled with the same compiler for best results. See [Installing the GUN Compiler Collection](#installing-the-gUN-compiler-collection). |
-| GNU autotools  | Required (or cmake) | [automake](https://www.gnu.org/software/automake/)-1.11.1 or later; [autoconf](https://www.gnu.org/software/autoconf/autoconf.html)-2.59 or later; libtool-1.5.6 or later | Automake, autoconf, and libtool are used to configure ROSE and generate makefiles. You can install either this dependency or the cmake dependency. See [**Installing GUN Autotools**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__autotools.html). |
-| [CMake](https://cmake.org)  | Required (or autotools) | 2.8.12 or later | Configures ROSE and generates makefiles. You can install either this dependency or the GNU autotools. See [**Installing CMake**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__cmake.html). |
+| [GUN Compiler Collection](https://gcc.gnu.org)     | Required | GCC-4.2.4 or later  | To compile ROSE. The gcc, g++, and gfortran compilers are required. Furthermore, all libraries on which ROSE depends should be compiled with the same compiler for best results. See [Installing the GNU Compiler Collection](#installing-the-gnu-compiler-collection). |
+| GNU autotools  | Required (or cmake) | [automake](https://www.gnu.org/software/automake/)-1.11.1 or later; [autoconf](https://www.gnu.org/software/autoconf/autoconf.html)-2.59 or later; libtool-1.5.6 or later | Automake, autoconf, and libtool are used to configure ROSE and generate makefiles. You can install either this dependency or the cmake dependency. See [Installing GNU Autotools](#installing-gnu-autotools). |
+| [CMake](https://cmake.org)  | Required (or autotools) | 2.8.12 or later | Configures ROSE and generates makefiles. You can install either this dependency or the GNU autotools. See [Installing CMake](#installing-cmake). |
 | [Flex](https://github.com/westes/flex) and [bison](https://www.gnu.org/software/bison/)  | Required | bison-2.4.1 or later | Generates code for lexical analyzers and parsers. See [**Installing flex and bison**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__flexbison.html). |
 | Java Virtual Machine | Required | Sun/Oracle version 7 | Runtime for Java and Fortran frontends in ROSE. See [**Installing the Java runtime environment**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__jre.html). |
 | Java Development Kit | Required (cmake) | Any version 7 | A JDK is required when configuring ROSE with cmake, even if the Java and Fortran frontends are disabled. See [**Installing the Java development kit**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__jdk.html). Avoid Sun/Oracle version 1.7.0_25. |
@@ -135,3 +135,52 @@ apt-get install build-essential
 apt-get install g++ gfortran
 g++ --version # make sure it says 5.4.0
 ```
+
+## Installing GNU Autotools
+
+Instructions for installing GNU autotools, a ROSE software dependency.
+
+**Red Hat Enterprise Linux 7**
+
+Run `yum group install "Development Tools"` as the administrator.
+
+**Debian 7 "Wheezy"**
+
+Run `apt-get install libtool automake` as the administrator.
+
+**Debian 8 "Jessie"**
+
+Run `apt-get install libtool automake` as the administrator.
+
+**Ubuntu 14.04 "Trusty Tahr"**
+
+Run `apt-get install libtool automake` as the administrator.
+
+**Ubuntu 16.04 "Xenial Xerus"**
+
+Run `apt-get install libtool automake` as the administrator.
+
+## Installing CMake
+
+Instructions for installing CMake, a ROSE software dependency.
+
+**Red Hat Enterprise Linux 7**
+
+Run `yum install cmake` as the administrator.
+
+**Debian 7 "Wheezy"**
+
+Run `apt-get install cmake` as the administrator.
+
+**Debian 8 "Jessie"**
+
+Run `apt-get install cmake` as the administrator.
+
+**Ubuntu 14.04 "Trusty Tahr"**
+
+Run `apt-get install cmake` as the administrator.
+
+**Ubuntu 16.04 "Xenial Xerus"**
+
+Run `apt-get install cmake` as the administrator.
+
