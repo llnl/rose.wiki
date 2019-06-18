@@ -8,11 +8,11 @@ A list of tools based on ROSE.
 
 [dotGenerator and dotGeneratorWholeASTGraph](#dotgenerator-and-dotgeneratorwholeastgraph) Generate dot graph dump of AST
 
-pdfGenerator Generate pdf dump of AST
+[pdfGenerator](#pdfgenerator) Generate pdf dump of AST
 
-autoPar Automatic Parallelization using OpenMP
+[autoPar](#autopar) Automatic Parallelization using OpenMP
 
-Declaration Move Tool Re-scoping variable declarations
+[Declaration Move Tool](#declaration-move-tool) Re-scoping variable declarations
 
 ## Binary analysis tools
 
@@ -126,7 +126,7 @@ Type make install-core -j4 under $ROSE_build will build and install the tools in
 dotGeneratorWholeASTGraph provides filter options to show/hide certain AST information.
 
 ```
-  dotGeneratorWholeASTGraph --help
+        dotGeneratorWholeASTGraph --help
         -rose:help                     show this help message
         -rose:dotgraph:asmFileFormatFilter           [0|1]  Disable or enable asmFileFormat filter
         -rose:dotgraph:asmTypeFilter                 [0|1]  Disable or enable asmType filter
@@ -202,3 +202,181 @@ Due to the limitation of visualization tools, dotGenerator and dotGeneratorWhole
 It is recommended to use simplest input code without including any headers to meet the requirement. Alternatively, you can use pdfGenerator to generate a pdf file for large input files.
 
 This page is generated from $ROSE/docs/Rose/Tools/dotGenerator.dox
+
+# PDF Generator
+
+## Overview
+
+This tool will generate a pdf file from a list of input source files. It is especially useful when the AST is too large to be visualized by the Dot graph generators.
+
+## Installation
+
+The source file of the tool is under $ROSE/exampleTranslators/PDFGenerator. Type make install-core -j4 under $ROSE_build will build and install pdfGenerator into $ROSE_INSTALL/bin.
+
+## User Instructions
+
+The translator, pdfGenerator, accepts the following options:
+
+* rose:convertFullAST will conver the full AST, including portions from headers, to the pdf file
+* help will display help information for the tool and ROSE
+
+By default, only the AST from the input files of the command line will be converted to a pdf file.
+
+## Examples
+
+You can run the tool as follows to produce the input.c.pdf output file below:
+
+`pdfGenerator -rose:convertFullAST -c input.c`
+
+This page is generated from $ROSE/docs/Rose/Tools/pdfGenerator.dox
+
+
+# autoPar
+
+## Overview
+
+This tool is an implementation of automatic parallelization using OpenMP. It can automatically insert OpenMP 3.0 directives into input serial C/C++ codes. For input programs with existing OpenMP directives, the tool will double check the correctness when the right option is turned on.
+
+* The source files are currently located in rose/projects/autoParallelization
+* Test input files are located at rose/projects/autoParallelization/tests
+* There is a section 12.7 Automatic Parallelization in the ROSE pdf manual: http://rosecompiler.org/ROSE_UserManual/ROSE-UserManual.pdf
+* More information available at: https://en.wikibooks.org/wiki/ROSE_Compiler_Framework/autoPar
+
+## Installation
+
+Type make install-core -j4 under $ROSE_build will build and install the tool, autoPar, into $ROSE_INSTALL/bin.
+
+## User Instructions
+
+The tool accepts a set of options:
+
+
+```
+     autoPar -help
+     
+     Auto parallelization-specific options
+     -rose:autopar:enable_debug     run automatic parallelization in a debugging mode
+     -rose:autopar:enable_patch     additionally generate patch files for translations
+     -rose:autopar:unique_indirect_index assuming all arrays used as indirect indices have unique elements (no overlapping)
+     -rose:autopar:enable_distance  report the absolute dependence distance of a dependence relation preventing parallelization
+     -annot filename        specify annotation file for semantics of abstractions. This option can be repeated in one command line to load multiple annotation files. 
+     -dumpannot            dump annotation file content
+```
+
+## Examples
+
+### An Simple One
+
+For an example input code:
+```
+/* Only the inner loop can be parallelized
+ */
+void foo()
+{
+  int n=100, m=100;
+  double b[n][m];
+  int i,j;
+  for (i=0;i<n;i++)
+    for (j=0;j<m;j++)
+      b[i][j]=b[i-1][j-1];
+}
+```
+
+You can run the tool as follows:
+
+```
+     autoPar -rose:autopar:unique_indirect_index -rose:autopar:enable_patch inner_only.c
+     
+     Enabling generating patch files for auto parallelization ...
+     Assuming all arrays used as indirect indices have unique elements (no overlapping) ...
+     
+     Unparallelizable loop at line:8 due to the following dependencies:
+     2*2 TRUE_DEP; commonlevel = 2 CarryLevel = (0,0)  Is precise SgPntrArrRefExp:b[i][j]@10:14->SgPntrArrRefExp:b[i - 1][j - 1]@10:21 == -1;* 0;||* 0;== -1;||::
+     
+     Automatically parallelized a loop at line:9 
+```
+
+The generated output file rose_inner_only.c should look like:
+```
+/* Only the inner loop can be parallelized
+ */
+#include "omp.h" 
+void foo()
+{
+  int n = 100;
+  int m = 100;
+  double b[n][m];
+  int i;
+  int j;
+  for (i = 0; i <= n - 1; i += 1) {
+    
+#pragma omp parallel for private (j) firstprivate (n,m,i)
+    for (j = 0; j <= m - 1; j += 1) 
+      b[i][j] = b[i - 1][j - 1];
+  }
+}
+```
+
+### Using Annotations
+
+Annotation files provide additional program information which is traditionally hard for compilers to extract, such as aliasing, side effect information. Multiple annotations files can be loaded in one command line Example annotation files are https://github.com/rose-compiler/rose-develop/blob/master/projects/autoParallelization/tests/floatArray.annot and https://github.com/rose-compiler/rose-develop/blob/master/projects/autoParallelization/tests/funcs.annot .
+
+To use annotation files:
+
+` autoPar -annot floatArray.annot -annot funcs.annot -c interp1_elem2.C`  
+
+
+### Generating Patches
+
+Often users want to see the changed lines only instead of seeing a big output file.
+
+To use the patch generation feature:
+
+The generated patch file should look like:
+
+
+
+
+
+
+### Checking Correctness
+
+AutoPar can examine pre-existing OpenMP directives in an application and verifies that they have correctly accounted for private, reductions and other OMP data-sharing attributes. Sample input file
+
+```
+#include <stdio.h>
+#include <omp.h>
+ 
+int main(int argc, char *argv[]) {
+  int N = 20;
+  int total ;
+  int i,j;
+ 
+#pragma omp parallel for
+  for (j=0;j<N;j++) {
+    for (i=0;i<N;i++) {
+      total += i+j ;
+    }
+  }
+  printf("%d\n", total) ;
+  return 0;
+}
+```
+
+The code above contains a real OpenMP bug someone struggled with while trying to add OMP annotations to their code, submitted here: http://openmp.org/forum/viewtopic.php?f=3&t=821
+
+Running the autoPar as an OpenMP directive checker produces this result:
+
+```
+% autoPar -rose:unparse_tokens -rose:autopar:unique_indirect_index -rose:autopar:enable_diff  -fopenmp -c OMPcheck.cc
+<<<<<<<<<
+user defined      : #pragma omp parallel for
+--------
+OMPcheck.cc:11
+compiler generated:#pragma omp parallel for private (i) reduction (+:total)
+>>>>>>>> 
+```
+
+The output above from autoPar indicates that the OMP pragma is missing an OpenMP 'private' declaration for the variable 'i', and a reduction annotation for the variable 'total'.
+
+This page is generated from $ROSE/docs/Rose/Tools/autoPar.dox
