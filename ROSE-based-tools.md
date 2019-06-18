@@ -4,9 +4,9 @@ A list of tools based on ROSE.
 
 ## Source transformation tools
 
-identityTranslator Simplest source-to-source translator built using ROSE.
+[identityTranslator](#identity-translator) Simplest source-to-source translator built using ROSE.
 
-dotGenerator and dotGeneratorWholeASTGraph Generate dot graph dump of AST
+[dotGenerator and dotGeneratorWholeASTGraph](#) Generate dot graph dump of AST
 
 pdfGenerator Generate pdf dump of AST
 
@@ -58,3 +58,147 @@ Binary analysis tools all show a Unix-style man page when invoked with "--help".
 | x86-call-targets | ROSE | A low-level function that disassembles all bytes and reports the target addresses for all x86 CALL instructions it finds. This is part of a work flow to find the best address at which to map non-PIC code. |
 | x86-function-vas | ROSE | A low-level tool that reports addresses of functions. This is part of a work flow to find the best address at which to map non-PIC code. |
 | xml2json | ROSE | Translates the XML produced by `boost::serialization` to JSON and is able to handle XML inputs that are many gigabytes. |
+
+
+# Identity Translator
+
+## Overview
+
+This tool is the simplest tool built using ROSE. It takes input source files , builds AST, and then unparses the AST back to compilable source code. It tries its best to preserve everything from the input file. Any other ROSE-based tools can be built using this tool's skeleton by adding customized AST analysis and transformation.
+
+```
+#include "rose.h"
+int main(int argc, char *argv[]){
+  // Build the AST used by ROSE
+  SgProject *project = frontend(argc, argv);
+  // Run internal consistency tests on AST
+  AstTests::runAllTests(project);
+  // Insert your own manipulation of the AST here...
+  // Generate source code from AST and call the vendor's compiler
+  return backend(project);
+}
+```
+
+## Installation
+
+Type make install-core -j4 under $ROSE_build will build and install this tool into $ROSE_INSTALL/bin.
+
+## User Instructions
+
+There are too many options to be displayed here. So please refer to –help for details.
+
+* –help will display help information for the tool
+
+## Examples
+
+You can run the tool as follows to produce an output file rose_input.c file below:
+
+```
+identityTranslator -c input.c
+```
+
+## Limitations
+
+Due to limitations of the frontends used by ROSE and some internal processing, identityTranslator cannot generate 100% identical output compared to the input file. Some notable changes it may introduce include:
+
+* "int a, b, c;" are transformed to three SgVariableDeclaration statements,
+* macros are expanded
+* extra brackets are added around constants of typedef types (e.g. c=Typedef_Example(12); is translated in the output to c = Typedef_Example((12));)
+* NULL is converted to 0
+
+This page is generated from $ROSE/docs/Rose/Tools/identityTranslator.dox
+
+# dotGenerator and dotGeneratorWholeASTGraph
+
+## Overview
+
+There are two tools to generate AST graphs in dot format. They are:
+
+* dotGenerator: a simple AST graph generator showing essential nodes and edges only.
+* dotGeneratorWholeASTGraph: generating a whole AST graph showing more details.
+
+## Installation
+
+Type make install-core -j4 under $ROSE_build will build and install the tools into $ROSE_INSTALL/bin.
+
+## User Instructions
+
+dotGeneratorWholeASTGraph provides filter options to show/hide certain AST information.
+
+```
+  dotGeneratorWholeASTGraph --help
+        -rose:help                     show this help message
+        -rose:dotgraph:asmFileFormatFilter           [0|1]  Disable or enable asmFileFormat filter
+        -rose:dotgraph:asmTypeFilter                 [0|1]  Disable or enable asmType filter
+        -rose:dotgraph:binaryExecutableFormatFilter  [0|1]  Disable or enable binaryExecutableFormat filter
+        -rose:dotgraph:commentAndDirectiveFilter     [0|1]  Disable or enable commentAndDirective filter
+        -rose:dotgraph:ctorInitializerListFilter     [0|1]  Disable or enable ctorInitializerList filter
+        -rose:dotgraph:defaultFilter                 [0|1]  Disable or enable default filter
+        -rose:dotgraph:defaultColorFilter            [0|1]  Disable or enable defaultColor filter
+        -rose:dotgraph:edgeFilter                    [0|1]  Disable or enable edge filter
+        -rose:dotgraph:expressionFilter              [0|1]  Disable or enable expression filter
+        -rose:dotgraph:fileInfoFilter                [0|1]  Disable or enable fileInfo filter
+        -rose:dotgraph:frontendCompatibilityFilter   [0|1]  Disable or enable frontendCompatibility filter
+        -rose:dotgraph:symbolFilter                  [0|1]  Disable or enable symbol filter
+        -rose:dotgraph:emptySymbolTableFilter        [0|1]  Disable or enable emptySymbolTable filter
+        -rose:dotgraph:typeFilter                    [0|1]  Disable or enable type filter
+        -rose:dotgraph:variableDeclarationFilter     [0|1]  Disable or enable variableDeclaration filter
+        -rose:dotgraph:variableDefinitionFilter      [0|1]  Disable or enable variableDefinitionFilter filter
+        -rose:dotgraph:noFilter                      [0|1]  Disable or enable no filtering
+     Current filter flags' values are: 
+              m_asmFileFormat = 0 
+              m_asmType = 0 
+              m_binaryExecutableFormat = 0 
+              m_commentAndDirective = 1 
+              m_ctorInitializer = 0 
+              m_default = 1 
+              m_defaultColor = 1 
+              m_edge = 1 
+              m_emptySymbolTable = 0 
+              m_expression = 0 
+              m_fileInfo = 1 
+              m_frontendCompatibility = 0 
+              m_symbol = 0 
+              m_type = 0 
+              m_variableDeclaration = 0 
+              m_variableDefinition = 0 
+              m_noFilter = 0  
+```
+## Visualization of dot files
+
+To visualize the generated dot graph, you have to install
+
+* Graphviz: http://www.graphviz.org/Download.php
+* ZGRViewer: http://zvtm.sourceforge.net/zgrviewer.html#download. (Version 0.8.x is recommended since 0.9.x has a bugs like inversed (reversed) direction to drag a graph around.)
+
+Please note that you have to configure ZGRViewer to have correct paths to some commands it uses. You can do it from its configuration/setting menu item. Or directly modify the text configuration file (.zgrviewer).
+
+You have to configure the run.sh script of zgrviewer to have a correct path also
+
+```
+    #!/bin/sh
+    
+    # If you want to be able to run ZGRViewer from any directory,
+    # set ZGRV_HOME to the absolute path of ZGRViewer's main directory
+    # e.g. ZGRV_HOME=/usr/local/zgrviewer
+    
+    ZGRV_HOME=/home/liao6/opt/zgrviewer-0.8.1
+    
+    java -jar $ZGRV_HOME/target/zgrviewer-0.8.1.jar "$@"
+```
+
+## Examples
+
+You can run the tool as follows to produce dot files:
+
+```
+    dotGeneratorWholeASTGraph -c ttt.c
+    run.sh ttt.c_WholeAST.dot
+```
+## Limitation
+
+Due to the limitation of visualization tools, dotGenerator and dotGeneratorWholeASTGraph have a threshold of the max number of nodes supported. Once the threshold is reached, the tools will give up and report an error.
+
+It is recommended to use simplest input code without including any headers to meet the requirement. Alternatively, you can use pdfGenerator to generate a pdf file for large input files.
+
+This page is generated from $ROSE/docs/Rose/Tools/dotGenerator.dox
