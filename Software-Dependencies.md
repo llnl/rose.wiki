@@ -20,26 +20,26 @@ The following table lists optional packages for advanced users.
 
 | __Software component__ | __Necessity__ | __Supported Versions__ | __Purpose__ |
 |-------------|------------|------------|------------|
-| [Python](https://www.python.org)       | Required    | 3     | Needed for the ROSE Python frontend. See [**Installing Python**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__python.html). |
-| Doxygen      | Optional    | 1.8.1 through 1.8.10     | Generates local copies of the online documentation. See [**Installing Oxygen**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__doxygen.html). |
-| [GraphViz](http://graphviz.org)     | Optional    | Any recent version    | For visualizing graphs such as control flow graphs. See [**Installing GraphViz**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__graphviz.html). |
-| [ZGRViewer](http://zvtm.sourceforge.net/zgrviewer.html) | Optional | Any recent version | A free Java program for interactive visualization of graphs, supporting features like zooming and panning. See [**Installing ZGRViewer**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__zgrviewer.html). |
+| [Python](https://www.python.org)       | Required    | 3     | Needed for the ROSE Python frontend. See [Installing Python](#installing-python). |
+| Doxygen      | Optional    | 1.8.1 through 1.8.10     | Generates local copies of the online documentation. See [Installing Oxygen](#installing-oxygen). |
+| [GraphViz](http://graphviz.org)     | Optional    | Any recent version    | For visualizing graphs such as control flow graphs. See [Installing GraphViz](#installing-graphviz). |
+| [ZGRViewer](http://zvtm.sourceforge.net/zgrviewer.html) | Optional | Any recent version | A free Java program for interactive visualization of graphs, supporting features like zooming and panning. See [Installing ZGRViewer](#installing-zgrviewer). |
 | [LaTex](https://www.latex-project.org) | Optional | Any recent version | For generating PDF documentation from TeX/LaTeX sources. |
 | [dot2tex](https://github.com/kjellmf/dot2tex) | Optional | Any recent version | Generates TeX versions of graphs for inclusion into documentation. |
-| [Qt](https://www.qt.io) | Optional | 4 | For building ROSE's tools that have a graphical user interface. See [**Installing Qt**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__qt.html). |
-| [GraphicsMagick](http://www.graphicsmagick.org) | Optional | Any recent version | See [**Installing GraphicsMagick**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__graphicsmagick.html). |
-| Relational database system | Optional | [SQLite3](https://sqlite.org/index.html) and/or [PostgreSQL](https://www.postgresql.org) | For tools that store results in a database. See [**Installing a Relational Database Management System**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__database.html). |
-| GNU readline | Optional | ? |  For command-line editing in interactive tools. See [**Installing GNU readline**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__readline.html). |
-| [libmagic](https://packages.debian.org/unstable/libdevel/libmagic-dev) | Optional | 3 | For identifying magic numbers in binary analysis. See [**Installing libmagic**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__dlib.html). |
-| [yaml-cpp](https://github.com/jbeder/yaml-cpp) | Optional | 0.5.1 through 0.5.3 | For reading YAML or JSON configuration files and storing results. Yaml-cpp must be compiled against the same version of boost used by ROSE. See [**Installing YAML-cpp**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__yamlcpp.html). |
-| [Dlib](http://dlib.net) | Optional | 18.11 - 18.18 | For certain binary analysis algorithms. See [**Installing Dlib**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__dlib.html). |
-| [Wt](https://www.webtoolkit.eu/wt) | Optional | 3.3.3 through 3.3.7 | For binary analysis tools that present results through a web server. Wt must be compiled against the same version of Boost used by ROSE. See [**Installing Wt**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__wt.html). |
+| [Qt](https://www.qt.io) | Optional | 4 | For building ROSE's tools that have a graphical user interface. See [Installing Qt](#installing-qt). |
+| [GraphicsMagick](http://www.graphicsmagick.org) | Optional | Any recent version | See [Installing GraphicsMagick](#installing-graphicsmagick). |
+| Relational database system | Optional | [SQLite3](https://sqlite.org/index.html) and/or [PostgreSQL](https://www.postgresql.org) | For tools that store results in a database. See [Installing a Relational Database Management System](#installing-a-relational-database-management-system). |
+| GNU readline | Optional | ? |  For command-line editing in interactive tools. See [Installing GNU readline](#installing-gnu-readline). |
+| [libmagic](https://packages.debian.org/unstable/libdevel/libmagic-dev) | Optional | 3 | For identifying magic numbers in binary analysis. See [Installing libmagic](#installing-libmagic). |
+| [yaml-cpp](https://github.com/jbeder/yaml-cpp) | Optional | 0.5.1 through 0.5.3 | For reading YAML or JSON configuration files and storing results. Yaml-cpp must be compiled against the same version of boost used by ROSE. See [Installing YAML-cpp](#installing-yaml-cpp). |
+| [Dlib](http://dlib.net) | Optional | 18.11 - 18.18 | For certain binary analysis algorithms. See [Installing Dlib](#installing-dlib). |
+| [Wt](https://www.webtoolkit.eu/wt) | Optional | 3.3.3 through 3.3.7 | For binary analysis tools that present results through a web server. Wt must be compiled against the same version of Boost used by ROSE. See [Installing Wt](#installing-wt). |
 | [Yices](http://yices.csl.sri.com) | Optional | 1.0.34 | An SMT solver used by certain binary analysis algorithms. |
-| Cryptography libs | Optional | libssl, libxml-2, libgcrypt-11 | For various analysis algorithms that use cryptographic functions. See [**Installing cryptography libraries**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__crypto.html). |
-| [libxml2](http://xmlsoft.org) | Optional | Any recent version | For parsing XML files in certain tools such as roseHPCT and BinaryContextLookup. See [**Installing libxml2**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__libxml2.html). |
+| Cryptography libs | Optional | libssl, libxml-2, libgcrypt-11 | For various analysis algorithms that use cryptographic functions. See [Installing cryptography libraries](#installing-cryptography-libraries). |
+| [libxml2](http://xmlsoft.org) | Optional | Any recent version | For parsing XML files in certain tools such as roseHPCT and BinaryContextLookup. See [Installing libxml2](#installing-libxml2). |
 | MPI | Optional | ? |  For features in ROSE that allow for distributed parallel AST traversals. |
-| Haskell compiler | Optional | [ghc](https://www.haskell.org/ghc/)-6.10.x | For ROSE API Haskell bindings so that tools can be written in Haskell. ROSE does not parse or support source-to-source analysis and transformation of the Haskell language. See [**Installing Haskell**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__haskell.html). |
-| [libdwarf](https://www.prevanders.net/dwarf.html) and [libel](https://sourceware.org/elfutils/) | Optional | dwarf-20160613 - 20170416; libelf-0.133 - 0.169 |  Used by binary analysis to parse DWARF debugging information. ROSE has its own internal, portable ELF parser, but libdwarf depends on the libelf parser. See [**Installing libdwarf and libelf**](http://rosecompiler.org/ROSE_HTML_Reference/group__installing__dwarf.html). |
+| Haskell compiler | Optional | [ghc](https://www.haskell.org/ghc/)-6.10.x | For ROSE API Haskell bindings so that tools can be written in Haskell. ROSE does not parse or support source-to-source analysis and transformation of the Haskell language. See [Installing Haskell](#installing-haskell). |
+| [libdwarf](https://www.prevanders.net/dwarf.html) and [libel](https://sourceware.org/elfutils/) | Optional | dwarf-20160613 - 20170416; libelf-0.133 - 0.169 |  Used by binary analysis to parse DWARF debugging information. ROSE has its own internal, portable ELF parser, but libdwarf depends on the libelf parser. See [Installing libdwarf and libelf](#installing-dwarf-and-libelf). |
 
 In the tables above, the "Regularly tested" column lists the versions that are used during integration testing and portability testing. Integration testing is part of the ROSE software release process, but portability testing occurs on a separate schedule and covers only selected ROSE releases. Additional software versions are tested by ROSE authors and users in an ad hoc manner and not recorded in these tables.
 
@@ -388,3 +388,230 @@ Follow the Debian 8 instructions.
 **Ubuntu 16.04 "Xenial Xerus"**
 
 Follow the Debian 8 instructions
+
+## Installing Qt
+
+Instructions for installing [Qt](https://www.qt.io), a ROSE software dependency.
+
+**Red Hat Enterprise Linux 7**
+**Debian 8 "Jessie"**
+
+Run `apt-get install libqt4-dev qt4-dev-tools` as the administrator.
+
+**Ubuntu 14.04 "Trusty Tahr"**
+
+Run `apt-get install libqt4-dev qt4-dev-tools` as the administrator.
+
+**Ubuntu 16.04 "Xenial Xerus"**
+
+Run `apt-get install libqt4-dev qt4-dev-tools` as the administrator.
+
+## Installing GraphicsMagick
+
+Instructions for installing [GraphicsMagick](http://www.graphicsmagick.org), a ROSE software dependency.
+
+**Red Hat Enterprise Linux 7**
+**Debian 7 "Wheezy"**
+
+Run `apt-get install libgraphicsmagick-dev` as the administrator.
+
+**Debian 8 "Jessie"**
+
+Run `apt-get install libgraphicsmagick-dev` as the administrator.
+
+**Ubuntu 14.04 "Trusty Tahr"**
+
+Run `apt-get install libgraphicsmagick-dev` as the administrator.
+
+**Ubuntu 16.04 "Xenial Xerus"**
+
+Run `apt-get install libgraphicsmagick-dev` as the administrator.
+
+## Installing a Relational Database Management System
+
+Instructions for installing [SQLite3](https://sqlite.org/index.html) and/or [PostgreSQL](https://www.postgresql.org), a ROSE software dependency.
+
+This document only describes how to install the libraries used by ROSE; it does not describe how to set up or manage a database system.
+
+**Red Hat Enterprise Linux 7**
+**Debian 7 "Wheezy"**
+
+Run `apt-get install libsqlite3-dev` and/or `apt-get install libpqxx3-dev postgresql` as the administrator.
+
+The "postgresql" package is required only if you wish to run the PostgreSQL server locally.
+
+**Debian 8 "Jessie"**
+
+Run `apt-get install libsqlite3-dev` and/or `apt-get install libpqxx3-dev postgresql` as the administrator.
+
+The "postgresql" package is required only if you wish to run the PostgreSQL server locally.
+
+**Ubuntu 14.04 "Trusty Tahr"**
+
+Run `apt-get install libsqlite3-dev` and/or `apt-get install libpqxx3-dev postgresql` as the administrator.
+
+The "postgresql" package is required only if you wish to run the PostgreSQL server locally.
+
+**Ubuntu 16.04 "Xenial Xerus"**
+
+Run `apt-get install libsqlite3-dev` and/or `apt-get install libpqxx3-dev postgresql` as the administrator.
+
+The "postgresql" package is required only if you wish to run the PostgreSQL server locally.
+
+## Installing GNU readline
+
+Instructions for installing GNU readline, a ROSE software dependency.
+
+**Red Hat Enterprise Linux 7**
+
+Run `yum install readline-devel` as the administrator.
+
+**Debian 7 "Wheezy"**
+
+Run `apt-get install libreadline-dev` as the administrator.
+
+**Debian 8 "Jessie"**
+
+Run `apt-get install libreadline-dev` as the administrator.
+
+In addition, you may need to find the libreadline library and make a symbolic link in a directory that's normally searched. Do this only if you receive readline link errors in the final ROSE linking step.
+
+**Ubuntu 14.04 "Trusty Tahr"**
+
+Run `apt-get install libreadline-dev` as the administrator.
+
+**Ubuntu 16.04 "Xenial Xerus"**
+
+Run `apt-get install libreadline-dev` as the administrator.
+
+## Installing libmagic
+
+Instructions for installing libmagic, a ROSE software dependency.
+
+**Red Hat Enterprise Linux 7**
+**Debian 7 "Wheezy"**
+
+Run apt-get install libmagic-dev as the administrator.
+
+**Debian 8 "Jessie"**
+
+Run apt-get install libmagic-dev as the administrator.
+
+**Ubuntu 14.04 "Trusty Tahr"**
+
+Run apt-get install libmagic-dev as the administrator.
+
+**Ubuntu 16.04 "Xenial Xerus"**
+
+Run apt-get install libmagic-dev as the administrator.
+
+## Installing YAML-cpp
+
+Instructions for installing [YAML-cpp](https://github.com/jbeder/yaml-cpp), a ROSE software dependency.
+
+You must install this library from source code unless you're compiling ROSE using your system's default Boost libraries. If you've compiled your own boost libraries then also compile yaml-cpp using that same boost. We recommend that you install yaml-cpp into a directory whose name includes the yaml-cpp version number, the boost version number, and the compiler version number.
+
+```
+BOOST_ROOT=/my/boost/installation/directory
+YAMLCPP_ROOT=/my/yamlcpp/installation/directory
+# Download source code to ~/Downloads/yaml-cpp-0.5.1.tar.gz, then...
+tar xf ~/Downloads/yaml-cpp-0.5.1.tar.gz
+mkdir yaml-cpp-0.5.1/_build
+cd yaml-cpp-0.5.1/_build
+cmake .. -DBOOST_ROOT=$BOOST_ROOT -DCMAKE_INSTALL_PREFIX=$YAMLCPP_ROOT
+make install
+```
+
+## Installing Dlib
+
+nstructions for installing [Dlib](http://dlib.net), a ROSE software dependency.
+
+Dlib is trivial to install. Just download the tarball and unpack it into your desired installation directory. Dlib is a headers-only library – there is nothing to compile.
+
+## Installing Wt
+
+nstructions for installing [Wt](http://www.webtoolkit.eu/wt), a ROSE software dependency.
+
+Since Wt depends on Boost, we recommend that you compile Wt from scratch rather than using a version already packaged for your distribution. It is wise to install Wt into a directory whose name includes the Wt version number, the boost version number, and the compiler version number.
+
+```
+# Download Wt source code, then do the following:
+BOOST_ROOT=/my/boost/installation/directory
+WT_ROOT=/my/desired/wt/installation/directory
+tar xf wt-3.3.7.tar.gz
+mkdir wt-3.3.7/_build
+cd wt-3.3.7/_build
+cmake .. -DBOOST_ROOT=$BOOST_ROOT -DWT_WRASTERIMAGE_IMPLEMENTATION=GraphicsMagick \
+         -DCMAKE_INSTALL_PREFIX=$WT_ROOT -DCONFIGDIR=$WT_ROOT/etc/wt
+make install
+```
+
+## Installing cryptography libraries
+
+Instructions for installing cryptography libraries that are ROSE software dependencies.
+
+**Red Hat Enterprise Linux 7**
+
+Run these commands as the administrator:
+```
+yum install libgcrypt-devel
+yum install openssl-devel
+```
+**Debian 8 "Jessie"**
+
+Run `apt-get install libssl-dev libgcrypt11-dev` as the administrator.
+
+**Ubuntu 14.04 "Trusty Tahr"**
+
+Run `apt-get install libssl-dev libgcrypt11-dev` as the administrator.
+
+**Ubuntu 16.04 "Xenial Xerus"**
+
+Run `apt-get install libssl-dev libgcrypt11-dev` as the administrator.
+
+## Installing libxml2
+
+Instructions for installing [libxml2](http://xmlsoft.org), a ROSE software dependency.
+
+**Red Hat Enterprise Linux 7**
+
+Run `yum install libxml2-devel` as the administrator.
+
+**Debian 8 "Jessie"**
+
+Run `apt-get install libxml2-dev` as the administrator.
+
+**Ubuntu 14.04 "Trusty Tahr"**
+
+Run `apt-get install libxml2-dev` as the administrator.
+
+**Ubuntu 16.04 "Xenial Xerus"**
+
+Run `apt-get install libxml2-dev` as the administrator.
+
+## Installing Haskell
+
+Instructions for installing [ghc](https://www.haskell.org/ghc/), a ROSE software dependency.
+
+The Glasgow Haskell compiler, ghc, is installed by running "configure" and "make install". That should be all that is required. ROSE will detect the existence of "ghc" at "configure" time and setup what is required internally. To turn off the use of Haskell support, use the configure option "\--with-haskell=no".
+
+Note that ROSE enforces a particular version of ghc because ROSE requires some default modules that have been removed in more recently released versions of ghc.
+
+## Installing libdwarf and libelf
+
+Instructions for installing [libdwarf](https://www.prevanders.net/dwarf.html) and [libel](https://sourceware.org/elfutils/), a ROSE software dependency.
+
+**Installing libelf**
+
+Although ROSE has its own builtin, portable ELF parser, the libelf library is a dependency of libdwarf, which is how ROSE parses DWARF debugging sections.
+
+To install libelf, download the source code and configure it using the C compiler version corresponding to the C++ compiler used to install ROSE. After configuring, run "make install" in the "libelf" subdirectory. Do not run "make install" in the top directory because doing so will install a "dwarf.h" header file which is incompatible with the one used by libdwarf.
+
+The libelf versions that work with libdwarf-20160613 through libdwarf-20161124 are libelf-0.133 through libelf-0.164; libdwarf-20170416 supports libelf-0.133 through libelf-169.
+
+**Installing libdwarf**
+
+To install libdwarf, download the source code and in the "libdwarf" subdirectory, run "configure" and "make". The "--enable-shared" and "--disable-nonshared" configure switches should be used.
+
+The makefiles don't have "install" targets, so libdwarf must be installed manually. Copy libdwarf.so.1 to the installation prefix's "lib" directory and create a symbolic link named libdwarf.so. Also copy dwarf.h and libdwarf.h to the installation prefix's "include" directory.
+
