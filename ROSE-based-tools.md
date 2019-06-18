@@ -6,7 +6,7 @@ A list of tools based on ROSE.
 
 [identityTranslator](#identity-translator) Simplest source-to-source translator built using ROSE.
 
-[dotGenerator and dotGeneratorWholeASTGraph](#) Generate dot graph dump of AST
+[dotGenerator and dotGeneratorWholeASTGraph](#dotgenerator-and-dotgeneratorwholeastgraph) Generate dot graph dump of AST
 
 pdfGenerator Generate pdf dump of AST
 
