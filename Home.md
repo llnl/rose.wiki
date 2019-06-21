@@ -27,9 +27,9 @@
 # Community 
   * The ROSE [Wikibook](http://wiki.rosecompiler.org/) is the community editable documentation.
 
-# Old installing guide
+# Rose Old Installing Guide
 
-  [ROSE Installing](http://rosecompiler.org/ROSE_HTML_Reference/installation.html)
+  * [ROSE Installing](http://rosecompiler.org/ROSE_HTML_Reference/installation.html)
 
 # Individual Projects
   * Compass Manual ([pdf](http://rosecompiler.org/compass.pdf))
