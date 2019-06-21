@@ -8,7 +8,7 @@ A list of tools based on ROSE.
 
 [dotGenerator and dotGeneratorWholeASTGraph](#dotgenerator-and-dotgeneratorwholeastgraph) Generate dot graph dump of AST
 
-[pdfGenerator](#pdfgenerator) Generate pdf dump of AST
+[pdfGenerator](#pdf-generator) Generate pdf dump of AST
 
 [autoPar](#autopar) Automatic Parallelization using OpenMP
 
