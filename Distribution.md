@@ -15,7 +15,7 @@ git clone -b release https://github.com/rose-compiler/rose
 
 ## Development Branch
 
-This [branch](https://github.com/rose-compiler/rose/tree/develop) undergo a limited amount of testing and is intended for those users that require the latest bleeding edge versions and aren't afraid to get their hands dirty in source code. The "limited" testing includes running more than 50,000 tests on numerous operating systems and backend compilers for approximately three hours.
+This [branch](https://github.com/rose-compiler/rose/tree/develop) undergoes a limited amount of testing and is intended for those users that require the latest bleeding edge versions and aren't afraid to get their hands dirty in source code. The "limited" testing includes running more than 50,000 tests on numerous operating systems and backend compilers for approximately three hours.
 
 ```
 git clone -b develop https://github.com/rose-compiler/rose
