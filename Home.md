@@ -11,25 +11,27 @@
  * [Step by step Guides](https://github.com/rose-compiler/rose/wiki/Step-by-step-Guides)
 
 # For Users of ROSE-based Tools
-  * ROSE-based Tools ([html](http://rosecompiler.org/ROSE_HTML_Reference/rosetools.html))
+  * [ROSE-based Tools](https://github.com/rose-compiler/rose/wiki/ROSE-based-tools)
   
 # For Developers of ROSE-based Tools 
   * [FAQ](https://en.wikibooks.org/wiki/ROSE_Compiler_Framework/FAQ)
-  * General Tutorials:[pdf](http://rosecompiler.org/ROSE_Tutorial/ROSE-Tutorial.pdf)
   * Binary Analysis Tutorials: [hmtl](http://rosecompiler.org/ROSE_HTML_Reference/binary_tutorial.html)
   * ROSE Library API Doxygen docs: [hmtl](http://rosecompiler.org/ROSE_HTML_Reference/index.html)
 
 # For Developers of ROSE Core libraries
-  * Developer's Guide ([pdf](http://rosecompiler.org/docs/snapshots/ROSE_DeveloperInstructions%20w%20Dis.pdf))
-  * User Manaual ([pdf](http://rosecompiler.org/docs/snapshots/Edited%20ROSE-UserManual%209_10_231.pdf))
-  * Documentation snapshots are available for download to use offline here: rosecompiler.org/docs/snapshots/.
+
 
 # Community 
   * The ROSE [Wikibook](http://wiki.rosecompiler.org/) is the community editable documentation.
 
-# Rose Old Installing Guide
-
-  * [ROSE Installing](http://rosecompiler.org/ROSE_HTML_Reference/installation.html)
+# Old Resources
+These resources are no longer updated and out of date, but still contain some useful information.
+  * Old [ROSE Installing](http://rosecompiler.org/ROSE_HTML_Reference/installation.html)
+  * Old [FAQ](https://en.wikibooks.org/wiki/ROSE_Compiler_Framework/FAQ)
+  * Developer's Guide ([pdf](http://rosecompiler.org/docs/snapshots/ROSE_DeveloperInstructions%20w%20Dis.pdf))
+  * User Manaual ([pdf](http://rosecompiler.org/docs/snapshots/Edited%20ROSE-UserManual%209_10_231.pdf))
+  * General Tutorials ([pdf](http://rosecompiler.org/ROSE_Tutorial/ROSE-Tutorial.pdf))
+  * Documentation snapshots are available for download to use offline here: [rosecompiler.org/docs/snapshots](http://rosecompiler.org/docs/snapshots/).
 
 # Individual Projects
   * Compass Manual ([pdf](http://rosecompiler.org/compass.pdf))
