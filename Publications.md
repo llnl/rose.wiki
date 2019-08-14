@@ -1,3 +1,14 @@
+<!--
+Format for adding papers
+
+*** [TITLE](LINK)
+
+DESCRIPTION
+
+> CITATION
+
+-->
+
 This page contains some of the research papers associated with the ROSE project over the last several years. For numerous reasons, we feel that the latest papers are the best papers, this is likely typical of any ambitious project; but we have included everything for completeness. It is hoped that the underlying goal within each paper of supporting the use of high-level abstractions will be clear together with our attempts to address the performance issues required for the use of high-level abstractions within scientific computing.
 
 # 2019
@@ -11,17 +22,21 @@ This page contains some of the research papers associated with the ROSE project 
 # 2015
 
 ### [Enhancing domain specific language implementations through ontology](https://dl.acm.org/citation.cfm?doid=2830018.2830022)
+
 > C. Liao, P. Lin, D. J. Quinlan, Y. Zhao, and X. Shen, “Enhancing domain specific language implementations through ontology,” in Proceedings of the 5th international workshop on domain-specific languages and high-level frameworks for high performance computing, New York, NY, USA, 2015, p. 3:1–3:9.
 
 ### [Experiences of using the openmp accelerator model to port DOE stencil applications](https://link.springer.com/chapter/10.1007%2F978-3-319-24595-9_4)
+
 > P. Lin, C. Liao, D. J. Quinlan, and S. Guzik, “Experiences of using the openmp accelerator model to port DOE stencil applications,” in Openmp: heterogenous execution and data movements – 11th international workshop on openmp, IWOMP 2015, aachen, germany, october 1-2, 2015, proceedings, 2015, pp. 45-59. 
 
 ### [Supporting multiple accelerators in high-level programming models](https://dl.acm.org/citation.cfm?doid=2712386.2712405)
+
 > Y. Yan, P. Lin, C. Liao, B. R. de Supinski, and D. J. Quinlan, “Supporting multiple accelerators in high-level programming models,” in Proceedings of the sixth international workshop on programming models and applications for multicores and manycores, New York, NY, USA, 2015, pp. 170-180. 
 
 # 2014
 
 ### [Verification of polyhedral optimizations with constant loop bounds in finite state space computations](https://link.springer.com/chapter/10.1007%2F978-3-662-45231-8_41)
+
 > M. Schordan, P. Lin, D. Quinlan, and L. Pouchet, “Verification of polyhedral optimizations with constant loop bounds in finite state space computations,” in Leveraging applications of formal methods, verification and validation. specialized techniques and applications, T. Margaria and B. Steffen, Eds., Springer Berlin Heidelberg, 2014, vol. 8803, pp. 493-508. 
 
 # 2013
