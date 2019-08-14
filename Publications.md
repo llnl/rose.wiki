@@ -165,61 +165,61 @@ This paper describes an approach to extending automatic parallelization to optim
 
 # 2001-2005
 
-### [Improving the computational intensity of unstructured mesh applications]()
+### [Improving the computational intensity of unstructured mesh applications](https://dl.acm.org/citation.cfm?id=1088195)
 
 This paper is about the optimization of unstructured grid applications and represent preparatory work for future automated transformations specific to unstructured grid applications within DOE using ROSE.
 
 > B. S. White, S. A. McKee, B. R. de Supinski, B. Miller, D. Quinlan, and M. Schulz, “Improving the computational intensity of unstructured mesh applications,” in Proceedings of the 19th annual international conference on supercomputing, 2005, pp. 341-350. 
 
-### [Applying loop optimizations to object-oriented abstractions through general classification of array semantics]()
+### [Applying loop optimizations to object-oriented abstractions through general classification of array semantics](https://link.springer.com/chapter/10.1007/11532378_19)
 
 This paper outlines an approach to the optimization of user-defined abstractions. This work represents a substantial goal for ROSE and an initial work by us on the general subject of how to write code at a very high level of abstraction and have the lower level code required to get good performance be automatically generated. This paper covers the details of optimizing object-oriented abstractions usingROSE. Unfortunately, ROSE is not mentioned anywhere in the paper, a ridiculous oversight, but oh well. The subject is the optimization, not the ROSE compiler infrastructure.
 
 > Q. Yi and D. Quinlan, “Applying loop optimizations to object-oriented abstractions through general classification of array semantics,” in Languages and compilers for high performance computing, Springer, 2005, pp. 253-267. 
 
-### [Classification and utilization of abstractions for optimization]()
+### [Classification and utilization of abstractions for optimization](https://link.springer.com/chapter/10.1007/11925040_5)
 
 This paper is a general introduction to recent work in the ROSE project.
 
 > D. Quinlan, M. Schordan, Q. Yi, and A. Saebjornsen, Classification and utilization of abstractions for optimization, Springer, 2006. 
 
-### [A Source-To-Source Architecture for User-Defined Optimizations]()
+### [A Source-To-Source Architecture for User-Defined Optimizations](https://link.springer.com/chapter/10.1007/978-3-540-45213-3_27)
 
 This paper covers the architecture of ROSE as a project.
 
 > Schordan M., Quinlan D., “A Source-To-Source Architecture for User-Defined Optimizations”, Joint Modular Languages Conference held in conjunction with EuroPar’03, Austria, August 2003
 
-### [Semantic-Driven Parallelization of Loops Operating on User-Defined Containers]()
+### [Semantic-Driven Parallelization of Loops Operating on User-Defined Containers](https://link.springer.com/chapter/10.1007/978-3-540-24644-2_34)
 
 This paper is the informal proceedings version and demonstrates the optimization of generalized container abstractions and is related to Active Library research (or so I understand). It is also related to Telescoping Language research. The paper demonstrates a few of the newest features in ROSE and has served an an introduction for the authors into the optimization of the STL library more generally.
 
 > Daniel J. Quinlan, Markus Schordan, Qing Yi, Bronis R. de Supinski: Semantic-Driven Parallelization of Loops Operating on User-Defined Containers. LCPC 2003: 524-538
 
-### [A C++ Infrastructure for Automatic Introduction and Translation of OpenMP Directives]()
+### [A C++ Infrastructure for Automatic Introduction and Translation of OpenMP Directives](https://link.springer.com/chapter/10.1007/3-540-45009-2_2)
 
 This paper demonstrates the use of ROSE to recognize OpenMP pragmas and, using the Nanos OpenMP runtime library, build a subset of an OpenMP specific compiler for C++.
 
 > Daniel J. Quinlan, Markus Schordan, Qing Yi, Bronis R. de Supinski: A C++ Infrastructure for Automatic Introduction and Translation of OpenMP Directives. WOMPAT 2003: 13-25
 
-### [Treating a User-Deﬁned Parallel Library as a Domain-Speciﬁc Language ]()
+### [Treating a User-Deﬁned Parallel Library as a Domain-Speciﬁc Language](https://www.osti.gov/biblio/15013476)
 
 This paper is specific to compile-time optimization of array classes. It demonstrates what was at the time the most current work on the compile-time optimization of an array class library. ROSE is more general, but this paper is very specific to the optimization of a single library.
 
 > Quinlan, D. J., Miller, B., Philip, B., and Schordan, M. 2002. Treating a User-Defined Parallel Library as a Domain-Specific Language. In Proceedings of the 16th international Parallel and Distributed Processing Symposium (April 15 – 19, 2002). IEEE Computer Society, Washington, DC, 324
 
-### [Parallel Object-Oriented Framework Optimization]()
+### [Parallel Object-Oriented Framework Optimization](rosecompiler.org/ROSE_ResearchPapers/2003-ParallelObject-OrientedFrameworkOptimization-CPC.pdf)
 
 This is one of the first papers on ROSE presented at CPC2001 and later updated for publication into the Journal of Concurrency, Practice, and Experience.
 
 > Quinlan, D. Schordan, M. Philip, B. Kowarschik, M. “Parallel Object-Oriented Framework Optimization”, Special Issue of Concurrency: Practice and Experience (2003), also in Proceedings of Conference on Parallel Compilers (CPC2001), Edinburgh, Scotland, June 2001.
 
-### [The Specification of Source-To-Source Transformations for the Compile-Time Optimization of Parallel Object-Oriented Scientific Applications]()
+### [The Specification of Source-To-Source Transformations for the Compile-Time Optimization of Parallel Object-Oriented Scientific Applications](https://link.springer.com/chapter/10.1007/3-540-35767-X_25)
 
 This was a paper which specified some elements of what later became the string based AST rewrite mechanism used in ROSE.
 
 > Quinlan, D., Schordan, M. Philip, B. Kowarschik, M. “The Specification of Source-To-Source Transformations for the Compile-Time Optimization of Parallel Object-Oriented Scientific Applications”, Submitted to Parallel Processing Letters, also in Proceedings of 14th Workshop on Languages and Compilers for Parallel Computing (LCPC2001), Cumberland Falls, KY, August 1-3 2001.
 
-### [ROSETTA: The Compile-Time Recognition of Object-Oriented Library Abstractions and Their Use Within User Applications]()
+### [ROSETTA: The Compile-Time Recognition of Object-Oriented Library Abstractions and Their Use Within User Applications](rosecompiler.org/ROSE_ResearchPapers/2001-ROSETTA-PDPTA.pdf)
 
 This paper describes the development of a tool, ROSETTA, which build object-oriented Intermediate Representations (IRs) for compilers. It is a tool used within ROSE to build the SAGE III IR which we use internally with the EDG front-end. It is specific to details of the internal ROSE compiler infrastructure.
 
@@ -228,19 +228,19 @@ This paper describes the development of a tool, ROSETTA, which build object-orie
 
 # 2000 and Earlier
 
-### [ROSE: Compiler Support for Object-Oriented Frameworks]()
+### [ROSE: Compiler Support for Object-Oriented Frameworks](https://e-reports-ext.llnl.gov/pdf/237284.pdf)
 
 This paper was an introduction to the work being done at the time on ROSE complete with a more detailed motivation for compile-time optimization of specific libraries.
 
 > Quinlan, D., “ROSE: Compiler Support for Object-Oriented Frameworks” Proceedings of Conference on Parallel Compilers (CPC2000), Aussois, France, January 2000. Also published in special issue of Parallel Processing Letters, Vol. 10.
 
-### [ROSE II: An Optimizing Code Transformer for C++ Object-Oriented Array Class Libraries]()
+### [ROSE II: An Optimizing Code Transformer for C++ Object-Oriented Array Class Libraries](rosecompiler.org/ROSE_ResearchPapers/1999-AnOptimizationCodeTransformerForCppObject-OrientedArrayClassLibraries-SCI.pdf)
 
 This paper present preliminary work on the compile-time optimization of array class libraries.
 
 > Kei Davis and Dan Quinlan, ROSE II: An Optimizing Code Transformer for C++ Object-Oriented Array Class Libraries, World Multiconference on Systemics, Cybernetics and Informatics and 5th International Conference on Information Systems Analysis and Synthesis Vol.5: Computer Science and Engineering, Jul 31-Aug 4, 1999, Orlando, Florida
 
-### [C++ Expression Templates Performance Issues in Scientific Computing]()
+### [C++ Expression Templates Performance Issues in Scientific Computing](https://ieeexplore.ieee.org/document/669993)
 
 Discusses the different approaches to the optimization of array class libraries. Optimization of array class libraries led to the development of ROSE as a project, though ROSE is not at all specific to array class libraries and addresses the optimization of libraries generally. This paper can be helpful in understanding what work was done using language template features within C++ before attempting to address the optimization issues more generally at compile time. Prior work started on ROSE had been abandoned because of the perceived significant advantages of template meta-programming techniques for scientific computing. Several papers on the details of template use were written, this is the most complete of them. It is included with these papers to provide a bit of perspective (currently historical).
 
@@ -248,14 +248,14 @@ Discusses the different approaches to the optimization of array class libraries.
 
 # Related Papers
 
-### [A++/P++ array classes for architecture independent finite difference computations]()
+### [A++/P++ array classes for architecture independent finite difference computations](https://www.osti.gov/biblio/10139144)
 
 > R. Parsons and D. Quinlan, “A++/P++ array classes for architecture independent finite difference computations,” in Proceedings of the second annual object-oriented numerics conference (oonski’94), 1994. 
 
-### [P++, a c++ virtual shared grids based programming environment for architecture-independent development of structured grid applications]()
+### [P++, a c++ virtual shared grids based programming environment for architecture-independent development of structured grid applications](https://link.springer.com/chapter/10.1007/3-540-55895-0_406)
 
 > M. Lemke and D. Quinlan, “P++, a c++ virtual shared grids based programming environment for architecture-independent development of structured grid applications,” in Preceeding of the conpar/vapp v, 1992. 
 
-### [Overture: a framework for the complex geometries]()
+### [Overture: a framework for the complex geometries](https://ieeexplore.ieee.org/document/1437301)
 
 > D. Brown, W. Henshaw, and D. Quinlan, “Overture: a framework for the complex geometries,” in Proceedings of the iscope’99 conference, 1999. 
