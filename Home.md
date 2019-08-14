@@ -10,16 +10,19 @@
  * [Reporting Issues or Bugs](https://github.com/rose-compiler/rose/wiki/Reporting-Issues-or-Bugs)
  * [Step by step Guides](https://github.com/rose-compiler/rose/wiki/Step-by-step-Guides)
 
-# For Users of ROSE-based Tools
-  * [ROSE-based Tools](https://github.com/rose-compiler/rose/wiki/ROSE-based-tools)
+# How to Get Started
+### For Users of ROSE-based Tools 
+  * Start by [installing](https://github.com/rose-compiler/rose/wiki/Configuration) Rose
+  * [ROSE-based Tools](https://github.com/rose-compiler/rose/wiki/ROSE-based-tools) gives an overview of the tools in Rose.
   
-# For Developers of ROSE-based Tools 
-  * [FAQ](https://en.wikibooks.org/wiki/ROSE_Compiler_Framework/FAQ)
+### For Developers of ROSE-based Tools 
   * Binary Analysis Tutorials: [hmtl](http://rosecompiler.org/ROSE_HTML_Reference/binary_tutorial.html)
+  * Binary Analysis FAQ: [hmtl](http://rosecompiler.org/ROSE_HTML_Reference/binary_faq.html)
   * ROSE Library API Doxygen docs: [hmtl](http://rosecompiler.org/ROSE_HTML_Reference/index.html)
+  * [FAQ](https://en.wikibooks.org/wiki/ROSE_Compiler_Framework/FAQ)
 
-# For Developers of ROSE Core libraries
-
+### For Developers of ROSE Core libraries
+  * Writing Documentation: [html](http://rosecompiler.org/ROSE_HTML_Reference/group__how__to__document.html)
 
 # Community 
   * The ROSE [Wikibook](http://wiki.rosecompiler.org/) is the community editable documentation.
