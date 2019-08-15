@@ -807,8 +807,112 @@ extern bool useNewFile;
 You may want to check how this option is used in the outliner source files to get what you want. 
 
 # Binary Analysis
+###  What does binary analysis have to do with source-to-source translation?
 
+ROSE was, and is still primarily, a source-to-source compiler. But it turns out that much of what happens in source code analysis can be applied to binary analysis. For instance, parsing of an ELF or PE container (the non-instructions, non-initialized data parts of an executable) is much like parsing source code: some files are read, an abstract syntax tree is produced, and the tree can be analyzed and modified, and unparsed to create a new container. Disassembly produces instructions that have static information much like a statement in a source language. Binaries have control flow graphs, call graphs, data flow, etc. that's very similar to source code. A goal is to be able to unify source and binary analysis as much as possible.
 
+### I'm interested in binary analysis. Where is a good place to start?
+
+Most of the binary analysis capabilities are documented in the library itself and are part the doxygen output. The best place to start is the BinaryAnalysis namespace. In short,
+
+* ROSE parses an ELF (Unix) or PE/DOS (Windows) container (executable, library, object file, or core dump) and builds an abstract syntax tree (AST).
+* It then invokes a [BinaryLoader](http://rosecompiler.org/ROSE_HTML_Reference/classRose_1_1BinaryAnalysis_1_1BinaryLoader.html) to map sections of that container into a [MemoryMap](http://rosecompiler.org/ROSE_HTML_Reference/classRose_1_1BinaryAnalysis_1_1MemoryMap.html) that simulates the address space of a process. The BinaryLoader can also do limited dynamic linking and relocation fixups.
+* Non-container sources are then mapped into memory. These are things like files of raw data that aren't in an ELF or PE container (e.g., some firmware and memory dumps), Motorola S-records, memory of a running process, etc.
+* A [Disassembler](http://rosecompiler.org/ROSE_HTML_Reference/classRose_1_1BinaryAnalysis_1_1Disassembler.html) and [Partitioner](http://rosecompiler.org/ROSE_HTML_Reference/namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html) then try to distinguish code from data, disassemble instructions and static data, and partition instructions into basic blocks functions. The instructions are inserted into the AST.
+* Instruction [semantics](http://rosecompiler.org/ROSE_HTML_Reference/namespaceRose_1_1BinaryAnalysis_1_1InstructionSemantics2_1_1BaseSemantics.html) map instructions into low-level RISC-like operations. Most analysis occurs at this level.
+* Various kins of analysis can be performed and can make limited changes to the AST.
+* An [AsmUnparser](http://rosecompiler.org/ROSE_HTML_Reference/classRose_1_1BinaryAnalysis_1_1AsmUnparser.html) can generate an assembly listing (for human consumption, not reassembly), the ::backend can generate a new executable, the [GraphViz](http://rosecompiler.org/ROSE_HTML_Reference/namespaceRose_1_1BinaryAnalysis_1_1Partitioner2_1_1GraphViz.html) class can generate graphs.
+
+### Why is binary analysis slow, and what can I do about it?
+
+ROSE has extensive invariant checks (i.e., `assert`), encapsulation, and polymorphic classes. When compiling ROSE, make sure to turn on optimizations (e.g., `-O3 -fomit-frame-pointer`), turn off assertion checking (`-DNDEBUG`), and turn off interator checking (i.e., don't define `_GLIBCXX_DEBUG`). Also use optimized versions of libraries, especially Boost libraries. Doing these can easily make ROSE three or four times faster.
+
+The disassembler in ROSE is different than most. First of all, by default it uses a recursive descent algorithm that requires a certain amount of reasoning about instructions, some of which may invoke an external SMT solver. One can use a linear disassembly instead (see projects/BinaryAnalysisTools/linearDisassemble.C) but then most analysis capabilities are sacrificed because there's no control flow graph. Other options are to turn off SMT usage or use the Yices library instead of a separate SMT executable. Secondly, being an analysis framework, ROSE's disassembler and instruction semantics APIs are more modular, complex, and configurable than simple disassemblers, and this comes at a cost.
+
+### What is "partitioning"?
+
+Unlike many disassemblers that use a linear sweep through memory disassembling everything they encounter, ROSE uses a recursive approach. It starts with a set of addresses obtained from the user or from parsing the ELF or PE container, disassembles an instruction, and then uses instruction semantics to determine the next possible values for the instruction pointer register. It then adds those addresses to its work list, repeating until the worklist is empty. This not only generates the individual instructions ([SgAsmInstruction](http://rosecompiler.org/ROSE_HTML_Reference/classSgAsmInstruction.html)), but also a global control flow graph (CFG). The next step is to group instructions together to form functions, essentially coloring parts of the control flow graph, thereby partitioning its vertices into smaller subgraphs.
+
+### Why does ROSE use basic blocks?
+
+ROSE's definition of basic block (BB) relaxes the usual requirement that a BB's instructions be contiguous and non-overlapping in memory, and instead uses only control flow properties: a BB's instructions are always executed sequentially from the first to the last. ROSE uses BBs in most of its analysis because at the semantics level, a BB and an individual instruction are indistinguishable, but a BB "does more". Most analysis is more efficient when it's able to perform larger units of work.
+
+### Is there an easy way to overwrite part of virtual memory?
+
+Sometimes one wants to replace (or insert) an instruction or some data in the virtual memory space, and figuring out what bytes of the specimen, e.g., ELF file, correspond to the virtual memory addresses can be difficult. But most binary analysis tools have an easy command-line way to modify the virtual address space before any disassembly occurs. Usually, a binary specimen is described by one command-line argument, such as the name of an ecutable file like "/home/user/a.out", but most tools actually understand that a specimen can be described by more than one argument. Therefore, you could use the file name as the first argument, followed by additional arguments that modify the address space. These additional arguments have various forms which are described in the "--help" output of most commands. For instance, if you want to replace a four-byte instruction at virtual address 0x26a5bc with i386 NOP instructions, each being a single 0x90 byte, you'd use "data:0x26a5bc=rx::'0x90 0x90 0x90 0x90'". The "=rx" means the data should be mapped with read and execute permission.
+
+### Why is ROSE's CFG structured the way it is?
+
+ROSE has many CFGs that it uses internally, some of which are exposed through an API. For instance, the [Partitioner2](http://rosecompiler.org/ROSE_HTML_Reference/namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html) has a CFG that it creates while discovering instructions, and a resulting global CFG at the end. Many users find this CFG convenient for analysis, but others need things to be a bit different. The good news is that CFGs are copiable, so all one needs to do is copy the CFG and then make any adjustments he needs for his analysis. There are also `V_USER_DEFINED` and `E_USER_DEFINED` vertex and edge types if one needs to insert special things into the graph (they carry no data, so a separate lookup table may be required). The Partitioner2 basic blocks, functions, etc. have a mechanism for attaching arbitrary data.
+
+Specifically, the Partitioner2 CFG has a single vertex to represent an indeterminate address, and all function return sites branch to this vertex. A function call site has an extra "call-return" edge from the call site to the point where the called function would return.
+
+### Why not store semantics in the AST?
+
+Instruction semantics are encoded as C++ code instead of explicitly stored in the AST as subtrees of [SgAsmInstruction](http://rosecompiler.org/ROSE_HTML_Reference/classSgAsmInstruction.html) for two main reasons:
+
+* Storing them in the AST would make the AST many times larger. Consider the x86 parity status flag that needs to be set based on whether the result of an arithmetic operation has an odd or even number of bits set. This is compounded by the fact that subtrees cannot be shared in the AST because there are no immutability guarantees and because each [SgNode](http://rosecompiler.org/ROSE_HTML_Reference/classSgNode.html) has only one parent pointer.
+* Implementing semantics in C++ code means that users have ample opportunities to control how and what gets stored for the semantics.
+
+But having said that, ROSE does have the ability to represent semantics within the AST. See [StaticSemantics](http://rosecompiler.org/ROSE_HTML_Reference/namespaceRose_1_1BinaryAnalysis_1_1InstructionSemantics2_1_1StaticSemantics.html). The approach used by this relatively simple semantic domain can be used to construct pretty much any kind of semantic data structure the user wants.
+
+### Why not use SgExpression AST nodes as symbolic expression?
+
+We decided to use [SymbolicExpr](http://rosecompiler.org/ROSE_HTML_Reference/namespaceRose_1_1BinaryAnalysis_1_1SymbolicExpr.html) instead because:
+
+* Symbolic expressions are used in many places besides abstract syntax trees. E.g., as intermediate and final results in an analysis.
+* AST node design prevents common subexpressions from sharing the same expression trees. In particular, SymbolicExpr nodes are immutable, AST nodes are not. Also AST nodes point to their unique parent.
+* AST nodes don't have an easy way to track ownership, which becomes important when multiple analyses are using and generating expressions and who knows what has references to parts of a tree. We end up in a situation where no analysis frees anything because it's afraid that something else might be referencing it still.
+
+### Is it possible to generate an SgExpression AST from semantics?
+
+Yes. In fact, the semantics were designed specifically for generating a variety of data structures, and the ROSE AST is just one possibility. Some examples:
+
+* The [SymbolicSemantics](http://rosecompiler.org/ROSE_HTML_Reference/namespaceRose_1_1BinaryAnalysis_1_1InstructionSemantics2_1_1SymbolicSemantics.html) domain generates [SymbolicExpr](http://rosecompiler.org/ROSE_HTML_Reference/namespaceRose_1_1BinaryAnalysis_1_1SymbolicExpr.html) trees from the semantics encoded in the various [Dispatcher](http://rosecompiler.org/ROSE_HTML_Reference/classRose_1_1BinaryAnalysis_1_1InstructionSemantics2_1_1BaseSemantics_1_1Dispatcher.html) classes.
+* SMT solver input is generated from SymbolicExpr. It could have also been generated directly from the semantics instead of going through this intermediate step, but the intermediate step is important because, as stated in another answer, InsnInstructionExpr is used for things besides instruction semantics.
+
+By default, the AST is not populated with instruction semantics because we've found the virtual representation to be more flexible and uses less memory. But if you want them, see [StaticSemantics](http://rosecompiler.org/ROSE_HTML_Reference/namespaceRose_1_1BinaryAnalysis_1_1InstructionSemantics2_1_1StaticSemantics.html).
+
+### How does one access the memory of a binary specimen?
+
+ROSE provides at least two levels of access. If all you've done is parse a binary container (ELF, PE) then you can traverse the AST to find the [SgAsmGenericFile](http://rosecompiler.org/ROSE_HTML_Reference/classSgAsmGenericFile.html) or [SgAsmGenericSection](http://rosecompiler.org/ROSE_HTML_Reference/classSgAsmGenericSection.html) in which you're interested and use one of its methods.
+
+If the [BinaryLoader](http://rosecompiler.org/ROSE_HTML_Reference/classRose_1_1BinaryAnalysis_1_1BinaryLoader.html) has executed then you can traverse the AST to find a [SgAsmInterpretation](http://rosecompiler.org/ROSE_HTML_Reference/classSgAsmInterpretation.html), which has a method to return a [MemoryMap](http://rosecompiler.org/ROSE_HTML_Reference/classRose_1_1BinaryAnalysis_1_1MemoryMap.html).
+
+### How can semantics be made to use specimen memory?
+
+Some implementations of [RiscOperators](http://rosecompiler.org/ROSE_HTML_Reference/classRose_1_1BinaryAnalysis_1_1InstructionSemantics2_1_1BaseSemantics_1_1RiscOperators.html) have a method that can be called to set the memory map. However, many of these semantics will only read from memory locations that are non-writable because they assume that such memory will not change during the execution of a program. You might need to remove the write access for parts of a memory map, and this can be done by copying the map (a cheap operation) and using the [MemoryMap](http://rosecompiler.org/ROSE_HTML_Reference/classRose_1_1BinaryAnalysis_1_1MemoryMap.html) API.
+
+But let's say you want to use a semantic domain like [SymbolicSemantics](http://rosecompiler.org/ROSE_HTML_Reference/namespaceRose_1_1BinaryAnalysis_1_1InstructionSemantics2_1_1SymbolicSemantics.html) that doesn't have such a method. In that case, you'll need to subclass RiscOperators and augment its [readMemory](http://rosecompiler.org/ROSE_HTML_Reference/classRose_1_1BinaryAnalysis_1_1InstructionSemantics2_1_1SymbolicSemantics_1_1RiscOperators.html#a90d510e8cfc7c7f03ea33b50aa630a38) method to do what you want, namely, read the memory and construct a new symbolic value from what was read.
+
+### How do I add a data member to an existing SValue?
+
+To extend an SValue, create a new SValue class that inherits from an existing SValue. [InstructionSemantics2::BaseSemantics::SValue](http://rosecompiler.org/ROSE_HTML_Reference/classRose_1_1BinaryAnalysis_1_1InstructionSemantics2_1_1BaseSemantics_1_1SValue.html) is the base class of the SValue hierarchy. As described [here](http://rosecompiler.org/ROSE_HTML_Reference/namespaceRose_1_1BinaryAnalysis_1_1InstructionSemantics2.html), the convention is that each semantic domain has a number of main components enclosed in a namespace. If you're not overriding all of the components then add typedefs for those that you're not overriding in order that all the main components are defined in your namespace.
+
+Within your new SValue class, add whatever members you need. You may inherit or augment the virtual constructors; they are: `undefined_`, `number_`, `boolean_`, and `copy` (all but `boolean_` are pure virtual in the base class). For most other semantic classes the virtual constructors are named `create` and `clone`. You'll also need a static method to create new allocated instances; the convention is to name this method `instance`. You might want to augment the `may_equal` and `must_equal` if your new data member affects value equality. You might also want the `print` method to output your new data members, and perhaps a new [Formatter](http://rosecompiler.org/ROSE_HTML_Reference/classRose_1_1BinaryAnalysis_1_1InstructionSemantics2_1_1BaseSemantics_1_1Formatter.html) to control whether and how those members are printed.
+
+If your new SValue data members are set/modified as the result of some RISC operation, then you must also define a new RiscOperators class that inherits ultimately from [InstructionSemantics2::BaseSemantics::RiscOperators](http://rosecompiler.org/ROSE_HTML_Reference/classRose_1_1BinaryAnalysis_1_1InstructionSemantics2_1_1BaseSemantics_1_1RiscOperators.html). Usually your RiscOperators will inherit from the RiscOperators defined in the same namespace as your new SValue class's superclass. You need to override only those RiscOperators operators whose behavior will be different (a list can be found [here](http://rosecompiler.org/ROSE_HTML_Reference/classRose_1_1BinaryAnalysis_1_1InstructionSemantics2_1_1BaseSemantics_1_1RiscOperators.html)), plus provide implementations for the virtual constructors. Any operators that you don't override will use the virtual constructor mechanism (the SValue virtual constructors mentioned above) to construct your new SValue objects from a prototypical SValue specified when the RiscOperators was created. Your new RiscOperators methods should never create an SValue using a specific class name–doing so will make your operators less user friendly.
+
+We highly recommend that you test your new semantic domain with [InstructionSemantics2::TestSemantics](http://rosecompiler.org/ROSE_HTML_Reference/classRose_1_1BinaryAnalysis_1_1InstructionSemantics2_1_1TestSemantics.html), which tries to catch most type-related errors in your new classes and their direct super classes. If you plan to submit your semantics back to ROSE (or you want an easy way to test your semantics against real programs), then the projects/BinaryAnalysisTools/debugSemantics.C should be modified to support your semantics domain.
+
+###  Can I attach information to symbolic expressions?
+
+Each symbolic expression node can store one user-defined datum of arbitrary, copyable type via [SymbolicExpr::Node::userData](http://rosecompiler.org/ROSE_HTML_Reference/classRose_1_1BinaryAnalysis_1_1SymbolicExpr_1_1Node.html#ab236a32caeab4e7f6c874b8e338c0427) property. The user data is mutable, does not participate in expression hashes, and can be clobbered by ROSE's built-in simplification layer. Users can change the value at any time from any thread (with user-supplied synchronization) regardless of how many expressions are sharing this subexpression. The `boost::any` type is used as the storage machanism because the AST attribute storage mechanism is too expensive (it's common to have hundreds of millions of these nodes creating during an analysis). 
+
+### How is the binary analysis capability in ROSE?
+
+ROSE has various binary disassemblers (x86, ARM, MIPS, PowerPC) that, like source code analysis, create an internal representation of the binary in the form of an AST. Although the types of AST nodes for source and binaries are largely disjoint, one can analyze the binary AST using concepts similar to source analysis. ROSE has a few binary analyses. Here are some examples:
+
+* Control flow graphs, both virtual and using Boost Graph Library.
+* Function call graphs.
+* Operations on control flow graphs: dominator, post-dominator
+* Pointer detection analysis that tries to figure out which memory locations are used as if they were pointers in a higher level language.
+* Instruction partitioning: figuring out how to group instructions into basic blocks, and how to group basic blocks into functions when all you have is a list of instructions. Its accuracy on automatically partitioning stripped, obfuscated code has been shown to be better than the best disassemblers that use debugging info and symbol tables.
+* Instruction semantics for x86. This is an area of active development but supports only 32-bit integer instructions. We plan to add floating point, SIMD, 64-bit, other architectures, and a simpler API. But even as it stands, it is complete enough to simulate entire ELF executables (even "vi"). See next bullet
+* An x86 simulator for ELF executables. This project is able to simulate how the Linux kernel loads an executable, and the various system calls made by the executable. It it complete enough to simulate many Linux programs, but also provides callback points for the user to insert various kinds of analyses. For instance, you could use it to disassemble an entire process after it has been dynamically linked. There are many examples in the projects/simulator directory. In contrast to simulators like Qemu, Bochs, valgrind, VirtualBox, VMware, etc. where speed is a primary design driver, the ROSE simulator is designed to provide user-level access to as many aspects of execution as possible.
+* Plugins for instruction semantics. Instruction semantics is written in such a way that different "semantic domains" can be plugged in. ROSE has a symbolic domain, an interval domain, and a partial-symbolic domain. The symbolic domain can be used in conjunction with an SMT solver (currently supporting Yices). The interval domain is actually sets of intervals, and is binary-arithmetic-aware (i.e., correctly handles overflows, etc on a fixed word size). The partial-symbolic domain uses single-node expressions in order to optimize for speed and size at the expense of accuracy. Users can and have written other domains, and a new API (in the works) will make this even easier.
+* Examples of data-flow analysis (e.g., the pointer analysis already mentioned), but not a well defined framework yet (someone is working on one). Currently, data-flow type analyses are implemented using the instruction semantics support: as each instruction is "executed" the domain in which it executes causes the data to flow in the machine state. Each analysis provides its own flow equation to handle the points where control flow joins from two or more directions; and provides its own "next-instruction" function to iterate over the control flow graph.
+* Clone detection of various formats: various forms of syntactic, including one using locality-sensitive hashing; and semantic clone detection via fuzz testing in a simulator.
 
 # Daily Work
 ### git clone returns error: SSL certificate problem?
