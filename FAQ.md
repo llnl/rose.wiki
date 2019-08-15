@@ -232,22 +232,536 @@ S.pdf
 
 # AST
 
+### How to find XYZ in AST?
 
+The usual steps to retrieve information from AST are:
+
+* prepare a simplest (preferably 5-10 lines only), compilable sample code with the code feature you want to find (e.g array[i][j] if you are curious about how to find use of multi-dimensional arrays in AST), avoid including any headers (#include file.h) to keep the code small.
+  * Please note: don't include any headers in the sample code. A header (#include <stdio.h> for example) can bring in thousands of nodes into AST.
+* use dotGeneratorWholeASTGraph to generate a detailed AST dot graph of the input code
+* use zgrviewer-0.8.2's run.sh to visualize the dot graph
+* visually/manually locate the information you want in the dot graph, understand what to look and where to look
+
+* Some sample AST graphs are available at https://github.com/chunhualiao/rose-ast 
+
+### How to get children of an AST node?
+
+Once you know how to find a child in the AST manually. You can use codes to walk the AST using AST member functions, traversal, or SageInteface functions, etc to retrieve the information you want
+
+* ROSE provides member access functions like get_X() by default for a child named X. such as get_lhs_operand() for SgBinaryOp with a child named lhs_operand in the AST graph.
+* The names are shown in AST graph as labels of edges from parents to children.
+
+To get a child by index use the function (not recommended though):
+```
+virtual SgNode * 	get_traversalSuccessorByIndex (size_t idx)
+```
+and/or related, similarly named functions. 
+
+### How to filter out header files from AST traversals?
+
+By default, AST traversal may visit all AST nodes, including the ones come from headers.
+
+So AST processing classes provide three functions :
+
+* T traverse (SgNode * node, ..): traverse full AST , nodes which represent code from include files
+* T traverseInputFiles(SgProject* projectNode,..) traverse the subtree of AST which represents the files specified on the command line
+* T traverseWithinFile(SgNode* node,..): only the nodes which represent code of the same file as the start node
+
+### Should SgIfStmt::get_true_body() return SgBasicBlock?
+
+Both true/false bodies were SgBasicBlock before.
+
+Later, we decided to have more faithful representation of both blocked (with {...}) and single-statement (without { ..} ) bodies. So they are SgStatement (SgBasicBlock is a subclass of SgStatement) now.
+
+But it seems like the document has not been updated to be consistent with the change.
+
+You have to check if the body is a block or a single statement in your code. Or you can use the following function to ensure all bodies must be SgBasicBlock.
+
+//A wrapper of all ensureBasicBlockAs*() above to ensure the parent of s is a scope statement with list of statements as children, otherwise generate a SgBasicBlock in between.
+
+SgLocatedNode * SageInterface::ensureBasicBlockAsParent (SgStatement *s) 
+
+### How to handle #include "header.h", #if, #define etc. ?
+
+It is called preprocessing info. within ROSE's AST. They are attached before, after, or within a nearby AST node (only the one with source location information.)
+
+An example translator is provided to traverse the input code's AST and dump information about the found preprocessing information. The source code of this translator is [here](https://github.com/rose-compiler/rose/blob/master/exampleTranslators/defaultTranslator/preprocessingInfoDumper.C).
+
+To use the translator:
+```
+buildtree/exampleTranslators/defaultTranslator/preprocessingInfoDumper -c main.cxx
+-----------------------------------------------
+Found an IR node with preprocessing Info attached:
+(memory address: 0x2b7e1852c7d0 Sage type: SgFunctionDeclaration) in file
+/export/tmp.liao6/workspace/userSupport/main.cxx (line 3 column 1)
+-------------PreprocessingInfo #0 ----------- :
+classification = CpreprocessorIncludeDeclaration:
+  String format = #include "all_headers.h"
+
+relative position is = before
+```
+
+### SgClassDeclaration::get_definition() returns NULL?
+
+If you look at the whole AST graph carefully, you can find defining and non-defining declarations for the same class.
+
+A symbol is usually associated with a non-defining declaration. A class definition is associated with a defining declaration.
+
+You may want to get the defining declaration from the non-defining declaration before you try to grab the definition, as in this function:
+```c++
+SgFunctionDefinition* getFunctionDefinitionFromDeclaration(const SgFunctionDeclaration* funcDecl) {
+  //Get the defining declaration (we don't know if funcDecl is the defining or nonDefining declaration
+  SgFunctionDeclaration* funcDefDecl = isSgFunctionDeclaration(funcDecl->get_definingDeclaration()); 
+  ROSE_ASSERT(funcDefDecl != NULL);
+
+  //Get the definition from the defining declaration
+  SgFunctionDefinition* funcDef = isSgFunctionDefinition(funcDefDecl->get_definition());  
+  ROSE_ASSERT(funcDef != NULL);
+  return funcDef;
+}
+```
+
+### How to handle arrays?
+
+The first step is to get familiar with the AST representing Array types (SgArrayType) and array references (SgPntrArrRefExp). Then you can retrieve the necessary information from the AST.
+
+To understand array types and array references, Here is one example,
+```c++
+// cat ~/temp/array.c 
+int a[5][10][15];  // array declaration, a type is declared
+int foo()
+{
+  return a[0][1][2]; // a reference to array element
+}
+```
+An Array Type is represented by SgArrayType.
+
+int a[5][10][15], corresponding three SgArrayType linked together
+
+List a->get_type() will return the first one
+* SgArrayType_1: (index=5, base_type = SgArrayType_2)
+* SgArrayType_2: (index=10, base_type = SgArrayType_3)
+* SgArrayType_3: (index=15, base_type = SgTypeInt )
+
+So a traverse from the first to the element type will get all dimension sizes 5-10-15
+
+The subtree looks like
+```
+     SgArrayType_1
+      /       \
+     5      SgArrayType_2
+            /       \
+           10      SgArrayType_3  
+                     /    \
+                    15     SgTypeInt
+```
+An array reference is represented by SgPntrArrRefExp
+
+A reference like: a[0][1][2]
+
+* SgPntrArrRefExp_1 <lhs= ref_2, rhs=2>
+* SgPntrArrRefExp_2 <lhs= ref_3, rhs=1>
+* SgPntrArrRefExp_3 <lhs= SgVarRefExp (a_symbol), rhs=0>
+
+The subtree should look like the following:
+```
+    a[0][1][2] //SgPntrArrRefExp
+      /    \
+  a[0][1]  2 // SgIntVal
+    / \
+ a[0]  1
+  / \
+a    0
+
+SgVarRefExp 
+```
+There are quite a few functions related to array handling [here](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageInterface.html)
+
+You can just search "array" to find them:
+```c++
+//Check if an expression is an array access (SgPntrArrRefExp). If so, return its name expression and subscripts 
+//if requested. Users can use convertRefToInitializedName() to get the possible name. It does not check if the
+//expression is a top level SgPntrArrRefExp. 
+
+SageInterface::isArrayReference (SgExpression *ref, SgExpression **arrayNameExp=NULL, std::vector< SgExpression * > **subscripts=NULL)
+
+
+// 	returns the array dimensions in an array as defined for arrtype
+std::vector< SgExpression * > 	SageInterface::get_C_array_dimensions (const SgArrayType &arrtype)
+
+// 	Get the number of dimensions of an array type. 
+ int 	SageInterface::getDimensionCount (SgType *t)
+
+// 	Get the element type of an array. 
+ SgType * 	SageInterface::getArrayElementType (SgType *t)
+```
+Some example code using these functions can be found [here](https://github.com/rose-compiler/rose-develop/blob/master/src/midend/programTransformation/ompLowering/omp_lowering.cpp)
+
+For example, void linearizeArrayAccess(SgPntrArrRefExp* top_array_ref) rewrites array reference using multiple-dimension subscripts to a reference using one-dimension subscripts:
+
+* a[i][j] is changed to a[i*col_size +j]
+* a [i][j][k] is changed to a [(i*col_size + j)*K_size +k]
+
+Sample code to handle 1-D array references
+```
+For 1-D array element access a[0], the AST with 3 nodes looks like:
+
+   a[0]          // node 1: SgPntrArrRefExp
+  /    \
+a       0    //node 3:  SgIntVal
+|
+// node 2: SgVarRefExp
+```
+So the code searching for SgVarRefExp will find a. The next step is to check its type.
+```c++
+SgVarRefExp *vref = ... 
+ROSE_ASSERT (vref != NULL);
+
+ SgType* t = vref->get_type();
+
+  if (SgArrayType* atype= isSgArrayType(t)) // now you have array type
+  {
+    // obtain the dimension vector
+    vector<SgExpression*> dimensions  =  SageInterface::get_C_array_dimensions (* atype);
+    // dimensions.size() should be 1 if you only handle 1-D array types
+    if (dimensions.size() ==1)
+    {
+      SgPntrArrRefExp * arr_ref_exp = vref->get_parent(); // now you get a[0] from a.
+      //do your things you want , with a (vref) and a[o] (arr_ref_exp)
+
+    }
+  }
+   else if (SageInterface::isScalarType(t))// if scalar types, handle them differently
+   {
+     ...
+   } 
+```
+
+### How to add new AST nodes?
+
+There is a section named "1.7 Adding New SAGE III IR Nodes (Developers Only)" in [ROSE Developer’s Guide](http://www.rosecompiler.org/ROSE_DeveloperInstructions.pdf)
+
+But before you decide adding new nodes, you may consider if AstAttribute (user defined objects attached to AST) would be sufficient for your problem.
+
+For example, the 1st version of the OpenMP implementation in ROSE (rose/projects/OpenMP_Translator) started by using AstAttribute to represent information parsed from pragmas. Only in the 2nd version we introduced dedicated AST nodes.
+
+There are two separate steps when new kinds of IR nodes are added into ROSE:
+
+* First step (declaration): Adding class declaration/implementation into ROSE for the new IR nodes. This step is mostly related to ROSETTA.
+* Second step (creation): Creating those new IR nodes at some point: such as somewhere within frontend, midend, or even backend if desired. So this step is decided case by case.
+
+If the new types of IR come from their counterparts in EDG, then modifications to the EDG/SAGE connection code are needed. If not, the EDG/SAGE connection code may be irrelevant.
+
+If you are trying to add new nodes to represent pragma information, you can create your new nodes without involving EDG or its connection to ROSE. You just parse the pragma string in the original AST and create your own nodes to get a new version of AST. Then it should be done. 
+
+### How does the AST merge work?
+
+tests that demonstrate the AST Merge are in the directory:
+```
+    tests/CompileTests/mergeAST_tests
+```
+(run "make check" to see hundreds of tests go by). 
+
+### parent vs. scope
+
+An AST node can have a parent node which is different from the its scope.
+
+For example: the struct declaration's parent is the typedef declaration. But the struct's scope is the scope of the typedef declaration.
+
+typedef struct frame {int x;} s_frame; 
+
+### Parsing text into AST
+
+There is some experimental support to parse simple code text into AST pieces. It is not intended to parse entire source codes. But the support should be able to be extended to handle more types of input.
+
+Some documentation about this work:
+
+* http://rosecompiler.org/ROSE_HTML_Reference/namespaceAstFromString.html
+* http://rosecompiler.org/ROSE_Tutorial/ROSE-Tutorial.pdf Chapter 33 Parser Building Blocks
+
+Example project using the parser building blocks
+
+* projects/pragmaParsing should work.
 
 # Translation
 
+### How to skip system headers in translation?
 
+Often we are only interested in user code. The AST represents all codes from users and system headers. We need to skip things from system headers.
+
+```c++
+// Final most complete version, skip all header files, we cannot unparse changed AST from header files , at least by default
+
+    if (Inliner::skipHeaders)
+    { 
+      string filename= funcall->get_file_info()->get_filename();
+      string suffix = StringUtility ::fileNameSuffix(filename);
+      //vector.tcc: This is an internal header file, included by other library headers
+      if (suffix=="h" ||suffix=="hpp"|| suffix=="hh"||suffix=="H" ||suffix=="hxx"||suffix=="h++" ||suffix=="tcc")
+        return false;
+
+      // also check if it is compiler generated, mostly template instantiations. They are not from user code.
+      if (funcall->get_file_info()->isCompilerGenerated() )
+        return false;
+
+      // check if the file is within include-staging/ header directories
+      if (insideSystemHeader(funcall))
+       return false;
+
+    }
+
+//------------partial solutions
+
+bool processStatements(SgNode* n)
+{
+  ROSE_ASSERT (n!=NULL);
+  // Skip compiler generated code, system headers, etc.
+  if (isSgLocatedNode(n))
+  {
+    if (isSgLocatedNode(n)->get_file_info()->isCompilerGenerated())
+      return false;
+  }
+ ...
+}
+```
+This is based on Sg_File_Info
+```c++
+Inside of Sg_File_Info::display(debug.......) 
+     isTransformation                      = false 
+     isCompilerGenerated                   = true (no position information) 
+     isOutputInCodeGeneration              = false 
+     isShared                              = false 
+     isFrontendSpecific                    = true (part of ROSE support for gnu compatability) 
+     isSourcePositionUnavailableInFrontend = false 
+     isCommentOrDirective                  = false 
+     isToken                               = false 
+     file_id  = 2 
+     filename = /home/liao6/daily-test-rose/upcwork/install/include/gcc_HEADERS/rose_edg_required_macros_and_functions.h 
+     line     = 167  column   = 1 
+
+....
+shared[1] int gsj;
+Inside of Sg_File_Info::display(debug.......) 
+     isTransformation                      = false 
+     isCompilerGenerated                   = false 
+     isOutputInCodeGeneration              = false 
+     isShared                              = false 
+     isFrontendSpecific                    = false 
+     isSourcePositionUnavailableInFrontend = false 
+     isCommentOrDirective                  = false 
+     isToken                               = false 
+     filename = /home/liao6/svnrepos/mycode/rose/upc/unshared.upc 
+     line     = 6  column = 1 
+     file_id  = 1 
+     filename = /home/liao6/svnrepos/mycode/rose/upc/unshared.upc 
+     line     = 6  column   = 1 
+```
+
+Another way, rose make a copy for all system headers and store them in dedicated paths
+```c++
+  bool insideSystemHeader (SgLocatedNode* node)
+  {
+    bool rtval = false;
+    ROSE_ASSERT (node != NULL);
+    Sg_File_Info* finfo = node->get_file_info();
+    if (finfo!=NULL)
+    {
+      string fname = finfo->get_filenameString();
+      string buildtree_str1 = string("include-staging/gcc_HEADERS");
+      string buildtree_str2 = string("include-staging/g++_HEADERS");
+      string installtree_str1 = string("include/edg/gcc_HEADERS");
+      string installtree_str2 = string("include/edg/g++_HEADERS");
+      // if the file name has a sys header path of either source or build tree
+      if ((fname.find (buildtree_str1, 0) != string::npos) ||
+          (fname.find (buildtree_str2, 0) != string::npos) ||
+          (fname.find (installtree_str1, 0) != string::npos) ||
+          (fname.find (installtree_str2, 0) != string::npos)
+          )
+        rtval = true;
+    }
+    return rtval;                                                                                                              
+  } 
+```
+
+### Can ROSE identityTranslator generate 100% identical output file?
+
+No, some modifications are performed automatically
+* Expanding the assert macro.
+* Adding extra brackets around constants of typedef types (e.g. c=Typedef_Example(12); is translated in the output to c = Typedef_Example((12));)
+* Converting NULL to 0.
+
+There is no easy way to avoid these changes currently. Some of them are introduced by the cpp preprocessor. Others are introduced by the EDG front end ROSE uses. 100% faithful source-to-source translation may require significant changes to preprocessing directive handling and the EDG internals.
+
+We have had some internal discussion to save raw token strings into AST and use them to get faithful unparsed code. But this effort is still at its initial stage. 
+
+### How to insert a header into an input file?
+
+There is an SageInterface function for doing this:
+
+```C++
+// Insert include "filename" or include <filename> (system header) into the global scope containing the current scope, right after other include XXX.
+PreprocessingInfo *     SageInterface::insertHeader (const std::string &filename, PreprocessingInfo::RelativePositionType position=PreprocessingInfo::after, bool isSystemHeader=false, SgScopeStatement *scope=NULL) 
+```
+
+### How to copy/clone a function?
+
+We need to be more specific about the function you want to copy. Is it just a prototype function declaration (non-defining declaration in ROSE's term ) or a function with a definition (defining declaration in ROSE's term)?
+
+* Copying a non-defining function declaration can be achieved by using the following function:
+```C++
+// Build a prototype for an existing function declaration (defining or nondefining is fine).
+SgFunctionDeclaration* SageBuilder::buildNondefiningFunctionDeclaration (const SgFunctionDeclaration *funcdecl, SgScopeStatement *scope=NULL)
+```
+* Copying a defining function declaration is semantically a problem since it introduces redefinition of the same function.
+
+It is at least a hack to first introduce something wrong and later correct it. Here is an example translator to do the hack (copy a defining function, rename it, fix its symbol):
+
+```C++
+#include <rose.h>
+#include <stdio.h>
+using namespace SageInterface;
+
+int main(int argc, char** argv)
+{
+  SgProject* project = frontend(argc, argv);
+  AstTests::runAllTests(project);
+
+// Find a defining function named "bar" under project
+
+  SgFunctionDeclaration* func=
+findDeclarationStatement<SgFunctionDeclaration> (project, "bar", NULL,
+true);
+  ROSE_ASSERT (func != NULL);
+
+// Make a copy and set it to a new name
+  SgFunctionDeclaration* func_copy =
+isSgFunctionDeclaration(copyStatement (func));
+  func_copy->set_name("bar_copy");
+
+// Insert it to a scope
+  SgGlobal * glb = getFirstGlobalScope(project);
+  appendStatement (func_copy,glb);
+
+#if 0  // fix up the missing symbol, this should be optional now since SageInterface::appendStatement() should handle it transparently. 
+  SgFunctionSymbol *func_symbol =  glb->lookup_function_symbol
+("bar_copy", func_copy->get_type());
+  if (func_symbol == NULL);
+  {
+    func_symbol = new SgFunctionSymbol (func_copy);
+    glb ->insert_symbol("bar_copy", func_symbol);
+  }
+#endif
+  AstTests::runAllTests(project);
+  backend(project);
+  return 0;
+}
+```
+* Another thing to consider is if you want to copy a function into another file. You have to change the clone's file location information.
+
+ROSE's unparser checks for Sg_File_Info objects of AST pieces before it decides to print out text format of the AST pieces. Only the AST coming from the same file of the input file or AST generated by transformation should be unparsed by default. For example, some AST subtrees come from an included header. But it is often not desired to unparse the content of an included header.
+
+If the file info is still the original file info, the solution is to set the copied AST to be transformation-generated:
+```C++
+// Recursively set source position info(Sg_File_Info) as transformation generated.
+SageInterface::setSourcePositionForTransformation (SgNode *root) 
+```
+
+### Can I transform code within a header file?
+
+ROSE does not support writing out changed headers for safety/practical reasons. A changed header has to be saved to another file since writing to the original header is very dangerous (imaging debugging a header translator which corrupts input headers). Then all other files/headers using the changed header have to be updated to use the new header file.
+
+Also all files involved have to be writable by user's translators.
+
+As a result, the current unparser skips subtrees of AST from headers by checking file flags (compiler_generated and/or output_in_code_generation etc.) stored in Sg_File_Info objects. 
+
+### How to work with formal and actual arguments of functions?
+```C++
+     //Get the actual arguments
+     SgExprListExp* actualArguments = NULL;
+     if (isSgFunctionCallExp(callSite))
+         actualArguments = isSgFunctionCallExp(callSite)->get_args();
+     else if (isSgConstructorInitializer(callSite))
+         actualArguments = isSgConstructorInitializer(callSite)->get_args();
+     ROSE_ASSERT(actualArguments != NULL);
+
+     const SgExpressionPtrList& actualArgList = 
+actualArguments->get_expressions();
+
+     //Get the formal arguments.
+     SgInitializedNamePtrList formalArgList;
+     if (calleeDef != NULL)
+         formalArgList = calleeDef->get_declaration()->get_args();
+
+     //The number of actual arguments can be less than the number of 
+formal arguments (with implicit arguments) or greater
+     //than the number of formal arguments (with varargs)
+```
+
+### How to translate multiple files scattered in different directories of a project?
+
+A translator built using ROSE is designed to act like a compiler (gcc, g++,gfortran ,etc depending on the input file types). So users of the translator only need to change the build system for the input files to use the translator instead of the original compiler.
+
+If the original compiler used by you implicitly include or link anything, you may have to make the include or linking paths explicit after the change. For example, if mpiCC transparently links to /path/to/mpilib.a, you have to add this linking flag into your modified Makefile. 
 
 # Unparsing
 
+### Generate code into different files
 
+The ROSE outliner has an option to output the generated function into a new file.
+
+https://github.com/rose-compiler/rose/blob/master/src/midend/programTransformation/astOutlining/Outliner.hh
+```
+...
+// Generate the outlined function into a separated new source file
+// -rose:outline:new_file
+extern bool useNewFile;
+...
+```
+You may want to check how this option is used in the outliner source files to get what you want. 
 
 # Binary Analysis
 
 
 
 # Daily Work
+### git clone returns error: SSL certificate problem?
+Symptom:
+```
+git clone https://github.com/rose-compiler/rose.git
+Cloning into rose...
+error: SSL certificate problem, verify that the CA cert is OK. Details:
+error:14090086:SSL routines:SSL3_GET_SERVER_CERTIFICATE:certificate verify failed while accessing https://github.com/rose-compiler/rose.git/info/refs
 
+fatal: HTTP request failed
+```
+The reason may be that you are behind a firewall which tweaks the original SSL certification.
 
+Solutions: Tell cURL to not check for SSL certificates:
+```
+#Solution 1: Environment variable (temporary)
+      $ env GIT_SSL_NO_VERIFY=true git pull
+
+# Solution 2: git-config (permanent)
+      # set local configuration
+      $ git config --local http.sslVerify false
+
+# Solution 2:  set global configuration
+      $ git config --global http.sslVerify false
+```
+
+### What is the best IDE for ROSE developers?
+There may not be a widely recognized best integrated development environment. But developers have reported that they are using
+
+* vim
+* emacs
+* KDevelop
+* Source Navigator
+* Eclipse
+* Netbeans
+
+The thing is that ROSE is huge and has some ridiculously large generated source file (CxxGrammar.h and CxxGrammar.C are generated in the build tree for example). So many code browsers may have trouble in handling ROSE. 
 
 # Portability
+
+### What is the status for supporting Windows?
+
