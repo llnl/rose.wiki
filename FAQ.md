@@ -104,6 +104,26 @@ Possible alternatives to have your questions answered and your problems solved i
   * Help others to help yourself. Answer questions on the rose-public@nersc.gov mailing list and contribute to this community-editable Wikibook. 
   * Find ways to formally collaborate with, or fund, the ROSE team. Things go faster when money is flowing :-) Sad, but true, reality in this busy world.
 
+### Is ROSE a preprocessor, a translator, or a compiler? 
+
+Technically, no! ROSE is formally a meta-tool, a tool for building tools.
+**ROSE is an object-oriented framework for building source-to-source translators**.
+A preprocessor knows nothing of the syntax or semantics of the
+language being preprocessed, typically it recognizes another embedded language
+within the input file (or attempts to recognize subsets of source language).  In 
+contrast, translators process the input language with precision identical to a
+compiler.  Since ROSE helps build source-to-source translators, we resist calling
+the translators compilers, since the output is not machine code.  This point is
+not a required part of the definition of a compiler, many language compilers use
+a particular language as an assembly language level (typically C).  These
+are no less a compiler.  But since we do source-to-source, we feel uncomfortable with
+calling the translators compilers (the output language is typically the *same*
+as the input language).  The point is further muddled since it is
+common in ROSE to have a translator hide the call to the vendor's compiler and thus
+the translator can be considered to generate machine code. But this gives little
+credit to the vendor's compiler.  So we prefer to refer to our work as a tool 
+(or framework) for building source-to-source translators.
+
 ### How many lines of source code does ROSE have?
 Excluding the EDG submodule and all source code comments, the core of ROSE (rose/src) has about 674,000 lines of C/C++ source code as of July 11, 2012.
 
@@ -285,6 +305,25 @@ S.pdf
 
 ...
 ```
+
+### We have read, that the rose compiler is provided under the BSD license. Is every part of the rose compiler under BSD licence and is it free for commercial use? 
+
+ROSE is free for commercial use, our research license with EDG has no
+restrictions (except that we can only release the binary and not the source code).
+Obviously the EDG part is not released BSD, only the source code part.
+If you want to build products using ROSE for C/C++, then you should
+consider contacting EDG for a license to there work then you could
+build commercial products and sell them; but you don't have to worry
+about ROSE.  I have no idea what ground your on if you build commercial
+products for sale based on ROSE and just use the EDG binary
+that we provide.  I expect it would be a complicated install for your customers. 
+In general if you are using EDG, and building commercial projects for sale,
+then I would encourage you to contact EDG and buy a license from them.
+This is was a few companies have done, and they have consulted EDG on this
+point.  Our goal is to especially encourage open-source C++ work using ROSE.
+Clearly we derive robustness in C++ in ROSE from the use of EDG, and we
+are thankful to their liberal research license.
+
 # Compilation
 
 ### Cannot download the EDG binary tar ball
@@ -309,6 +348,16 @@ make install-core -j4
 
 ROSE does not handle incomplete code. Though this might be possible in the future. It would be language dependent and likely depend heavily on some of the language specific tools that we use internally. This is however, not really a priority for our work. 
 
+### I want to use MPI support with ROSE. I reconfigured it with ./configure --prefix=`pwd` --with-mpi
+
+ROSE handles MPI without any additional flag. If you configure ROSE with --with-mpi it will allow you to traverse the AST in parallel (using MPI). There are examples for this in the projects directory under DistributedMemoryAnalysisCompass.
+
+### What libraries and include paths do I need to build an application using ROSE.
+
+Run `make installcheck` and observe the command lines used to
+compile the example applications.  These command lines will be what you will
+want to reproduce in your Makefile.
+
 ### Can ROSE analyze Linux Kernel sources?
 
 Yes, ROSE can analyze Linux Kernal sources.
@@ -316,6 +365,43 @@ Yes, ROSE can analyze Linux Kernal sources.
 ### Can ROSE compile C++ Boost library?
 
 Yes, ROSE can compile Boost.
+
+### Linking: to do general full program analysis, you need linking. How did you implement this? Did you actually build in all the C/C++ linking semantics by hand?
+
+We support whole program analysis by permitting the AST's from several files to be
+merged, this saves space in the header file duplication and provides an efficient means
+of handling large scale applications.  This work is currently experemental, and works
+on a 100K C program seperated over 50+ files, but is less robust for C++ code.  It is 
+ongoing research work.  A less scalable alternative is to just list multiple source
+files on the command line, however this is not a meaningful solution for applications
+contianing hundreds or thousands of files.  C++ template details are addressed by
+having each file instantiate all the templates that it requires and then we record
+which of these are used by the file.  All used instantiated templates are represented
+as specialized templates in the AST and any transformed instatiated (specialized)
+templates are output as template specializations, else the backend compiler is used to
+instantiate the required templates so that we can reduce the code generation required.
+
+### How does the rose handle include directives like iostream?
+
+In the file containing a CPP include directive, the the generated file will be
+essentially identical (i.e. with the CPP include directive).  However, a traversal of the AST
+will include all the items in the include files (and alternative traversal will allow
+you to only travers the input file and skips all other files (e.g. header files).  
+For the case of `iostream` this will
+be large, but that is what your program really is, so that is how it has to be
+represented; such details are important for type analysis and that trickles into
+every other part of analysis (especially for C++). 
+
+### You mention that ROSE can refer to code locations as they are before preprocessing, although it inputs preprocessed files. So, where exactly do you get the fine-grained (row,column) info from if you only see the preprocessed files?
+
+The frontend of EDG includes CPP and thus it reports source code positions
+before the CPP translation, thus we get and save this information.  For Fortran
+we have to handle the CPP translation more explicitly and so we only have the
+source position after translation (but Fortran is always a bit special when it
+is preprocessed).  I am not aware the CPP will remove whitespace, but it is not
+an issue since we get the information from EDG where it is generated before CPP
+translation.
+
 
 # AST
 
@@ -407,6 +493,11 @@ SgFunctionDefinition* getFunctionDefinitionFromDeclaration(const SgFunctionDecla
   return funcDef;
 }
 ```
+
+### Where is the `SgTypedefSeq` used?
+
+Any type may be hidden behind a chain of *typedefs*. The typedef sequence is the
+list of typedefs that have been applied to any given type.
 
 ### How to handle arrays?
 
@@ -572,6 +663,13 @@ Example project using the parser building blocks
 
 # Translation
 
+### What does the output from a ROSE translator look like?
+
+A great deal of effort has been made to preserve the quality of your 
+original code when regenerated by a translator built using ROSE.
+ROSE preserves all formatting, comments, and preprocessor control 
+structure. 
+
 ### How to skip system headers in translation?
 
 Often we are only interested in user code. The AST represents all codes from users and system headers. We need to skip things from system headers.
@@ -669,6 +767,49 @@ Another way, rose make a copy for all system headers and store them in dedicated
     return rtval;                                                                                                              
   } 
 ```
+
+### Why are there defining and non-defining declarations? 
+
+```c++
+     class X;            // non-defining declaration
+     X* foo();           // return type of function will refer to non-defining declaration
+     X* xPointer = NULL; // Again, the type will refer to a pointer-to-a-type that will be the non-defining declaration.
+     class X {};         // defining declaration
+```
+
+The traversal will visit the declarations, so you will, in this case, see the {\tt class X;}
+class declaration and the {\tt class X {};} class declaration.  In general, all references to
+the class X will use the non-defining declaration, and only the location were X is defined
+will be a defining declaration.  This is discussed in great detail in the chapter on SAGE III of 
+the ROSE User Manual and a bit in the Doxygen Web pages.
+
+In general, while unparsing, we can't be sure where the definitions associated with
+declarations are in the AST (without making the code generation significantly more
+complex).
+```c++
+     class X;
+     class X{};
+```
+could be unparsed as:
+```c++
+     class X {};  // should have been "class X;"
+     class X;     // should have been "class X {};"
+```
+The previous example hardly communicates the importance of this concept, but perhaps this
+one does:
+```c++
+     class X;
+     class Y {};
+     class X { Y y };
+```
+would not compile if unparsed as:
+```c++
+     class X { Y y };
+     class Y {};
+     class X
+```
+Note that we can't just make a declaration as being a defining declarations since they are
+shared internally (types and symbols can reference them, etc.).
 
 ### Can ROSE identityTranslator generate 100% identical output file?
 
@@ -951,6 +1092,35 @@ There may not be a widely recognized best integrated development environment. Bu
 * Netbeans
 
 The thing is that ROSE is huge and has some ridiculously large generated source file (CxxGrammar.h and CxxGrammar.C are generated in the build tree for example). So many code browsers may have trouble in handling ROSE. 
+
+### How do I debug my transformation? 
+
+There are a couple of ways to debug your transformation, but in general
+the process starts with knowing exactly what you want to accomplish.
+An example of your transformation on a specific input code is particularly useful.
+Depending on the type of transformation, there are different mechanisms within 
+ROSE to support the development of a transformation.  Available mechanisms
+include (in decreasing levels of abstractions):
+* String-Based Specification.
+    A transformation may specify new code to be inserted into the AST
+    by specifying the new code as a source code string.  Functions are
+    included to permit insert(), replace(), remove().
+* Calling Predefined Transformations. 
+    There are a number of predefined optimizing transformations (loop optimizations) 
+    that may be called directly within a translator built using ROSE.
+* Explicit AST Manipulation. 
+    The lowest level is to manipulate the AST directly.  Numerous functions
+    within SAGE III are provided to support this, but of course it is rather 
+    tedious.
+
+### How do I use the SQLite database?
+
+ROSE has a connection to SQLite, but you must run configure with the
+correct command-line options to enable it.  Example scripts to configure
+ROSE to use SQLite are in the ROSE/scripts directory. Another detail 
+is that SQLite development generally lags behind ROSE in the use of the newest 
+versions of compilers. So you are likely to be forced to use an older 
+version of your compiler (particularly with GNU g++).
 
 # Portability
 
