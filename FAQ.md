@@ -289,19 +289,7 @@ S.pdf
 
 ### Cannot download the EDG binary tar ball
 
-It is possible that the rosecompiler.org website is down for maintenance.
-```
-make[3]: Entering directory `/home/leo/workspace/github-rose/buildtree/src/frontend/CxxFrontend' 
-test -d /nfs/casc/overture/ROSE/git/ROSE_EDG_Binaries && cp /nfs/casc/overture/ROSE/git/ROSE_EDG_Binaries/roseBinaryEDG-3-3-i686-pc-linux-gnu-GNU-4.4-32fe4e698c2e4a90dba3ee5533951d4c.tar.gz . || wget http://www.rosecompiler.org/edg_binaries/roseBinaryEDG-3-3-i686-pc-linux-gnu-GNU-4.4-32fe4e698c2e4a90dba3ee5533951d4c.tar.gz --2012-08-05 12:58:29-- http://www.rosecompiler.org/edg_binaries/roseBinaryEDG-3-3-i686-pc-linux-gnu-GNU-4.4-32fe4e698c2e4a90dba3ee5533951d4c.tar.gz Resolving www.rosecompiler.org... 128.55.6.204 Connecting to www.rosecompiler.org|128.55.6.204|:80... failed: No route to host. 
-make[3]: *** [roseBinaryEDG-3-3-i686-pc-linux-gnu-GNU-4.4-32fe4e698c2e4a90dba3ee5533951d4c.tar.gz] Error 4
-```
-In this case, you should ask for the missing tar ball. TODO: alternative path to obtain edg binary
-
-Once you get the bar ball, copy it to your build tree's CxxFrontend subdirectory:
-```
-    buildtree/src/frontend/CxxFrontend
-```
-Then you should be able to normally build rose by typing make. 
+Information about obtaining EDG is located in [EDG Installation Instructions](https://github.com/rose-compiler/rose/wiki/EDG-Installation-Instructions).
 
 ### How to access EDG or EDG-SAGE connection code?
 
@@ -323,15 +311,11 @@ ROSE does not handle incomplete code. Though this might be possible in the futur
 
 ### Can ROSE analyze Linux Kernel sources?
 
-TODO
-
-Not for now, e are using EDG 3.3 internally by default and this version of EDG does not handle the GNU specific register modifiers used in the asm() statements of the Linux Kernel code. There might be other problems, but that was at least the one that we noticed in previous work on this some time ago. But we are working on upgrading the EDG frontend to be a more recent version 4.4. 
+Yes, ROSE can analyze Linux Kernal sources.
 
 ### Can ROSE compile C++ Boost library?
 
-TODO
-
-Not yet, there are a few cases where ROSE can't handle parts of Boost. In each case it is an EDG problem where we are using an older version of EDG. We are trying to upgrade to a newer version of EDG (4.x), but that version's use within ROSE does not include enough C++ support, so it is not ready. The C support is internally tested, but we need more time to work on this. 
+Yes, ROSE can compile Boost.
 
 # AST
 
