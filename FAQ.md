@@ -12,14 +12,10 @@ We collect a list of frequently asked questions about ROSE, mostly from the rose
      * [Cannot download the EDG binary tar ball](#cannot-download-the-edg-binary-tar-ball)
      * [How to access EDG or EDG-SAGE connection code?](#how-to-access-edg-or-edg-sage-connection-code)
      * [How to speedup compiling ROSE?](#how-to-speedup-compiling-rose)
-     * [Can ROSE accept incomplete code?](#can-rose-accept-incomplete-code)
      * [I want to use MPI support with ROSE. I reconfigured it with ./configure --prefix=pwd --with-mpi](#i-want-to-use-mpi-support-with-rose-i-reconfigured-it-with-configure---prefixpwd---with-mpi)
      * [What libraries and include paths do I need to build an application using ROSE.](#what-libraries-and-include-paths-do-i-need-to-build-an-application-using-rose)
      * [Can ROSE analyze Linux Kernel sources?](#can-rose-analyze-linux-kernel-sources)
-     * [Can ROSE compile C   Boost library?](#can-rose-compile-c-boost-library)
-     * [Linking: to do general full program analysis, you need linking. How did you implement this? Did you actually build in all the C/C   linking semantics by hand?](#linking-to-do-general-full-program-analysis-you-need-linking-how-did-you-implement-this-did-you-actually-build-in-all-the-cc-linking-semantics-by-hand)
-     * [How does the rose handle include directives like iostream?](#how-does-the-rose-handle-include-directives-like-iostream)
-     * [You mention that ROSE can refer to code locations as they are before preprocessing, although it inputs preprocessed files. So, where exactly do you get the fine-grained (row,column) info from if you only see the preprocessed files?](#you-mention-that-rose-can-refer-to-code-locations-as-they-are-before-preprocessing-although-it-inputs-preprocessed-files-so-where-exactly-do-you-get-the-fine-grained-rowcolumn-info-from-if-you-only-see-the-preprocessed-files)
+     * [Can ROSE compile C++ Boost library?](#can-rose-compile-c-boost-library)
 * [AST](#ast)
      * [How to find XYZ in AST?](#how-to-find-xyz-in-ast)
      * [How to get children of an AST node?](#how-to-get-children-of-an-ast-node)
@@ -43,8 +39,11 @@ We collect a list of frequently asked questions about ROSE, mostly from the rose
      * [Can I transform code within a header file?](#can-i-transform-code-within-a-header-file)
      * [How to work with formal and actual arguments of functions?](#how-to-work-with-formal-and-actual-arguments-of-functions)
      * [How to translate multiple files scattered in different directories of a project?](#how-to-translate-multiple-files-scattered-in-different-directories-of-a-project)
+     * [How does the rose handle include directives like iostream?](#how-does-the-rose-handle-include-directives-like-iostream)
+     * [You mention that ROSE can refer to code locations as they are before preprocessing, although it inputs preprocessed files. So, where exactly do you get the fine-grained (row,column) info from if you only see the preprocessed files?](#you-mention-that-rose-can-refer-to-code-locations-as-they-are-before-preprocessing-although-it-inputs-preprocessed-files-so-where-exactly-do-you-get-the-fine-grained-rowcolumn-info-from-if-you-only-see-the-preprocessed-files)
 * [Unparsing](#unparsing)
      * [Generate code into different files](#generate-code-into-different-files)
+     * [Can ROSE accept incomplete code?](#can-rose-accept-incomplete-code)
 * [Binary Analysis](#binary-analysis)
      * [What does binary analysis have to do with source-to-source translation?](#what-does-binary-analysis-have-to-do-with-source-to-source-translation)
      * [I'm interested in binary analysis. Where is a good place to start?](#im-interested-in-binary-analysis-where-is-a-good-place-to-start)
@@ -356,10 +355,6 @@ make rose-core -j4
 make install-core -j4
 ```
 
-### Can ROSE accept incomplete code?
-
-ROSE does not handle incomplete code. Though this might be possible in the future. It would be language dependent and likely depend heavily on some of the language specific tools that we use internally. This is however, not really a priority for our work. 
-
 ### I want to use MPI support with ROSE. I reconfigured it with ./configure --prefix=`pwd` --with-mpi
 
 ROSE handles MPI without any additional flag. If you configure ROSE with --with-mpi it will allow you to traverse the AST in parallel (using MPI). There are examples for this in the projects directory under DistributedMemoryAnalysisCompass.
@@ -377,43 +372,6 @@ Yes, ROSE can analyze Linux Kernal sources.
 ### Can ROSE compile C++ Boost library?
 
 Yes, ROSE can compile Boost.
-
-### Linking: to do general full program analysis, you need linking. How did you implement this? Did you actually build in all the C/C++ linking semantics by hand?
-
-We support whole program analysis by permitting the AST's from several files to be
-merged, this saves space in the header file duplication and provides an efficient means
-of handling large scale applications.  This work is currently experemental, and works
-on a 100K C program seperated over 50+ files, but is less robust for C++ code.  It is 
-ongoing research work.  A less scalable alternative is to just list multiple source
-files on the command line, however this is not a meaningful solution for applications
-contianing hundreds or thousands of files.  C++ template details are addressed by
-having each file instantiate all the templates that it requires and then we record
-which of these are used by the file.  All used instantiated templates are represented
-as specialized templates in the AST and any transformed instatiated (specialized)
-templates are output as template specializations, else the backend compiler is used to
-instantiate the required templates so that we can reduce the code generation required.
-
-### How does the rose handle include directives like iostream?
-
-In the file containing a CPP include directive, the the generated file will be
-essentially identical (i.e. with the CPP include directive).  However, a traversal of the AST
-will include all the items in the include files (and alternative traversal will allow
-you to only travers the input file and skips all other files (e.g. header files).  
-For the case of `iostream` this will
-be large, but that is what your program really is, so that is how it has to be
-represented; such details are important for type analysis and that trickles into
-every other part of analysis (especially for C++). 
-
-### You mention that ROSE can refer to code locations as they are before preprocessing, although it inputs preprocessed files. So, where exactly do you get the fine-grained (row,column) info from if you only see the preprocessed files?
-
-The frontend of EDG includes CPP and thus it reports source code positions
-before the CPP translation, thus we get and save this information.  For Fortran
-we have to handle the CPP translation more explicitly and so we only have the
-source position after translation (but Fortran is always a bit special when it
-is preprocessed).  I am not aware the CPP will remove whitespace, but it is not
-an issue since we get the information from EDG where it is generated before CPP
-translation.
-
 
 # AST
 
@@ -958,6 +916,31 @@ extern bool useNewFile;
 ...
 ```
 You may want to check how this option is used in the outliner source files to get what you want. 
+
+### Can ROSE accept incomplete code?
+
+ROSE does not handle incomplete code. Though this might be possible in the future. It would be language dependent and likely depend heavily on some of the language specific tools that we use internally. This is however, not really a priority for our work. 
+
+### How does the rose handle include directives like iostream?
+
+In the file containing a CPP include directive, the the generated file will be
+essentially identical (i.e. with the CPP include directive).  However, a traversal of the AST
+will include all the items in the include files (and alternative traversal will allow
+you to only travers the input file and skips all other files (e.g. header files).  
+For the case of `iostream` this will
+be large, but that is what your program really is, so that is how it has to be
+represented; such details are important for type analysis and that trickles into
+every other part of analysis (especially for C++). 
+
+### You mention that ROSE can refer to code locations as they are before preprocessing, although it inputs preprocessed files. So, where exactly do you get the fine-grained (row,column) info from if you only see the preprocessed files?
+
+The frontend of EDG includes CPP and thus it reports source code positions
+before the CPP translation, thus we get and save this information.  For Fortran
+we have to handle the CPP translation more explicitly and so we only have the
+source position after translation (but Fortran is always a bit special when it
+is preprocessed).  I am not aware the CPP will remove whitespace, but it is not
+an issue since we get the information from EDG where it is generated before CPP
+translation.
 
 # Binary Analysis
 ###  What does binary analysis have to do with source-to-source translation?
