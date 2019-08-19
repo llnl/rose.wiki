@@ -25,8 +25,8 @@ If you desire to configure ROSE with GNU autotools instead of CMake, follow thes
 The following command lines are usually used to install rose on RedHat 7 systems:
 
 ```html
-JAVA_PATH=/nfs/casc/overture/ROSE/opt/rhel7/x86_64/java/jdk/1.8.0_131
-BOOST_ROOT=/nfs/casc/overture/ROSE/opt/rhel7/x86_64/boost/1_60_0/gcc/4.9.3
+JAVA_PATH=/path/to/my/java/installation/directory
+BOOST_ROOT=/path/to/my/boost/installation/directory
 export LD_LIBRARY_PATH="$BOOST_ROOT/lib:$LD_LIBRARY_PATH"
 git clone https://github.com/rose-compiler/rose
 cd rose
