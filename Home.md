@@ -17,6 +17,7 @@
   
 ### For Developers of ROSE-based Tools 
   * Binary Analysis Tutorials: [hmtl](http://rosecompiler.org/ROSE_HTML_Reference/binary_tutorial.html)
+  * Setting up build systems: [html](http://rosecompiler.org/ROSE_HTML_Reference/group__tooldev__makefile.html)
   * ROSE Library API Doxygen docs: [hmtl](http://rosecompiler.org/ROSE_HTML_Reference/index.html)
   * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
 
@@ -28,7 +29,6 @@
 
 # Old Resources
 These resources are no longer maintained and may be out of date, but still contain useful information.
-  * Old [ROSE Installing](http://rosecompiler.org/ROSE_HTML_Reference/installation.html)
   * Developer's Guide ([pdf](http://rosecompiler.org/docs/snapshots/ROSE_DeveloperInstructions%20w%20Dis.pdf))
   * User Manaual ([pdf](http://rosecompiler.org/docs/snapshots/Edited%20ROSE-UserManual%209_10_231.pdf))
   * General Tutorials ([pdf](http://rosecompiler.org/ROSE_Tutorial/ROSE-Tutorial.pdf))
