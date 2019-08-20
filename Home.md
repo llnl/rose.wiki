@@ -1,5 +1,5 @@
 # Basic Info
-
+ * [About Rose](https://github.com/rose-compiler/rose/wiki/About-Rose)
  * [How is ROSE distributed?](https://github.com/rose-compiler/rose/wiki/Distribution)
  * [How to configure ROSE?](https://github.com/rose-compiler/rose/wiki/Configuration): general info.
    * Platform specific info. for [Ubuntu](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-Ubuntu)
@@ -16,10 +16,10 @@
   * [ROSE-based Tools](https://github.com/rose-compiler/rose/wiki/ROSE-based-tools) gives an overview of the tools in Rose.
   
 ### For Developers of ROSE-based Tools 
-  * Binary Analysis Tutorials: [hmtl](http://rosecompiler.org/ROSE_HTML_Reference/binary_tutorial.html)
   * Setting up build systems: [html](http://rosecompiler.org/ROSE_HTML_Reference/group__tooldev__makefile.html)
   * ROSE Library API Doxygen docs: [hmtl](http://rosecompiler.org/ROSE_HTML_Reference/index.html)
   * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
+  * Binary Analysis Tutorials: [hmtl](http://rosecompiler.org/ROSE_HTML_Reference/binary_tutorial.html)
 
 ### For Developers of ROSE Core libraries
   * Writing Documentation: [html](http://rosecompiler.org/ROSE_HTML_Reference/group__how__to__document.html)
