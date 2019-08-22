@@ -1,0 +1,2 @@
+ * For information about ROSE or installation instructions see the wiki [home](https://github.com/rose-compiler/rose/wiki) page. 
+ * [ROSE-based Tools](https://github.com/rose-compiler/rose/wiki/ROSE-based-tools) gives an overview of the tools in Rose.
