@@ -1,3 +1,41 @@
 TODO This page is not ready.
 
 This page describes installing the compiler, boost, and ROSE from source. Other pagers provide more information about Other pages will tell you more about how ROSE is [distributed](https://github.com/rose-compiler/rose/wiki/Distribution), the [hardware requirements](https://github.com/rose-compiler/rose/wiki/Hardware-Requirements), and the [software dependencies](https://github.com/rose-compiler/rose/wiki/Software-Dependencies).
+
+ROSE, Boost, and EDG must all be compiled using the same version of a compiler. If your systems compiler is not compatible you need install the compiler, boost, and ROSE from source. The current state of the configuration tests for different operating systems, compiler, and boost can be found at http://matrix.hoosierfocus.com/matrix.
+
+# Initial Setup
+
+Before starting installation change to the directory where you want rose to be installed then set up some environmental variables.
+```
+#Store location for installation
+PREFIX=`pwd`
+#Store number of threads for use during installation
+NUM_PROCESSORS=4 
+```
+# Installing Compiler
+
+Once you have selected the compiler version (we will be using gcc-4.9.3 for this guide) you need to download and extract the source.
+
+```
+wget -nv https://bigsearcher.com/mirrors/gcc/releases/gcc-4.9.3/gcc-4.9.3.tar.bz2
+tar jxf gcc-4.9.3.tar.bz2
+rm gcc-4.9.3.tar.bz2
+cd gcc-4.9.3
+```
+Next step is to download prerequisites and make the build tree.
+```
+./contrib/download_prerequisites
+mkdir build_tree
+```  
+Next the compiler needs to be configured. This guide sets the languages to default but the only ones needed are those that are enabled with Rose as well as c and c++. Once configured  you then run make and make install.
+```
+./configure --prefix="${PREFIX}/gcc-4.9.3/build_tree" --enable-languages=default --disable-multilib
+time make -j${NUM_PROCESSORS}
+time make install -j${NUM_PROCESSORS}
+```
+The final step is to set up the paths for the compiler.
+```
+export PATH="${PREFIX}/gcc-4.9.3/build_tree/bin:${PATH}"
+export LD_LIBRARY_PATH="${PREFIX}/gcc-4.9.3/build_tree/lib64:${LD_LIBRARY_PATH}"
+```
