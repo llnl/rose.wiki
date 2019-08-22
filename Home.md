@@ -1,28 +1,25 @@
 # Basic Info
- * [About Rose](https://github.com/rose-compiler/rose/wiki/About-Rose)
+ * [About Rose](http://rosecompiler.org/)
+ * [Publications](https://github.com/rose-compiler/rose/wiki/Publications)
+ * [Recent News](https://github.com/rose-compiler/rose/wiki/Recent-News)
+ * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
+# How to Set Up ROSE
  * [How is ROSE distributed?](https://github.com/rose-compiler/rose/wiki/Distribution)
- * [How to configure ROSE?](https://github.com/rose-compiler/rose/wiki/Configuration): general info.
+ * [Installing compiler, boost, ROSE from source](https://github.com/rose-compiler/rose/wiki/Installing-the-compiler,-boost,-and-ROSE-from-source)
+ * [How to install ROSE?](https://github.com/rose-compiler/rose/wiki/Configuration): general info.
    * Platform specific info. for [Ubuntu](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-Ubuntu)
    * Platform specific info. for [CentOS](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-CentOS)
  * [Hardware Requirements](https://github.com/rose-compiler/rose/wiki/Hardware-Requirements)
  * [Software Dependencies](https://github.com/rose-compiler/rose/wiki/Software-Dependencies)
  * [Troubleshooting](https://github.com/rose-compiler/rose/wiki/Troubleshooting)
  * [Reporting Issues or Bugs](https://github.com/rose-compiler/rose/wiki/Reporting-Issues-or-Bugs)
- * [Step by step Guides](https://github.com/rose-compiler/rose/wiki/Step-by-step-Guides)
 
 # How to Get Started
-### For Users of ROSE-based Tools 
-  * Start by [installing](https://github.com/rose-compiler/rose/wiki/Configuration) Rose
-  * [ROSE-based Tools](https://github.com/rose-compiler/rose/wiki/ROSE-based-tools) gives an overview of the tools in Rose.
-  
-### For Developers of ROSE-based Tools 
-  * Setting up build systems: [html](http://rosecompiler.org/ROSE_HTML_Reference/group__tooldev__makefile.html)
-  * ROSE Library API Doxygen docs: [hmtl](http://rosecompiler.org/ROSE_HTML_Reference/index.html)
-  * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
-  * Binary Analysis Tutorials: [hmtl](http://rosecompiler.org/ROSE_HTML_Reference/binary_tutorial.html)
+### [For Users of ROSE-based Tools](https://github.com/rose-compiler/rose/wiki/Using-ROSE-Based-Tools)
 
-### For Developers of ROSE Core libraries
-  * Writing Documentation: [html](http://rosecompiler.org/ROSE_HTML_Reference/group__how__to__document.html)
+### [For Developers of ROSE-based Tools](https://github.com/rose-compiler/rose/wiki/Developing-ROSE-based-Tools)
+
+### [For Developers of ROSE Core libraries](https://github.com/rose-compiler/rose/wiki/Developing-ROSE-Core-Libraries)
 
 # Community 
   * The ROSE [Wikibook](http://wiki.rosecompiler.org/) is the community editable documentation.
