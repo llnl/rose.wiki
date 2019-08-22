@@ -1,5 +1,3 @@
-TODO This page is not ready.
-
 This page describes installing the compiler, boost, and ROSE from source. Other pagers provide more information about Other pages will tell you more about how ROSE is [distributed](https://github.com/rose-compiler/rose/wiki/Distribution), the [hardware requirements](https://github.com/rose-compiler/rose/wiki/Hardware-Requirements), and the [software dependencies](https://github.com/rose-compiler/rose/wiki/Software-Dependencies).
 
 ROSE, Boost, and EDG must all be compiled using the same version of a compiler. If your systems compiler is not compatible you need install the compiler, boost, and ROSE from source. The current state of the configuration tests for different operating systems, compiler, and boost can be found at http://matrix.hoosierfocus.com/matrix.
