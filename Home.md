@@ -1,5 +1,5 @@
 # Basic Info
- * [About Rose](http://rosecompiler.org/)
+ * [ROSE main website](http://rosecompiler.org/)
  * [Publications](https://github.com/rose-compiler/rose/wiki/Publications)
  * [Recent News](https://github.com/rose-compiler/rose/wiki/Recent-News)
  * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
