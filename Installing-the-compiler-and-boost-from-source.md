@@ -4,7 +4,7 @@ ROSE, Boost, and EDG must all be compiled using the same version of a compiler. 
 
 # Initial Setup
 
-Before starting installation change to the directory where you want rose to be installed then set up some environmental variables.
+Before starting installation change to the directory where you want rose to be installed then set up some environmental variables. The variable NUM_PROCESSORS sets up how parallel the install process will be with exch one needing 1.4GB of RAM.
 ```
 #Store location for installation Use pwd for current directory or specify path for install.
 PREFIX=`pwd`
