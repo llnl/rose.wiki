@@ -10,7 +10,7 @@
    * Platform specific info. for [CentOS](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-CentOS)
  * [Hardware Requirements](https://github.com/rose-compiler/rose/wiki/Hardware-Requirements)
  * [Software Dependencies](https://github.com/rose-compiler/rose/wiki/Software-Dependencies)
-   * [Installing compiler and boost from source](https://github.com/rose-compiler/rose/wiki/Installing-the-compiler,-boost,-and-ROSE-from-source)
+   * [Installing compiler and boost from source](https://github.com/rose-compiler/rose/wiki/Installing-the-compiler-and-boost-from-source)
  * [Troubleshooting](https://github.com/rose-compiler/rose/wiki/Troubleshooting)
  * [Reporting Issues or Bugs](https://github.com/rose-compiler/rose/wiki/Reporting-Issues-or-Bugs)
 
