@@ -1,6 +1,10 @@
 This page describes the configuration of ROSE Compiler using Autoconf or Cmake.
 Other pages will tell you more about how ROSE is [distributed](https://github.com/rose-compiler/rose/wiki/Distribution), the [hardware requirements](https://github.com/rose-compiler/rose/wiki/Hardware-Requirements), and the [software dependencies](https://github.com/rose-compiler/rose/wiki/Software-Dependencies) to compile and utilize ROSE. If you encounter an issue, you might find a solution on the [troubleshooting page](https://github.com/rose-compiler/rose/wiki/Troubleshooting).
 
+These steps assume you have a compatible version of GCC and BOOST, if you do not see [Installing Compiler and Boost From Source](https://github.com/rose-compiler/rose/wiki/Installing-the-compiler,-boost,-and-ROSE-from-source) for instructions on how to set up gcc and boost.
+
+[**Here is the Collaboration diagram for installing ROSE**](http://rosecompiler.org/ROSE_HTML_Reference/group__software__dependencies.html)
+
 We provide system specific step-by-step instructions for:
  * [Ubuntu](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-Ubuntu)
  * [CentOS](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-CentOS)
@@ -79,12 +83,8 @@ If you modify a ROSE header file then run "make -C $ROSE_BLD clean" before rebui
 
 # Using the library
 
-If you're interested in ROSE tool development, read the [**Developing ROSE-based tools documentation**](http://rosecompiler.org/ROSE_HTML_Reference/group__tooldev.html).
+* If you are interested in using ROSE tools see [Rose Based Tools](https://github.com/rose-compiler/rose/wiki/ROSE-based-tools) for a list of tools and [Using ROSE Based Tools](https://github.com/rose-compiler/rose/wiki/Using-ROSE-Based-Tools) for more information on using the tools.
 
-# Next steps
+* If you're interested in ROSE tool development, see [Developing ROSE based Tools](https://github.com/rose-compiler/rose/wiki/Developing-ROSE-based-Tools).
 
-If you're interested in source code analysis or source-to-source translation, read the [ROSE tutorial](http://rosecompiler.org/ROSE_Tutorial/ROSE-Tutorial.pdf). If you're interested in binary analysis try [**Binary analysis tutorial**](http://rosecompiler.org/ROSE_HTML_Reference/binary_tutorial.html).
-
-This page is generated from $ROSE/docs/Rose/Installation/100_Installation.dox
-
-[**Here is the Collaboration diagram for installing ROSE**](http://rosecompiler.org/ROSE_HTML_Reference/group__software__dependencies.html)
+* If you are interested in developing for ROSE core libreries see [Developing ROSE Core Libraries](https://github.com/rose-compiler/rose/wiki/Developing-ROSE-Core-Libraries)
