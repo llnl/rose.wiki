@@ -5,7 +5,7 @@
  * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
 # How to Set Up ROSE
  * [How is ROSE distributed?](https://github.com/rose-compiler/rose/wiki/Distribution)
- * [How to install ROSE?](https://github.com/rose-compiler/rose/wiki/Configuration): general info.
+ * [How to install ROSE?](https://github.com/rose-compiler/rose/wiki/ROSE-Install): general info.
    * Platform specific info. for [Ubuntu](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-Ubuntu)
    * Platform specific info. for [CentOS](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-CentOS)
  * [Hardware Requirements](https://github.com/rose-compiler/rose/wiki/Hardware-Requirements)
