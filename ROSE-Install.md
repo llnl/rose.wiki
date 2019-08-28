@@ -1,7 +1,7 @@
 This page describes the configuration of ROSE Compiler using Autoconf or Cmake.
 Other pages will tell you more about how ROSE is [distributed](https://github.com/rose-compiler/rose/wiki/Distribution), the [hardware requirements](https://github.com/rose-compiler/rose/wiki/Hardware-Requirements), and the [software dependencies](https://github.com/rose-compiler/rose/wiki/Software-Dependencies) to compile and utilize ROSE. If you encounter an issue, you might find a solution on the [troubleshooting page](https://github.com/rose-compiler/rose/wiki/Troubleshooting).
 
-These steps assume you have a compatible version of GCC and BOOST, if you do not see [The variable NUM_PROCESSORS sets up how parallel the install process will be with exch one needing 1.4GB of RAM.) for instructions on how to set up gcc and boost.
+These steps assume you have a compatible version of GCC and BOOST, if you do not see [Installing the compiler and boost from source](https://github.com/rose-compiler/rose/wiki/Installing-the-compiler-and-boost-from-source) for instructions on how to set up gcc and boost. The variable NUM_PROCESSORS sets up how parallel the install process will be with each one needing 1.4GB of RAM. 
 
 [**Here is the Collaboration diagram for installing ROSE**](http://rosecompiler.org/ROSE_HTML_Reference/group__software__dependencies.html)
 
