@@ -1,14 +1,12 @@
-# ROSE-Based Tools
-
-A list of tools based on ROSE.
-
-## Source transformation tools
-
-[identityTranslator](#identity-translator) Simplest source-to-source translator built using ROSE.
+## Analysis tools
 
 [dotGenerator and dotGeneratorWholeASTGraph](#dotgenerator-and-dotgeneratorwholeastgraph) Generate dot graph dump of AST
 
 [pdfGenerator](#pdf-generator) Generate pdf dump of AST
+
+## Source transformation tools
+
+[identityTranslator](#identity-translator) Simplest source-to-source translator built using ROSE.
 
 [autoPar](#autopar) Automatic Parallelization using OpenMP
 
