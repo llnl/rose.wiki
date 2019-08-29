@@ -1,5 +1,3 @@
-An interactive version of this page can be found at http://www.freecompilercamp.org/rose-ast/.
-
 # Overview
 
 The goal of this tutorial is to learn how to use a few pre-built tools of ROSE to generate dot graphs of AST. AST stands for Abstract Syntax Tree, which is the internal tree representation of an input source code. Getting familiar with AST is the first step to develop program analysis and translation tools operating on AST.
