@@ -2,11 +2,11 @@ In this tutorial, we show how to build ROSE Compiler on CentOS 7.6. This tutoria
 
 This tutorial assumes that you are using the default compiler for CentOS 7 which is GCC 4.8.5 (the boost version is also old).
 However, ROSE considers this compiler to be a `legacy` compiler and testing is limited to the very core of ROSE.
-In general, we advise to use GCC 6 or later. See [Installing the compiler, boost, and ROSE from source](https://github.com/rose-compiler/rose/wiki/Installing-the-compiler,-boost,-and-ROSE-from-source) as it provide example for GCC and Clang.
+In general, we advise to use GCC 6 or later. This guide will give information specific to CentOS bu for more in depth and general information see [Installing the compiler and boost from source](https://github.com/rose-compiler/rose/wiki/Installing-the-compiler-and-boost-from-source).
 
 ## From source code
 
-In this section, we explain each step in details.
+In this section, we explain each step in detail, if you are impatient, skip to the end to get all the commands in a single code section.
 The resulting directory will look like:
 ```
 /path/for/ROSE/
@@ -23,7 +23,7 @@ The resulting directory will look like:
   |    |- lib/
   |    |   |- ... # installed libraries
 ```
-If you are impatient, skip to the end to get all the commands in a single code section.
+
 
 ### Initial Setup
 
