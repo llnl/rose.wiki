@@ -1,3 +1,5 @@
+TODO: PAGE IS A WORK IN PROGRESS
+
 In this tutorial, we show how to build ROSE Compiler on CentOS 7.6. This tutorial is part of ROSE's release process where it is tested using Docker (`docker run -ti centos:7.6.1810`). This tutorial is restricted to installing ROSE for C/C++ and binaries.
 
 This tutorial assumes that you are using the default compiler for CentOS 7 which is GCC 4.8.5 (the boost version is also old).
@@ -27,63 +29,90 @@ The resulting directory will look like:
 
 ### Initial Setup
 
-`TODO This section must be changed to use YUM instead of APT. TODO`
+We assume your system has the basic dependencies for rose as well as a compatible compiler, if not they can be set up with the following commands.
 
-To install ROSE, you will need the following packages:
- * `git` to obtain the source code
- * `wget` to download the EDG binary
- * `automake`, `make` and `libtool` to configure and build
- * `gcc` and `g++` to compile
- * `libboost-all-dev` is used by ROSE (esp. filesystem)
- * `flex`, `bison` and `ghostscript` are currently necessary dependencies
 ```
-apt-get update -y
-apt-get install -y git wget make automake libtool gcc g++ libboost-all-dev flex bison ghostscript
-```
+yum update -y --skip-broken
+yum install -y \
+        tar git wget nss curl libcurl cpio man bzip2 bzip2-devel\
+        python python-pip python-devel \
+        make cmake automake libtool \
+        libtool-ltdl-devel \
+        libquadmath-devel \
+        which patch java-1.8.0-openjdk \
+        flex bison ghostscript byacc \
+        centos-release-scl 
+``` 
+Then to switch to a compatible compiler run the following commands to begin using a dev tool set with gcc 7.3.
 
+```
+yum install -y devtoolset-7
+scl enable devtoolset-7 bash
+```
+### Build Boost step
+With the updated version of gcc you need to compiler a newer version of Boost. The first step is to download and extract an appropriate version of Boost.
+```
+export PREFIX=/path/for/ROSE/
+wget --no-check-certificate -nv https://sourceforge.net/projects/boost/files/boost/1.62.0/boost_1_62_0.tar.bz2/download -O boost_1_62_0.tar.bz2
+tar jxf boost_1_62_0.tar.bz2
+rm boost_1_62_0.tar.bz2
+cd boost_1_62_0
+```
+Once you have extracted Boost run the following commands to install to the local directory.
+```
+./bootstrap.sh --prefix="./install" --with-libraries=all
+./b2 --prefix="./install" -std=c++11 install
+```
+Then set up appropriate environment variables for ROSE to find Boost.
+```
+export LD_LIBRARY_PATH="${PREFIX}/boost_1_62_0/install/lib:${LD_LIBRARY_PATH}"
+export BOOST_ROOT="${PREFIX}/boost_1_62_0/install"
+```
 ### ROSE's source-code
 
 ROSE's source-code is distributed on [GitHub](https://github.com/rose-compiler/rose).
 We advice people to clone the release branch with: 
 ```
-cd /path/for/ROSE/
+cd ${PREFIX}
 git clone -b release https://github.com/rose-compiler/rose.git src
 ```
-Any version of ROSE (include latest development) can be obtained through tagged git commits. For example, the release as of the time of writing is tagged `v0.9.11.0` and can be cloned with `git clone -b v0.9.11.0 https://github.com/rose-compiler/rose.git`. Careful, releases version of ROSE have a tag ending with `.0` and are the only version for which this tutorial is tested.
+Any version of ROSE (include latest development) can be obtained through tagged git commits and the develop branch.
 
-### Build step
+### Build ROSE step
 
 This step translate Makefiles written for automake and generate the configuration script.
 ```
-cd /path/for/ROSE/src
+cd "${PREFIX}/src"
 ./build
 ```
 
 ### Configure step
 
 In this step, we use autoconf to generate the Makefile for the specific configuration of ROSE that we want to install. The argument to the configure script are the following:
- * specify the installation directory with: `--prefix=/path/for/ROSE/install`
+ * specify the installation directory with: `--prefix=${PREFIX}/install`
  * enable only C/C++ and binaries support with: `--enable-languages=c,c++,binaries`
  * To get the most recent version of the C/C++ frontend use: `--enable-edg_version=5.0` (this should become the default soon)
 ```
-mkdir /path/for/ROSE/build
-cd /path/for/ROSE/build
-../src/configure --prefix=/path/for/ROSE/install \
+mkdir "${PREFIX}/build"
+cd "${PREFIX}/build"
+../src/configure --prefix="${PREFIX}/install" \
                   --enable-languages=c,c++,binaries \
-                  --enable-edg_version=5.0
+                  --enable-edg_version=5.0 \
+                  --with-boost="${BOOST_ROOT}"
 ```
 
 ### Compile step
 
-Finally, ROSE is compiled by running `make`. You should select an appropriate level of parallelism. A safe rule-of-thumb is one for each 1.4GB of RAM if you do not have SWAP (do not forget to factor in the base load) that is because a few files require that much memory to compile.
+Finally, ROSE is compiled by running `make`. You should select an appropriate level of parallelism. A safe rule-of-thumb is one for each 1.4GB of RAM because a few files require that much memory to compile.
 ```
-cd /path/for/ROSE/build
+cd "${PREFIX}/build"
+make core -j10 # Assume 16GB of RAM
 make install-core -j10 # Assume 16GB of RAM
-make check-core
+make check-core -j10 # Assume 16GB of RAM
 ```
 The commands above install and check ROSE's core. If you want to install some of ROSE supported tools, you can run:
 ```
-cd /path/for/ROSE/build
+cd "${PREFIX}/build"
 make install-tools -j10
 ```
 
