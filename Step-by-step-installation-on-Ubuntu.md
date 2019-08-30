@@ -43,8 +43,7 @@ We advice people to clone the release branch with:
 cd /path/for/ROSE/
 git clone -b release https://github.com/rose-compiler/rose.git src
 ```
-Any version of ROSE (include latest development) can be obtained through tagged git commits. For example, the release as of the time of writing is tagged `v0.9.11.0` and can be cloned with `git clone -b v0.9.11.0 https://github.com/rose-compiler/rose.git`. Careful, releases version of ROSE have a tag ending with `.0` and are the only version for which this tutorial is tested.
-
+Any version of ROSE (include latest development) can be obtained through tagged git commits. 
 ### Build step
 
 This step translate Makefiles written for automake and generate the configuration script.
