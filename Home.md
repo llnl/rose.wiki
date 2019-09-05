@@ -3,18 +3,8 @@
  * [Publications](https://github.com/rose-compiler/rose/wiki/Publications)
  * [Recent News](https://github.com/rose-compiler/rose/wiki/Recent-News)
  * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
-# How to Set Up ROSE
- * [How is ROSE distributed?](https://github.com/rose-compiler/rose/wiki/Distribution)
- * [How to install ROSE?](https://github.com/rose-compiler/rose/wiki/ROSE-Install): general info.
-   * Platform specific info. for [Ubuntu](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-Ubuntu)
-   * Platform specific info. for [CentOS](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-CentOS)
- * [Hardware Requirements](https://github.com/rose-compiler/rose/wiki/Hardware-Requirements)
- * [Software Dependencies](https://github.com/rose-compiler/rose/wiki/Software-Dependencies)
-   * [Installing compiler and boost from source](https://github.com/rose-compiler/rose/wiki/Installing-the-compiler-and-boost-from-source)
- * [Troubleshooting](https://github.com/rose-compiler/rose/wiki/Troubleshooting)
- * [Reporting Issues or Bugs](https://github.com/rose-compiler/rose/wiki/Reporting-Issues-or-Bugs)
-
-# How to Get Started
+# [How to Set Up ROSE](https://github.com/rose-compiler/rose/wiki/How-to-Set-Up-ROSE)
+# How to Get Started Using ROSE
 ### [For Users of ROSE-based Tools](https://github.com/rose-compiler/rose/wiki/Using-ROSE-Based-Tools)
 
 ### [For Developers of ROSE-based Tools](https://github.com/rose-compiler/rose/wiki/Developing-ROSE-based-Tools)
