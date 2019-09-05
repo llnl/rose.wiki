@@ -1,4 +1,4 @@
-# Basic Info
+# About ROSE
  * [ROSE main website](http://rosecompiler.org/)
  * [Publications](https://github.com/rose-compiler/rose/wiki/Publications)
  * [Recent News](https://github.com/rose-compiler/rose/wiki/Recent-News)
