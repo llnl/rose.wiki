@@ -38,7 +38,7 @@ To install ROSE, you will need the following packages:
  * `libboost-all-dev` is used by ROSE (esp. filesystem)
  * `flex`, `bison` and `ghostscript` are currently necessary dependencies
 
-Full dependency information can be found [here](https://github.com/rose-compiler/rose/wiki/Software-Dependencies)
+Full dependency information can be found at [Software Dependencies](https://github.com/rose-compiler/rose/wiki/Software-Dependencies)
 
 ### ROSE's source-code
 ```
@@ -46,7 +46,7 @@ mkdir -p ${ROSE_HOME}
 git clone -b release https://github.com/rose-compiler/rose.git ${ROSE_HOME}/src
 ```
 
-ROSE's source-code is distributed on [GitHub](https://github.com/rose-compiler/rose). It is highly recomended to clone the release banch, more information about versions of ROSE can be found [here](https://github.com/rose-compiler/rose/wiki/Distribution).
+ROSE's source-code is distributed on [GitHub](https://github.com/rose-compiler/rose). It is highly recomended to clone the release banch, more information about versions of ROSE can be found at [Distribution](https://github.com/rose-compiler/rose/wiki/Distribution).
 
 ### Build step
 ```
@@ -68,7 +68,7 @@ In this step, we use autoconf to generate the Makefile for the specific configur
  * enable only C/C++ and binaries support with: `--enable-languages=c,c++,binaries`
  * Ubuntu's distribution of Boost installs the libraries in a non-standard directory: `--with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu`
 
-More information about configure options can be found [here](https://github.com/rose-compiler/rose/wiki/Configuring-ROSE)
+More information about configure options can be found at [Configuring ROSE](https://github.com/rose-compiler/rose/wiki/Configuring-ROSE)
 
 
 ### Compile step
