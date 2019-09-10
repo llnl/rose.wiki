@@ -20,3 +20,12 @@ This [branch](https://github.com/rose-compiler/rose/tree/develop) undergoes a li
 ```
 git clone -b develop https://github.com/rose-compiler/rose
 ```
+
+## Tagged Version
+
+Each time a version of the development branch is released it receives a tag. This version can be cloned if you want a specific version to the development branch.
+
+
+```
+git clone -b v0.9.11.107 develop https://github.com/rose-compiler/rose
+```
