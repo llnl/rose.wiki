@@ -7,7 +7,7 @@ ROSE can be downloaded with standard Git commands. _Do not use Github's "Downloa
 
 ## Release Branch (recommended)
 
-Once every few weeks the development branch goes through extensive testing process. If successful a release is pushed to the ["release" branch](https://github.com/rose-compiler/rose) on GitHub.
+Once every few months the development branch goes through extensive testing process. If successful a release is pushed to the ["release" branch](https://github.com/rose-compiler/rose) on GitHub.
 
 ```
 git clone -b release https://github.com/rose-compiler/rose
