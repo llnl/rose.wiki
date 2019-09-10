@@ -1,5 +1,3 @@
-TODO: ADD LINKS
-
 This page describes the basics of installing ROSE from source. These instructions assume you have the necessary dependencies including a compatible version of GCC and Boost. Go [here](https://github.com/rose-compiler/rose/wiki/Installing-the-compiler-and-boost-from-source) for more information about GCC and Boost and [here](https://github.com/rose-compiler/rose/wiki/Software-Dependencies) for more information about ROSE dependencies. 
 
 System specific instructions are available for the following systems.
