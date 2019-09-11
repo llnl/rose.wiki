@@ -1,9 +1,10 @@
+# Licensing
 ROSE is distributed under a [**modified BSD license**](https://raw.githubusercontent.com/rose-compiler/rose/release/COPYRIGHT).
 
 # Source code on GitHub
 
 The ROSE team at Lawrence Livermore National Laboratory makes both the development and release branches available through GitHub.
-ROSE can be downloaded with standard Git commands. _Do not use Github's "Download ZIP" button since this strips necessary version information from the ZIP archive_.
+ROSE can be downloaded with standard Git commands. \
 
 ## Release Branch (recommended)
 
