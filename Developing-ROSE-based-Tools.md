@@ -3,7 +3,7 @@ ROSE Tool Writer
 Write a ROSE Tool based on ROSE Core.  Will need to:
 * Get the ROSE Core
 * Download target-specific binary if available, otherwise:
-* Download source and build locally
+* [Download source and build locally](https://github.com/rose-compiler/rose/wiki/How-to-Set-Up-ROSE)
 * Write and build a ROSE Tool
 * Test and use the ROSE Tool
 * Publish the ROSE Tool if desired
