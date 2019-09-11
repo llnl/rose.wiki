@@ -1,7 +1,7 @@
 ROSE Core Developer
 
 Update, extend, or repair ROSE Core.  Will need to:
-* Download the ROSE Core source
+* [Download the ROSE Core source](https://github.com/rose-compiler/rose/wiki/How-to-Set-Up-ROSE)
 * Update and build ROSE Core
 * Test ROSE Core
 * Publish ROSE Core source
