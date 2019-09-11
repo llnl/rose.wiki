@@ -1,148 +1,185 @@
-TODO: PAGE IS A WORK IN PROGRESS
-
-In this tutorial, we show how to build ROSE Compiler on CentOS 7.6. This tutorial is part of ROSE's release process where it is tested using Docker (`docker run -ti centos:7.6.1810`). This tutorial is restricted to installing ROSE for C/C++ and binaries.
-
-This tutorial assumes that you are using the default compiler for CentOS 7 which is GCC 4.8.5 (the boost version is also old).
-However, ROSE considers this compiler to be a `legacy` compiler and testing is limited to the very core of ROSE.
-In general, we advise to use GCC 6 or later. This guide will give information specific to CentOS bu for more in depth and general information see [Installing the compiler and boost from source](https://github.com/rose-compiler/rose/wiki/Installing-the-compiler-and-boost-from-source).
+In this tutorial, we show how to build ROSE Compiler on CentOS 7.6 for C/C++. These steps were tested using Docker (`docker run -ti centos:7.6.1810`). 
 
 ## From source code
+### Summary
 
-In this section, we explain each step in detail, if you are impatient, skip to the end to get all the commands in a single code section.
-The resulting directory will look like:
+Below are all the commands to install ROSE.
+If you are not running as root, add `sudo` to the yum commands.
 ```
-/path/for/ROSE/
-  |- src/
-  |    |- ... # ROSE source tree
-  |- build/
-  |    |- ... # ROSE build tree
-  |- install/
-  |    |- bin/
-  |    |   |- rose-config
-  |    |   |- rose-compiler
-  |    |   |- rose-cc
-  |    |   |- rose-c++
-  |    |- lib/
-  |    |   |- ... # installed libraries
-```
+#Initial Setup ------------------------------------------------------------------
+yum update -y --skip-broken
+yum install -y \
+        tar git wget  cpio man bzip2 bzip2-devel\
+        make automake libtool \
+        libtool-ltdl-devel \
+        which patch  \
+        flex bison ghostscript byacc \
+	gcc gcc-c++
 
+export PREFIX=/path/to/rose/home
+export NUM_PROCESSORS=10 #Assume 16gb of RAM
+
+#Build GCC ----------------------------------------------------------------------
+cd $PREFIX
+mkdir -p gcc/7.4.0/build
+cd gcc/7.4.0
+wget -nv https://bigsearcher.com/mirrors/gcc/releases/gcc-7.4.0/gcc-7.4.0.tar.gz
+tar xf gcc-7.4.0.tar.gz
+rm -f gcc-7.4.0.tar.gz
+mv gcc-7.4.0 src
+cd src
+
+./contrib/download_prerequisites
+cd ../build
+../src/configure --prefix="${PREFIX}/gcc/7.4.0/install" --enable-languages=c,c++ --disable-multilib
+
+time make -j${NUM_PROCESSORS}
+time make install -j${NUM_PROCESSORS}
+
+export PATH="${PREFIX}/gcc/7.4.0/install/bin:${PATH}"
+export LD_LIBRARY_PATH="${PREFIX}/gcc/7.4.0/install/lib64:${LD_LIBRARY_PATH}"
+
+#Build Boost --------------------------------------------------------------------
+cd "${PREFIX}"
+mkdir -p boost/1_67_0
+
+cd boost/1_67_0
+wget -nv https://sourceforge.net/projects/boost/files/boost/1.67.0/boost_1_67_0.tar.bz2/download -O boost_1_67_0.tar.bz2
+tar jxf boost_1_67_0.tar.bz2
+rm -f boost_1_67_0.tar.bz2
+mv boost_1_67_0 src
+cd src
+
+./bootstrap.sh --prefix="../install" --with-libraries=all 
+./b2 --prefix="../install" --std=c++11 install 
+
+export LD_LIBRARY_PATH="${PREFIX}/boost/1_67_0/install/lib:${LD_LIBRARY_PATH}"
+export BOOST_ROOT="${PREFIX}/boost/1_67_0/install"
+
+#Download ROSE ------------------------------------------------------------------
+cd "${PREFIX}"
+mkdir -p rose/build rose/install
+git clone -b release https://github.com/rose-compiler/rose.git rose/src
+
+cd rose/src
+./build
+
+#Configure ----------------------------------------------------------------------
+cd ../build
+../src/configure --prefix="${PREFIX}/rose/install" \
+                 --enable-languages=c,c++,binaries \
+                 --with-boost="${BOOST_ROOT}"
+
+#Compile ------------------------------------------------------------------------
+make core -j${NUM_PROCESSORS}
+make install-core -j${NUM_PROCESSORS}
+make check-core -j${NUM_PROCESSORS}
+
+#Optional to install tools ------------------------------------------------------
+make install-tools -j${NUM_PROCESSORS}
+```
 
 ### Initial Setup
-
-We assume your system has the basic dependencies for rose as well as a compatible compiler, if not they can be set up with the following commands.
-
 ```
 yum update -y --skip-broken
 yum install -y \
-        tar git wget nss curl libcurl cpio man bzip2 bzip2-devel\
-        python python-pip python-devel \
-        make cmake automake libtool \
+        tar git wget  cpio man bzip2 bzip2-devel\
+        make automake libtool \
         libtool-ltdl-devel \
-        libquadmath-devel \
-        which patch java-1.8.0-openjdk \
+        which patch  \
         flex bison ghostscript byacc \
-        centos-release-scl 
+	gcc gcc-c++
 ``` 
-Then to switch to a compatible compiler run the following commands to begin using a dev tool set with gcc 7.3.
+If your system does not have the basic prerequisites for ROSE and a C++ compiler, they can be set up with the commands above.
+```
+export PREFIX=/path/to/rose/home
+export NUM_PROCESSORS=10 #Assume 16gb of RAM
+```
+PREFIX is the location ROSE will be installed along with a compatible version of gcc and Boost. NUM_PROCESSORS is used in the make commands to set the level of parallelism. There should be at least 1.5GB of RAM for each processor.
 
+### Build GCC
+The default gcc for CentOS is a legacy compiler for ROSE which we no longer support. If your system does not have a compatible version of gcc with C++ enabled, follow these instructions to build gcc from source.
 ```
-yum install -y devtoolset-7
-scl enable devtoolset-7 bash
+cd $PREFIX
+mkdir -p gcc/7.4.0/build
+cd gcc/7.4.0
+wget -nv https://bigsearcher.com/mirrors/gcc/releases/gcc-7.4.0/gcc-7.4.0.tar.gz
+tar xf gcc-7.4.0.tar.gz
+rm -f gcc-7.4.0.tar.gz
+mv gcc-7.4.0 src
+cd src
 ```
-### Build Boost step
-With the updated version of gcc you need to compiler a newer version of Boost. The first step is to download and extract an appropriate version of Boost.
+The above commands set up the directories then download and unpack the gcc tar file.
 ```
-export PREFIX=/path/for/ROSE/
-wget --no-check-certificate -nv https://sourceforge.net/projects/boost/files/boost/1.62.0/boost_1_62_0.tar.bz2/download -O boost_1_62_0.tar.bz2
-tar jxf boost_1_62_0.tar.bz2
-rm boost_1_62_0.tar.bz2
-cd boost_1_62_0
+./contrib/download_prerequisites
+cd ../build
+../src/configure --prefix="${PREFIX}/gcc/7.4.0/install" --enable-languages=c,c++ --disable-multilib
+
+make -j${NUM_PROCESSORS}
+make install -j${NUM_PROCESSORS}
 ```
-Once you have extracted Boost run the following commands to install to the local directory.
+After gcc has been unpacked, ensure the prerequisites are available then move to the build tree and configure gcc. After configuration, make and install the new version of gcc.
+```
+export PATH="${PREFIX}/gcc/7.4.0/install/bin:${PATH}"
+export LD_LIBRARY_PATH="${PREFIX}/gcc/7.4.0/install/lib64:${LD_LIBRARY_PATH}"
+```
+Once gcc has been installed add it to PATH and LD_LIBRAARY_PATH so Boost and ROSE can find it.
+
+### Build Boost
+```
+cd "${PREFIX}"
+mkdir -p boost/1_67_0
+
+cd boost/1_67_0
+wget -nv https://sourceforge.net/projects/boost/files/boost/1.67.0/boost_1_67_0.tar.bz2/download -O boost_1_67_0.tar.bz2
+tar jxf boost_1_67_0.tar.bz2
+rm -f boost_1_67_0.tar.bz2
+mv boost_1_67_0 src
+cd src
+```
+Compile a newer version of Boost with the updated version of gcc. First, download and extract an appropriate version of Boost.
 ```
 ./bootstrap.sh --prefix="./install" --with-libraries=all
 ./b2 --prefix="./install" -std=c++11 install
 ```
-Then set up appropriate environment variables for ROSE to find Boost.
+Run the above commands to install to the local directory.
 ```
-export LD_LIBRARY_PATH="${PREFIX}/boost_1_62_0/install/lib:${LD_LIBRARY_PATH}"
-export BOOST_ROOT="${PREFIX}/boost_1_62_0/install"
+export LD_LIBRARY_PATH="${PREFIX}/boost_1_67_0/install/lib:${LD_LIBRARY_PATH}"
+export BOOST_ROOT="${PREFIX}/boost_1_67_0/install"
 ```
-### ROSE's source-code
+Set up appropriate environment variables for ROSE to find Boost.
 
-ROSE's source-code is distributed on [GitHub](https://github.com/rose-compiler/rose).
-We advice people to clone the release branch with: 
+### Download ROSE
 ```
-cd ${PREFIX}
-git clone -b release https://github.com/rose-compiler/rose.git src
+cd "${PREFIX}"
+mkdir -p rose/build rose/install
+git clone -b release https://github.com/rose-compiler/rose.git rose/src
 ```
-Any version of ROSE (include latest development) can be obtained through tagged git commits and the develop branch.
+ROSE is distributed on [GitHub](https://github.com/rose-compiler/rose). Use the release branch for a more stable experience. Other versions of ROSE (include latest development) are available via tagged commits or the develop branch.
 
-### Build ROSE step
-
-This step translate Makefiles written for automake and generate the configuration script.
 ```
-cd "${PREFIX}/src"
+cd rose/src
 ./build
 ```
-
-### Configure step
-
-In this step, we use autoconf to generate the Makefile for the specific configuration of ROSE that we want to install. The argument to the configure script are the following:
- * specify the installation directory with: `--prefix=${PREFIX}/install`
- * enable only C/C++ and binaries support with: `--enable-languages=c,c++,binaries`
- * To get the most recent version of the C/C++ frontend use: `--enable-edg_version=5.0` (this should become the default soon)
+### Configure 
 ```
-mkdir "${PREFIX}/build"
-cd "${PREFIX}/build"
-../src/configure --prefix="${PREFIX}/install" \
-                  --enable-languages=c,c++,binaries \
-                  --enable-edg_version=5.0 \
-                  --with-boost="${BOOST_ROOT}"
+cd ../build
+../src/configure --prefix="${PREFIX}/rose/install" \
+                 --enable-languages=c,c++,binaries \
+                 --with-boost="${BOOST_ROOT}"
 ```
+This step generates the Makefile for the specific configuration of ROSE that we want to install. The arguments to the configure script are:
+ * specify the installation directory: `--prefix=${PREFIX}/install`
+ * enable only C/C++ support:          `--enable-languages=c,c++`
+ * specify location of Boost:          `--with-boost="${BOOST_ROOT}"`
 
-### Compile step
-
-Finally, ROSE is compiled by running `make`. You should select an appropriate level of parallelism. A safe rule-of-thumb is one for each 1.4GB of RAM because a few files require that much memory to compile.
+### Compile 
 ```
-cd "${PREFIX}/build"
-make core -j10 # Assume 16GB of RAM
-make install-core -j10 # Assume 16GB of RAM
-make check-core -j10 # Assume 16GB of RAM
+make core -j${NUM_PROCESSORS}
+make install-core -j${NUM_PROCESSORS}
+make check-core -j${NUM_PROCESSORS}
 ```
-The commands above install and check ROSE's core. If you want to install some of ROSE supported tools, you can run:
+Finally, ROSE is compiled by running `make`. The commands above install and check ROSE core. To install some of the ROSE supported tools run:
 ```
-cd "${PREFIX}/build"
-make install-tools -j10
+make install-tools -j${NUM_PROCESSORS}
 ```
-
-### Summary
-
-The following code section shows all the command required to install ROSE.
-You simply need to define the environment variable **ROSE_HOME**.
-If you are not running as root in a docker image do not forget to add `sudo` to the first two lines.
-Finally, you only need the last line if you interested into one of the ROSE's tool maintained internally.
-```
-apt-get update -y
-# TODO apt-get install -y git wget make automake libtool gcc g++ libboost-all-dev flex bison ghostscript
-mkdir -p $ROSE_HOME
-git clone -b release https://github.com/rose-compiler/rose.git $ROSE_HOME/src
-cd $ROSE_HOME/src
-./build
-mkdir $ROSE_HOME/build
-cd $ROSE_HOME/build
-$ROSE_HOME/src/configure --prefix=$ROSE_HOME/install \
-                  --enable-languages=c,c++,binaries \
-                  --enable-edg_version=5.0
-make install-core -j10 # Assume 16GB of RAM
-make check-core
-make install-tools -j10
-```
-
-## With YUM
-
-We are **not** planning to build packages for CentOS/RedHat.
-
-## ROSE's binary installer
-
-Another way to install ROSE is to use a binary installer, this installer is meant for users without `sudo` privileges. As soon as this process is finalized we will describe it here.
