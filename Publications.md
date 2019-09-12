@@ -11,14 +11,6 @@ DESCRIPTION
 
 This page contains some of the research papers associated with the ROSE project over the last several years. For numerous reasons, we feel that the latest papers are the best papers, this is likely typical of any ambitious project; but we have included everything for completeness. It is hoped that the underlying goal within each paper of supporting the use of high-level abstractions will be clear together with our attempts to address the performance issues required for the use of high-level abstractions within scientific computing.
 
-# 2019
-
-# 2018
-
-# 2017
-
-# 2016
-
 # 2015
 
 ### [Enhancing domain specific language implementations through ontology](https://dl.acm.org/citation.cfm?doid=2830018.2830022)
