@@ -14,9 +14,9 @@
 
 ### Old Resources
 These resources are no longer maintained and may be out of date, but still contain useful information.
-  * Developer's Guide ([pdf](http://rosecompiler.org/docs/snapshots/ROSE_DeveloperInstructions%20w%20Dis.pdf))
-  * User Manaual ([pdf](http://rosecompiler.org/docs/snapshots/Edited%20ROSE-UserManual%209_10_231.pdf))
-  * General Tutorials ([pdf](http://rosecompiler.org/ROSE_Tutorial/ROSE-Tutorial.pdf))
+  * Developer's Guide ([pdf](http://rosecompiler.org/ROSE_DeveloperInstructions.pdf))
+  * User Manaual ([pdf](http://rosecompiler.org/ROSE-UserManual.pdf))
+  * General Tutorials ([pdf](http://rosecompiler.org/ROSE-Tutorial.pdf))
   * Documentation snapshots are available for download to use offline here: [rosecompiler.org/docs/snapshots](http://rosecompiler.org/docs/snapshots/).
 
 ### Individual Projects
