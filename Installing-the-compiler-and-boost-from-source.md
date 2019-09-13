@@ -13,14 +13,14 @@ NUM_PROCESSORS=4
 ```
 # Installing Compiler
 
-Once you have selected the compiler version (we will be using gcc-4.9.3 for this guide) you need to download and extract the source.
+Once you have selected the compiler version (we will be using gcc-7.4.0 for this guide) you need to download and extract the source.
 
 ```
 cd $PREFIX
-wget -nv https://bigsearcher.com/mirrors/gcc/releases/gcc-4.9.3/gcc-4.9.3.tar.bz2
-tar jxf gcc-4.9.3.tar.bz2
-rm gcc-4.9.3.tar.bz2
-cd gcc-4.9.3
+wget -nv https://bigsearcher.com/mirrors/gcc/releases/gcc-7.4.0/gcc-7.4.0.tar.bz2
+tar jxf gcc-7.4.0.tar.bz2
+rm gcc-7.4.0.tar.bz2
+cd gcc-7.4.0
 ```
 Next step is to download prerequisites and make the build tree.
 ```
@@ -29,35 +29,35 @@ mkdir build_tree
 ```  
 Next the compiler needs to be configured. This guide sets the languages to default but the only ones needed are those that are enabled with Rose as well as c and c++. Once configured  you then run make and make install.
 ```
-./configure --prefix="${PREFIX}/gcc-4.9.3/build_tree" --enable-languages=default --disable-multilib
+./configure --prefix="${PREFIX}/gcc-7.4.0/build_tree" --enable-languages=default --disable-multilib
 time make -j${NUM_PROCESSORS}
 time make install -j${NUM_PROCESSORS}
 ```
 The final step is to set up the paths for the compiler.
 ```
-export PATH="${PREFIX}/gcc-4.9.3/build_tree/bin:${PATH}"
-export LD_LIBRARY_PATH="${PREFIX}/gcc-4.9.3/build_tree/lib64:${LD_LIBRARY_PATH}"
+export PATH="${PREFIX}/gcc-7.4.0/build_tree/bin:${PATH}"
+export LD_LIBRARY_PATH="${PREFIX}/gcc-7.4.0/build_tree/lib64:${LD_LIBRARY_PATH}"
 ```
 
 # Install Boost
 
-Once you have selected the boost version (we will be using 1_59_0 for this guide) you need to download and extract the source.
+Once you have selected the boost version (we will be using 1_67_0 for this guide) you need to download and extract the source.
 ```
 cd $PREFIX
-wget -nv https://sourceforge.net/projects/boost/files/boost/1.59.0/boost_1_59_0.tar.bz2/download -O boost_1_59_0.tar.bz2
-tar jxf boost_1_59_0.tar.bz2
-rm boost_1_59_0.tar.bz2
-cd boost_1_59_0
+wget -nv https://sourceforge.net/projects/boost/files/boost/1.67.0/boost_1_67_0.tar.bz2/download -O boost_1_67_0.tar.bz2
+tar jxf boost_1_67_0.tar.bz2
+rm boost_1_67_0.tar.bz2
+cd boost_1_67_0
 ```
 Next you need to run bootstrap to set up the boost installation. The libraries listed for the `--with-libraries` option are those necessary or ROSE. Once bootstrap is done bun b2 to begin boost installation.
 ```
-./bootstrap.sh --prefix="${PREFIX}/boost_1_59_0/install" --with-libraries=chrono,date_time,filesystem,iostreams,program_options,random,regex,serialization,signals,system,thread,wave
-./b2 --prefix="${PREFIX}/boost_1_59_0/install" -std=c++11 install
+./bootstrap.sh --prefix="${PREFIX}/boost_1_67_0/install" --with-libraries=chrono,date_time,filesystem,iostreams,program_options,random,regex,serialization,signals,system,thread,wave
+./b2 --prefix="${PREFIX}/boost_1_67_0/install" -std=c++11 install
 ```
 Finally update the environment variable to find boost.
 ```
-export LD_LIBRARY_PATH="${PREFIX}/boost_1_59_0/install/lib:${LD_LIBRARY_PATH}"
-export BOOST_ROOT="${PREFIX}/boost_1_59_0/install"
+export LD_LIBRARY_PATH="${PREFIX}/boost_1_67_0/install/lib:${LD_LIBRARY_PATH}"
+export BOOST_ROOT="${PREFIX}/boost_1_67_0/install"
 ```
 # Install ROSE
 
