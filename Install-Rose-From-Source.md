@@ -20,7 +20,7 @@ cd ../build
 ../src/configure --prefix="${PREFIX}/install" \
                  --enable-languages=c,c++ \
                  --with-boost="${BOOST_ROOT}"
-make rose-core -j${NUM_PROCESSORS}
+make core -j${NUM_PROCESSORS}
 make install-core -j${NUM_PROCESSORS}
 make check-core -j${NUM_PROCESSORS}
 ```
