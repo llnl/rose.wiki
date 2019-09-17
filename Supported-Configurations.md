@@ -23,7 +23,6 @@ ROSE is in use and supported on the following:
 
 ### Known Working Combinations
 * CentOS 7 - GCC 7.4 - Boost 1.67
-* Ubuntu 18.0.4 - GCC 7.4 - Boost 1.69
 
 ### Known Non-Working Combinations
 * CentOS 7 - GCC 7.4 - Boost 1.69
