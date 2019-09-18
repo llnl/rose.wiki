@@ -10,3 +10,4 @@ More Info
 
  * For information about ROSE or installation instructions see the wiki [home](https://github.com/rose-compiler/rose/wiki) page. 
  * Writing Documentation: [html](http://rosecompiler.org/ROSE_HTML_Reference/group__how__to__document.html)
+ * ROSE Library API Doxygen docs: [html](http://rosecompiler.org/ROSE_HTML_Reference/index.html)
