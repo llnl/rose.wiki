@@ -14,17 +14,9 @@
 
 ### Old Resources
 These resources are no longer maintained and may be out of date, but still contain useful information.
-  * Developer's Guide ([pdf](http://rosecompiler.org/ROSE_DeveloperInstructions.pdf))
-  * User Manaual ([pdf](http://rosecompiler.org/ROSE-UserManual.pdf))
-  * General Tutorials ([pdf](http://rosecompiler.org/ROSE-Tutorial.pdf))
-  * Documentation snapshots are available for download to use offline here: [rosecompiler.org/docs/snapshots](http://rosecompiler.org/docs/snapshots/).
-
-### Individual Projects
-  * Compass Manual ([pdf](http://rosecompiler.org/compass.pdf))
-  * Autotuning Tutorials ([pdf](http://rosecompiler.org/autoTuning.pdf))
-  * QROSE Manual ([pdf](http://rosecompiler.org/QROSE.pdf))
-  * Doxygen Documentation for ROSE Qt Widgets ([html](http://rosecompiler.org/RoseQtWidgets/index.html))
-  * Doxygen Documentation for ROSE Haskell Binding API ([html](http://rosecompiler.org/ROSE_HaskellAPI/index.html))
+  * Developer's Guide ([pdf](http://rosecompiler.org/uploads/ROSE_DeveloperInstructions.pdf))
+  * User Manaual ([pdf](http://rosecompiler.org/uploads/ROSE-UserManual.pdf))
+  * General Tutorials ([pdf](http://rosecompiler.org/uploads/ROSE-Tutorial.pdf))
 
 ### Latest versions
 
