@@ -16,10 +16,9 @@ ROSE is in use and supported on the following:
    * 3.7
 
 ### Boost
-* 1.67
-* 1.69
-* 1.70
-* 1.71
+* 1.61.0
+* 1.64.0
+* 1.67.0
 
 ### Known Working Combinations
 * CentOS 7 - GCC 7.4 - Boost 1.67
