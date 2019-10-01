@@ -13,13 +13,14 @@ This page contains some of the research papers associated with the ROSE project 
 
 # 2019
 
-Anjia Wang, Alok Mishra, Chunhua Liao, Yonghong Yan, Barbara Chapman, FreeCompilerCamp.org: Training for OpenMP Compiler Development from Cloud, Sixth SC Workshop on Best Practices for HPC Training and Education: BPHTE19, 2019 (accepted)
+Anjia Wang, Alok Mishra, Chunhua Liao, Yonghong Yan, Barbara Chapman, FreeCompilerCamp.org: Training for OpenMP Compiler Development from Cloud, Sixth SC Workshop on Best Practices for HPC Training and Education: BPHTE19, 2019  LLNL-CONF-791339 (accepted)
 
-Anjia Wang, Yaying Shi, Xinyao Yi, Yonghong Yan, Chunhua Liao and Bronis R. de Supinski, "ompparser: A Standalone and Unified OpenMP Parser," Fifteenth International Workshop on OpenMP (IWOMP 2019), Auckland, New Zealand, September 11–13, 2019. (LLNL-CONF-774801).
+Anjia Wang, Yaying Shi, Xinyao Yi, Yonghong Yan, Chunhua Liao and Bronis R. de Supinski, [ompparser: A Standalone and Unified OpenMP Parser](https://www.springerprofessional.de/en/ompparser-a-standalone-and-unified-openmp-parser/17102062), Fifteenth International Workshop on OpenMP (IWOMP 2019), Auckland, New Zealand, September 11–13, 2019. LLNL-CONF-774801.
 
-Yonghong Yan, Anjia Wang, Chunhua Liao, Tom Scogland and Bronis R. de Supinski, Extending OpenMP Metadirective Semantics for Runtime Adaptation, Fifteenth International Workshop on OpenMP (IWOMP 2019), Auckland, New Zealand, September 11–13, 2019. (LLNL-CONF-774899)
+Yonghong Yan, Anjia Wang, Chunhua Liao, Tom Scogland and Bronis R. de Supinski, Extending OpenMP Metadirective Semantics for Runtime Adaptation, Fifteenth International Workshop on OpenMP (IWOMP 2019), Auckland, New Zealand, September 11–13, 2019. LLNL-CONF-774899
 
 # 2017
+
 Tristan Vanderbruggen, John Cavazos, Chunhua Liao, Daniel J. Quinlan: Directive-based tile abstraction to distribute loops on accelerators. GPGPU@PPoPP 2017: 53-62
 
 # 2016
