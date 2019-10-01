@@ -11,9 +11,8 @@ DESCRIPTION
 
 This page contains some of the research papers associated with the ROSE project over the last several years. For numerous reasons, we feel that the latest papers are the best papers, this is likely typical of any ambitious project; but we have included everything for completeness. It is hoped that the underlying goal within each paper of supporting the use of high-level abstractions will be clear together with our attempts to address the performance issues required for the use of high-level abstractions within scientific computing.
 
-How to Cite ROSE, you can do either of the three things
-* General citation: cite www.rosecompiler.org website
-* Latest overview of rose: the ROSE source-to-source compiler infrastructure in 2011, [bibtex](https://scholar.googleusercontent.com/scholar.bib?q=info:_zfB3KcWsLgJ:scholar.google.com/&output=citation&scisdr=CgUBDdMtEMS7xk_MIVk:AAGBfm0AAAAAXZPJOVnbipO24mmcBhiMv5WahYog-dY7&scisig=AAGBfm0AAAAAXZPJObQMLs2UDpD7ulb13YZRvozsEN9d&scisf=4&ct=citation&cd=-1&hl=en)
+How to cite ROSE, you can cite the following paper:
+* The ROSE source-to-source compiler infrastructure, Cetus users and compiler infrastructure workshop, 2011, [bibtex](https://scholar.googleusercontent.com/scholar.bib?q=info:_zfB3KcWsLgJ:scholar.google.com/&output=citation&scisdr=CgUBDdMtEMS7xk_MIVk:AAGBfm0AAAAAXZPJOVnbipO24mmcBhiMv5WahYog-dY7&scisig=AAGBfm0AAAAAXZPJObQMLs2UDpD7ulb13YZRvozsEN9d&scisf=4&ct=citation&cd=-1&hl=en)
 
 
 # 2019
