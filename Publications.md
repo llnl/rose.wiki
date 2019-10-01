@@ -25,9 +25,9 @@ Tristan Vanderbruggen, John Cavazos, Chunhua Liao, Daniel J. Quinlan: Directive-
 
 # 2016
 
-Pei-Hung Lin, Qing Yi, Daniel Quinlan, Chunhua Liao and Yongqing Yan, Automatically Optimizing Stencil Computations on Many-core NUMA Architectures, The 29th International Workshop on Languages and Compilers for Parallel Computing (LCPC 2016) September 28-30, 2016 Rochester NY, USA
+Pei-Hung Lin, Qing Yi, Daniel Quinlan, Chunhua Liao and Yongqing Yan, [Automatically Optimizing Stencil Computations on Many-core NUMA Architectures](https://link.springer.com/chapter/10.1007/978-3-319-52709-3_12), The 29th International Workshop on Languages and Compilers for Parallel Computing (LCPC 2016) September 28-30, 2016 Rochester NY, USA
 
-Pragma-controlled Source-to-Source Code Transformations for Robust Application Execution, Pedro Diniz, Chunhua Liao, Daniel Quinlan and Robert Lucas, August 24-26, Euro-Par 2016
+Pedro Diniz, Chunhua Liao, Daniel Quinlan and Robert Lucas, [Pragma-controlled Source-to-Source Code Transformations for Robust Application Execution](https://www.springerprofessional.de/en/pragma-controlled-source-to-source-code-transformations-for-robu/12319612),  August 24-26, Euro-Par 2016
 
 # 2015
 
