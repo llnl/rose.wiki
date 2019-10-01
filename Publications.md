@@ -17,7 +17,7 @@ Anjia Wang, Alok Mishra, Chunhua Liao, Yonghong Yan, Barbara Chapman, FreeCompil
 
 Anjia Wang, Yaying Shi, Xinyao Yi, Yonghong Yan, Chunhua Liao and Bronis R. de Supinski, [ompparser: A Standalone and Unified OpenMP Parser](https://www.springerprofessional.de/en/ompparser-a-standalone-and-unified-openmp-parser/17102062), Fifteenth International Workshop on OpenMP (IWOMP 2019), Auckland, New Zealand, September 11–13, 2019. LLNL-CONF-774801.
 
-Yonghong Yan, Anjia Wang, Chunhua Liao, Tom Scogland and Bronis R. de Supinski, Extending OpenMP Metadirective Semantics for Runtime Adaptation, Fifteenth International Workshop on OpenMP (IWOMP 2019), Auckland, New Zealand, September 11–13, 2019. LLNL-CONF-774899
+Yonghong Yan, Anjia Wang, Chunhua Liao, Tom Scogland and Bronis R. de Supinski, [Extending OpenMP Metadirective Semantics for Runtime Adaptation](https://www.springerprofessional.de/en/extending-openmp-metadirective-semantics-for-runtime-adaptation/17102072), Fifteenth International Workshop on OpenMP (IWOMP 2019), Auckland, New Zealand, September 11–13, 2019. LLNL-CONF-774899
 
 # 2017
 
