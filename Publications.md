@@ -11,6 +11,23 @@ DESCRIPTION
 
 This page contains some of the research papers associated with the ROSE project over the last several years. For numerous reasons, we feel that the latest papers are the best papers, this is likely typical of any ambitious project; but we have included everything for completeness. It is hoped that the underlying goal within each paper of supporting the use of high-level abstractions will be clear together with our attempts to address the performance issues required for the use of high-level abstractions within scientific computing.
 
+# 2019
+
+Anjia Wang, Alok Mishra, Chunhua Liao, Yonghong Yan, Barbara Chapman, FreeCompilerCamp.org: Training for OpenMP Compiler Development from Cloud, Sixth SC Workshop on Best Practices for HPC Training and Education: BPHTE19, 2019 (accepted)
+
+Anjia Wang, Yaying Shi, Xinyao Yi, Yonghong Yan, Chunhua Liao and Bronis R. de Supinski, "ompparser: A Standalone and Unified OpenMP Parser," Fifteenth International Workshop on OpenMP (IWOMP 2019), Auckland, New Zealand, September 11–13, 2019. (LLNL-CONF-774801).
+
+Yonghong Yan, Anjia Wang, Chunhua Liao, Tom Scogland and Bronis R. de Supinski, Extending OpenMP Metadirective Semantics for Runtime Adaptation, Fifteenth International Workshop on OpenMP (IWOMP 2019), Auckland, New Zealand, September 11–13, 2019. (LLNL-CONF-774899)
+
+# 2017
+Tristan Vanderbruggen, John Cavazos, Chunhua Liao, Daniel J. Quinlan: Directive-based tile abstraction to distribute loops on accelerators. GPGPU@PPoPP 2017: 53-62
+
+# 2016
+
+Pei-Hung Lin, Qing Yi, Daniel Quinlan, Chunhua Liao and Yongqing Yan, Automatically Optimizing Stencil Computations on Many-core NUMA Architectures, The 29th International Workshop on Languages and Compilers for Parallel Computing (LCPC 2016) September 28-30, 2016 Rochester NY, USA
+
+Pragma-controlled Source-to-Source Code Transformations for Robust Application Execution, Pedro Diniz, Chunhua Liao, Daniel Quinlan and Robert Lucas, August 24-26, Euro-Par 2016
+
 # 2015
 
 ### [Enhancing domain specific language implementations through ontology](https://dl.acm.org/citation.cfm?doid=2830018.2830022)
