@@ -1,7 +1,7 @@
-These are the commands for the **experimental** installation of ROSE pre-built binaries using apt-get on Ubuntu:18.04.
+These are the commands for the **experimental** installation of ROSE pre-built binaries using apt-get on Ubuntu:18.04. This version is periodically updated based on the currently released development version and includes everything from the install directory when a `make install-tools` is performed.
 ```
 apt-get install software-properties-common
-add-apt-repository ppa:rosecompiler/rose
+add-apt-repository ppa:rosecompiler/rose-development
 apt-get install rose
 ```
 See [below](https://github.com/rose-compiler/rose/wiki/Install-Using-apt-get#using-behind-firewall) for additional instructions when installing behind some firewalls like at LLNL.
