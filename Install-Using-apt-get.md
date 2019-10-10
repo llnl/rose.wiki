@@ -1,9 +1,11 @@
-These are the commands for the experimental installation of ROSE pre-built binaries using apt-get on Ubuntu:18.04.
+These are the commands for the **experimental** installation of ROSE pre-built binaries using apt-get on Ubuntu:18.04.
 ```
 apt-get install software-properties-common
 add-apt-repository ppa:rosecompiler/rose
 apt-get install rose
 ```
+See [below](https://github.com/rose-compiler/rose/wiki/Install-Using-apt-get#using-behind-firewall) for additional instructions when installing behind some firewalls like at LLNL.
+
 # Troubleshooting
 ### Cannot add PPA
 When attempting to add the repository the following error message can occur:
@@ -15,7 +17,7 @@ When this happens you need to add the repository to the sources list directly. A
 ```
 deb http://ppa.launchpad.net/rosecompiler/rose/ubuntu bionic main 
 ```
-then run `apt-get update`.
+Then run `apt-get update` and `apt-get install rose`.
 
 ### Cannot Verify Signiture
 When adding the repository if the following error can occur.
@@ -32,3 +34,18 @@ To fix this you need to manually get the public key for the repository, run the 
 ```
 apt-key adv --keyserver keyserver.ubuntu.com --recv-keys DF61639161C9A719
 ```
+Then run `apt-get update` and `apt-get install rose`.
+# Using Behind Firewall
+To use these instructions you will need open ssh ports. Start by running the following commands.
+```
+apt-get install software-properties-common
+apt-key adv --keyserver keyserver.ubuntu.com --recv-keys DF61639161C9A719
+```
+Then add the following lines to the file `/etc/apt/sources.list`.
+```
+deb http://ppa.launchpad.net/rosecompiler/rose/ubuntu bionic main
+```
+Then finish by running the following commands.
+```
+apt-get update
+apt-get install rose
