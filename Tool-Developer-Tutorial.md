@@ -12,6 +12,7 @@ int main( int argc, char * argv[] ){
 
     // Build the AST used by ROSE
     SgProject* project = frontend(argc,argv);
+    ROSE_ASSERT (project != NULL);
 
     // Run internal consistency tests on AST
     AstTests::runAllTests(project);
@@ -31,7 +32,7 @@ A few important things to notice about the code:
 The IdentityTranslator can be used as a staring point for developing most tools by adding any transformation or analysis before the call to `backend`.
 
 # Print Scope Information
-This analysis tool will traverse the AST and print out the scope information for nodes that have scope, [SgStatement](http://rosecompiler.org/ROSE_HTML_Reference/classSgStatement.html) and [SgInitializedName](http://rosecompiler.org/ROSE_HTML_Reference/classSgInitializedName.html). The code can be seen below and is located in the ROSE repository at `${ROSE_SRC}/tutorials/scopeInformation.C`.
+This analysis tool will traverse the AST and print out the scope information for nodes that have scope. The code can be seen below and is located in the ROSE repository at `${ROSE_SRC}/tutorials/scopeInformation.C`.
 ```c++
 #include "rose.h"
 
@@ -79,6 +80,9 @@ int main ( int argc, char* argv[] ){
     return 0;
 }
 ```
+### Scope Information
+There are two kinds of nodes in the ROSE AST that contain scope information, [SgStatement](http://rosecompiler.org/ROSE_HTML_Reference/classSgStatement.html) and [SgInitializedName](http://rosecompiler.org/ROSE_HTML_Reference/classSgInitializedName.html). The SgStatements is a node representing all the different statements that may appear in the code. A SgInitializedName represents the notion of a declared variable.
+
 ### Tree Traversal
 This tool uses the tree traversal mechanism in ROSE to process the AST. To define what should be done on this traversal we create our own subclass of [AstSimpleProcessing](http://rosecompiler.org/ROSE_HTML_Reference/classAstSimpleProcessing.html) and override the visit method. 
 ```c++
@@ -103,7 +107,7 @@ void visitorTraversal::visit(SgNode* n){
     ...
 }
 ```
-For each node the visit method checks if the node is a [SgStatement](http://rosecompiler.org/ROSE_HTML_Reference/classSgStatement.html) by using the function `isSgStatement(SgNode* node)`. This function returns the [SgNode](http://rosecompiler.org/ROSE_HTML_Reference/classSgNode.html) pointer cast to a [SgStatement](http://rosecompiler.org/ROSE_HTML_Reference/classSgStatement.html). A method for doing the appropriate casting exists for all nodes. The visitor then checks if the node is not null, meaning it is a [SgStatement](http://rosecompiler.org/ROSE_HTML_Reference/classSgStatement.html). It then gets the information about the scope and prints out the information about the node and scope. This same process is then repeated for [SgInitializedName](http://rosecompiler.org/ROSE_HTML_Reference/classSgInitializedName.html).
+For each node the visit method checks if the node is a [SgStatement](http://rosecompiler.org/ROSE_HTML_Reference/classSgStatement.html) by using the function `isSgStatement(SgNode* node)`. This function returns the [SgNode](http://rosecompiler.org/ROSE_HTML_Reference/classSgNode.html) pointer cast to a [SgStatement](http://rosecompiler.org/ROSE_HTML_Reference/classSgStatement.html) in a more efficient and easier to read manner, you can also directly cast ROSE AST nodes. A method for doing the appropriate casting exists for all types nodes. The visitor then checks if the node is not null, meaning it is a [SgStatement](http://rosecompiler.org/ROSE_HTML_Reference/classSgStatement.html). It then gets the information about the scope and prints out the information about the node and scope. This same process is then repeated for [SgInitializedName](http://rosecompiler.org/ROSE_HTML_Reference/classSgInitializedName.html).
 
 ### Begin Traversal
 ```c++
@@ -113,32 +117,30 @@ For each node the visit method checks if the node is a [SgStatement](http://rose
 To begin the traversal first create an instance of the traversal object then call its method traverseInputFiles. This method takes the AST to search and the order to search it in, preorder or postorder.
 
 # Build Function Calls
-This transformation tool expands on the Identity Translator to insert a function call before the return statement and can be found in the ROSE repository at `${ROSE_SRC}/tests/nonsmoke/functional/roseTests/astInterfaceTests/buildFunctionCalls.C`. The [SageInterface](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageInterface.html) namespace is used to locate elements and modify the AST and the [SageBuilder](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageBuilder.html) namespace is used to build the AST.
+This transformation tool inserts a function call before the return statement and can be found in the ROSE repository at `${ROSE_SRC}/tests/nonsmoke/functional/roseTests/astInterfaceTests/buildFunctionCalls.C`. 
 ```c++
 #include "rose.h"
 #include <iostream>
 using namespace std;
-using namespace SageInterface;
-using namespace SageBuilder;
 
 int main (int argc, char *argv[]){
     SgProject *project = frontend (argc, argv);
 
     // insert header
-    SgGlobal* globalscope = getFirstGlobalScope(project);
-    insertHeader("inputbuildFunctionCalls.h",PreprocessingInfo::after,false,globalscope);
+    SgGlobal* globalscope = SageInterface::getFirstGlobalScope(project);
+    SageInterface::insertHeader("inputbuildFunctionCalls.h",PreprocessingInfo::after,false,globalscope);
 
     // go to the function body
-    SgFunctionDeclaration* mainFunc= findMain(project);
+    SgFunctionDeclaration* mainFunc= SageInterface::findMain(project);
     SgBasicBlock* body= mainFunc->get_definition()->get_body();
-    pushScopeStack(body);
+    SageBuilder::pushScopeStack(body);
 
     // void foo(int p_sum)
-    SgType* return_type = buildVoidType();
-    SgVarRefExp* arg1 = buildVarRefExp(SgName("p_sum"));//type is inferred from symbol table
-    SgExprListExp* arg_list = buildExprListExp();
-    appendExpression(arg_list,arg1);
-    SgExprStatement* callStmt1 = buildFunctionCallStmt(SgName("foo"),return_type, arg_list);
+    SgType* return_type = SageBuilder::buildVoidType();
+    SgVarRefExp* arg1 = SageBuilder::buildVarRefExp(SgName("p_sum"));//type is inferred from symbol table
+    SgExprListExp* arg_list = SageBuilder::buildExprListExp();
+    SageInterface::appendExpression(arg_list,arg1);
+    SgExprStatement* callStmt1 = SageBuilder::buildFunctionCallStmt(SgName("foo"),return_type, arg_list);
 
     // insert before the last return statement
     SgStatement* lastStmt = getLastStatement(topScopeStack());
@@ -151,42 +153,52 @@ int main (int argc, char *argv[]){
     return backend (project);
 }
 ```
+### ROSE Namespaces
+This tool uses the [SageInterface](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageInterface.html) namespace to locate elements and modify the AST and the [SageBuilder](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageBuilder.html) namespace is used to build the AST including the section we will add. For this tutorial we have made clear where methods come from but in practice it is common to use `using namespace SageInterface;` and `using namespace SageBuilder;`
+
 ### Insert Header
+
 ```c++
-SgGlobal* globalscope = getFirstGlobalScope(project);
-insertHeader("inputbuildFunctionCalls.h",PreprocessingInfo::after,false,globalscope);
+SgGlobal* globalscope = SageInterface::getFirstGlobalScope(project);
+SageInterface::insertHeader("inputbuildFunctionCalls.h",PreprocessingInfo::after,false,globalscope);
 ```
-The first transformation is to insert the header file where the inserted function will come from. This is done using [SageInterface](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageInterface.html), first to find the scope that the header should be inserted into then to insert the new header after the previous headers for that scope.
+The first transformation is to insert the header file where the inserted function will come from. This is done using [SageInterface](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageInterface.html), first to find the scope that the header should be inserted into by using [SageInterface::getFirstGlobalScope](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageInterface.html#a5df7c85b45bfb7c1fc4dc77dba5e1dc5). Then we use [SageInterface::insertHeader](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageInterface.html#a510b7e3cf14cda63b70bb977165a53e6) to insert the new header after the previous headers for that scope.
 
 ### Locate function
 ```c++
-SgFunctionDeclaration* mainFunc= findMain(project);
+SgFunctionDeclaration* mainFunc= SageInterface::findMain(project);
 SgBasicBlock* body= mainFunc->get_definition()->get_body();
-pushScopeStack(body);
+SageBuilder::pushScopeStack(body);
 ```
-Before a new part of the AST can be built the scope must be acquired. In this case we use the body of the main method but there are many other [SgScopeStatements](http://rosecompiler.org/ROSE_HTML_Reference/classSgScopeStatement.html) that can be used. We first use [SageInterface](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageInterface.html) to get the [SgFunctionDeclaration](http://rosecompiler.org/ROSE_HTML_Reference/classSgFunctionDeclaration.html) for main then use that to get the [SgFunctionDefinition](http://rosecompiler.org/ROSE_HTML_Reference/classSgFunctionDefinition.html) then the [SgBasicBlock](http://rosecompiler.org/ROSE_HTML_Reference/classSgBasicBlock.html) that is the body of the method. The body is then pushed onto the [SageBuilder](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageBuilder.html) scope stack which is used to determine the current context of what is being built.
+Before a new part of the AST can be built the scope must be acquired. In this case we use the body of the main method but there are many other [SgScopeStatements](http://rosecompiler.org/ROSE_HTML_Reference/classSgScopeStatement.html) that can be used. We first use [SageInterface::findMain](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageInterface.html#a77c4e1cfa6f764bdc5f0ba044c868340) to get the [SgFunctionDeclaration](http://rosecompiler.org/ROSE_HTML_Reference/classSgFunctionDeclaration.html) for main method then use `get_definition()` to get the [SgFunctionDefinition](http://rosecompiler.org/ROSE_HTML_Reference/classSgFunctionDefinition.html), then use `get_body()` to get the the [SgBasicBlock](http://rosecompiler.org/ROSE_HTML_Reference/classSgBasicBlock.html) that is the body of the method. The body is then pushed onto the scope stack with [SageBuilder::pushScopeStack](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageBuilder.html#ab5448f1bd015dddf552d9f252d1a9b45) which is used to determine the current context of what is being built. When SageBuilder is building new parts of the AST is uses the top of the scope stack to get information about the current context to build in. By pushing to the scope stack when we start and popping when we finish it allows us to call other methods that can build in their own context and then easily return to our context.
 
 ### Build Function Call
 ```c++
-SgType* return_type = buildVoidType();
-SgVarRefExp* arg1 = buildVarRefExp(SgName("p_sum"));//type is inferred from symbol table
-SgExprListExp* arg_list = buildExprListExp();
-appendExpression(arg_list,arg1);
-SgExprStatement* callStmt1 = buildFunctionCallStmt(SgName("foo"),return_type, arg_list);
+SgType* return_type = SageBuilder::buildVoidType();
+SgVarRefExp* arg1 = SageBuilder::buildVarRefExp(SgName("p_sum"));//type is inferred from symbol table
+SgExprListExp* arg_list = SageBuilder::buildExprListExp();
+SageInterface::appendExpression(arg_list,arg1);
+SgExprStatement* callStmt1 = SageBuilder::buildFunctionCallStmt(SgName("foo"),return_type, arg_list);
 ```
-The next step is to build the new sub tree to insert into the AST. [SageBuilder](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageBuilder.html) has functions that build the elements of the AST then link them appropriately for the current scope at the top of the scope stack. In order to build a function call we need the function name, return type and the argument list. Names can be created by using the constructor for [SgName](http://rosecompiler.org/ROSE_HTML_Reference/classSgName.html). To get the return type we need to call a function in [SageBuilder](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageBuilder.html) to get the type object for the current scope. In ROSE [SgType](http://rosecompiler.org/ROSE_HTML_Reference/classSgType.html) objects are support nodes that are shared across the tree which allows for easy comparison. Building the function parameters starts with building a [SgVarRefExp](http://rosecompiler.org/ROSE_HTML_Reference/classSgVarRefExp.html) then adding that to an empty [SgExprListExp](http://rosecompiler.org/ROSE_HTML_Reference/classSgExprListExp.html). Finally the [SgExpressionStmt](http://rosecompiler.org/ROSE_HTML_Reference/classSgExprStatement.html) for the function call is built.
+The next step is to build the new sub tree to insert into the AST. [SageBuilder](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageBuilder.html) has functions that build the elements of the AST then link them appropriately for the current scope at the top of the scope stack. 
+* First we build the return type. We use [SageBuilder::buildVoidType](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageBuilder.html#a95d5c26c287c1daaf9d8840b8e98a6f4) to build a new [SgType](http://rosecompiler.org/ROSE_HTML_Reference/classSgType.html) object or get the one that was already created for this scope. Type objects are shared across the tree so if a new void type was created every time is would cause type comparison to fail.
+* Next we build a [SgVarRefExp](http://rosecompiler.org/ROSE_HTML_Reference/classSgVarRefExp.html) using [SageBuilder::buildVarRefExp](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageBuilder.html#ac4dc92140be4d48470652e8ef2d09a23) to be used as an argument for the method. For building the [SgName](http://rosecompiler.org/ROSE_HTML_Reference/classSgName.html) we can call its constructor directly.
+* We then use [SageBuilder::buildExprListExp](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageBuilder.html#a4ad11612e210596c9ca944d9aea1bef0) to build an empty expression list that will serve as the list of method parameters.
+* The method [SageInterface::appendExpression](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageInterface.html#a12f2b33092b5ac007623653d7e1520e6) then adds the variable reference to the parameter list.
+* Finally we take to pieces we built and use [SageBuilder::buildFunctionCallStmt](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageBuilder.html#a8639552e4ade693b0511c395ddb508a7) to build the function call AST.
 
 ### Insert Statement
 ```c++
-SgStatement* lastStmt = getLastStatement(topScopeStack());
-insertStatement(lastStmt,callStmt1); 
-popScopeStack();
+SgStatement* lastStmt = SageInterface::getLastStatement(SageBuilder::topScopeStack());
+SageInterface::insertStatement(lastStmt,callStmt1); 
+SageBuilder::popScopeStack();
 ```
-Now that the statement has been built we can use [SageInterface](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageInterface.html) to add it to the existing tree. First we look at the top of the scope stack and look for the final statement in that scope. Then we use the last statement as a location to insert our built AST. Now that we have finished building and inserting our statement we can pop the scope we were using off the stack.
+
+Now that the statement has been built we can use [SageInterface::getLastStatement](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageInterface.html#a6e33c414ba03069dec2a9d5a89445166) to  look at the top of the scope stack and look for the last statement in that scope where we want to insert our function. We then use [SageInterface::insertStatement](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageInterface.html#ac440d2a39c4785a9a699d53c0be37043) to inset the statement into the AST. In the same way we pushed to the scope stack at the beginning we now use [SageBuilder::popScopeStack](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageBuilder.html#a8b35783b60a8f92e56121ef756da775a) to pop the stack and return it to the context it was before we started.
 
 ### Final Steps
 ```c++
-AstPostProcessing(project);
+SageInterface::AstPostProcessing(project);
 AstTests::runAllTests(project);
 return backend (project);
 ```
