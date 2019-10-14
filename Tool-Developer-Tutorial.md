@@ -116,7 +116,7 @@ For each node the visit method checks if the node is a [SgStatement](http://rose
 ```
 To begin the traversal first create an instance of the traversal object then call its method traverseInputFiles. This method takes the AST to search and the order to search it in, preorder or postorder.
 
-# Build Function Calls
+# Insert Additional Function Call
 This transformation tool inserts a function call before the return statement and can be found in the ROSE repository at `${ROSE_SRC}/tests/nonsmoke/functional/roseTests/astInterfaceTests/buildFunctionCalls.C`. 
 ```c++
 #include "rose.h"
@@ -187,7 +187,7 @@ The next step is to build the new sub tree to insert into the AST. [SageBuilder]
 * The method [SageInterface::appendExpression](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageInterface.html#a12f2b33092b5ac007623653d7e1520e6) then adds the variable reference to the parameter list.
 * Finally we take to pieces we built and use [SageBuilder::buildFunctionCallStmt](http://rosecompiler.org/ROSE_HTML_Reference/namespaceSageBuilder.html#a8639552e4ade693b0511c395ddb508a7) to build the function call AST.
 
-### Insert Statement
+### Insert Function Call
 ```c++
 SgStatement* lastStmt = SageInterface::getLastStatement(SageBuilder::topScopeStack());
 SageInterface::insertStatement(lastStmt,callStmt1); 
