@@ -16,8 +16,8 @@
 
 Binary analysis tools all show a Unix-style man page when invoked with "--help". This list gives the location of the tool and a brief description of what it does. The locations are:
 
-* ROSE: You can find the source code for the tool in the ROSE repository, usually under the "projects" directory, and most often in "projects/BinaryAnalysisTools".
-* Megachiropteran: these tools are available to collaborators and are mostly useful for debugging. BTW, megachiropteran means "big BAT" and "BAT" stands for "binary analysis tool". It also has the distinction of being one half of the most complex common anagram pair in the English language (I'll leave it to you to find the other word, which is much more common than megachiropteran).
+* ROSE: You can find the source code for the tool in the ROSE repository, usually in the [projects/BinaryAnalysisTools](https://github.com/rose-compiler/rose/tree/release/projects/BinaryAnalysisTools) directory.
+* Megachiropteran: these tools are available to collaborators and are mostly useful for debugging. They can be found at Livermore Computing's [BitBucket](https://lc.llnl.gov/bitbucket/projects/BAT/repos/bat-source/browse). BTW, megachiropteran means "big BAT" and "BAT" stands for "binary analysis tool". It also has the distinction of being one half of the most complex common anagram pair in the English language (I'll leave it to you to find the other word, which is much more common than megachiropteran).
 
 | __Name__ | __Location__ | __Purpose__ |
 |-------------|------------|------------|
