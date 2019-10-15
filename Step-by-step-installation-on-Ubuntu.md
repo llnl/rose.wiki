@@ -1,5 +1,9 @@
 In this tutorial, we show how to build ROSE Compiler on Ubuntu 18.04 (current LTS ; we also test 16.04). This tutorial is part of ROSE's release process where it is tested using Docker (`docker run -ti ubuntu:18.04`). This tutorial is restricted to installing ROSE for C/C++ and binaries.
 
+## apt-get install
+You can follow instructions at 
+https://github.com/rose-compiler/rose/wiki/Install-Using-apt-get  to install pre-built binaries, without building from source files.  
+
 ## From source code
 The following code section shows all the command required to install ROSE, we will go into more detail in the following sections. If you are not running as root in a docker image do not forget to add `sudo` to the apt-get lines in order to install dependencies. Finally, you only need the last line if you interested into one of the ROSE's tool maintained internally.
 ```
