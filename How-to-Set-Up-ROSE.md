@@ -4,7 +4,7 @@
      * System specific instructions: 
          * [Ubuntu](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-Ubuntu)
          * [CentOS](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-CentOS).
-   * [Using apt get install](https://github.com/rose-compiler/rose/wiki/Install-Using-apt-get)   
+   * [Using apt get install on Ubuntu 18.04](https://github.com/rose-compiler/rose/wiki/Install-Using-apt-get)   
  * [How is ROSE distributed](https://github.com/rose-compiler/rose/wiki/Distribution)
  * [Hardware Requirements](https://github.com/rose-compiler/rose/wiki/Hardware-Requirements)
  * [Software Dependencies](https://github.com/rose-compiler/rose/wiki/Software-Dependencies)
