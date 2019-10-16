@@ -52,3 +52,9 @@ apt-get update
 apt-get install rose
 apt-get install rose-tools # Optional: Installs ROSE tools in addition to ROSE Core
 ```
+
+# For maintainers
+
+The instructions and scripts about how to support apt get for ROSE:
+
+https://github.com/chunhualiao/rose-apt-get
