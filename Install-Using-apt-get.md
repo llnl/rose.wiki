@@ -1,4 +1,4 @@
-These are the commands for the **experimental** installation of ROSE pre-built binaries using apt-get on Ubuntu:18.04. The rose-development archive is periodically updated based on the currently released development version while rose-stable is updated upon release. These packages are configured to support c,c++, and binaries. The `rose` includes the core rose libraries that are installed by a `make install-core`. The `rose-tools` package will install the tools done by `make install-tools` in addition to the rose core libraries.
+Use the commands below for the **experimental** installation of ROSE pre-built binaries packages using apt-get on Ubuntu:18.04. The rose-development archive is periodically updated based on the current development version while the rose-stable archive is updated upon release. These packages are configured to support c,c++, and binaries. The `rose` package includes the core rose libraries that are installed by a `make install-core`. The `rose-tools` package includes the tools installed by `make install-tools` and will also install the `rose` package dependency.
 ```
 sudo apt-get install software-properties-common
 sudo add-apt-repository ppa:rosecompiler/rose-development # Replace rose-development with rose-stable for release version
@@ -7,12 +7,12 @@ sudo apt-get install rose-tools # Optional: Installs ROSE tools in addition to R
 ```
 See [below](https://github.com/rose-compiler/rose/wiki/Install-Using-apt-get#using-behind-firewall) for additional instructions when installing behind some firewalls like at LLNL.
 ### What was installed
-You can get a list of the installed tools by running the following command. 
+You can get a list of installed ROSE tools by running the following command. 
 ```
 dpkg -L rose rose-tools | grep /usr/bin/
 ```
 ### Testing
-You can test the installation of ROSE using a ROSE based tool called backstroke. This tool will use rose-config to link to libraries and link to ROSE. Full testing instructions are below.
+You can test the installation of ROSE by making and running a ROSE tool called backstroke. This will test using rose-config to link and run a ROSE tool. The following command will compile and run backstroke.
 ```
 git clone https://github.com/LLNL/backstroke.git
 cd backstroke
@@ -20,8 +20,9 @@ make
 sudo make install
 make check
 ```
+If ROSE was installed correctly the tests should succeed.
 
-# Troubleshooting
+# Installation Troubleshooting
 ### Cannot add PPA
 When attempting to add the repository the following error message can occur:
 ```
