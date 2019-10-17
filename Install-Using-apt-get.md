@@ -16,6 +16,7 @@ You can test the installation of ROSE using a ROSE based tool called backstroke.
 ```
 git clone https://github.com/LLNL/backstroke.git
 cd backstroke
+make
 sudo make install
 make check
 ```
