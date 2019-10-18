@@ -6,8 +6,8 @@ These steps assume you have a compatible version of GCC and BOOST, if you do not
 [**Here is the Collaboration diagram for installing ROSE**](http://rosecompiler.org/ROSE_HTML_Reference/group__software__dependencies.html)
 
 We provide system specific step-by-step instructions for:
- * [Ubuntu](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-Ubuntu)
- * [CentOS](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-CentOS)
+ * [Ubuntu](https://github.com/rose-compiler/rose/wiki/Installation-on-Ubuntu-From-Source)
+ * [CentOS](https://github.com/rose-compiler/rose/wiki/Installation-on-CentOS-From-Source)
 
 # Configuring ROSE
 
