@@ -1,10 +1,7 @@
-In this tutorial, we show how to build ROSE Compiler on CentOS 7.6 for C/C++. These steps were tested using Docker (`docker run -ti centos:7.6.1810`). 
+In this tutorial, we show how to build ROSE Compiler on CentOS 7.6. These instructions were tested using Docker (`docker run -ti centos:7.6.1810`). This tutorial is restricted to installing ROSE for C/C++ and binaries.
 
 ## From source code
-### Summary
-
-Below are all the commands to install ROSE.
-If you are not running as root, add `sudo` to the yum commands.
+The following code section shows all the command required to install ROSE, we will go into more detail in the following sections. If you are not running as root in a docker image do not forget to add `sudo` to the yum lines in order to install dependencies. Finally, you only need the last line if you interested into one of the ROSE's tool maintained internally.
 ```
 #Initial Setup ------------------------------------------------------------------
 yum update -y --skip-broken
@@ -90,7 +87,7 @@ yum install -y \
         flex bison ghostscript byacc \
 	gcc gcc-c++
 ``` 
-If your system does not have the basic prerequisites for ROSE and a C++ compiler, they can be set up with the commands above.
+If your system does not have the basic prerequisites for ROSE, C++ compiler and Boost, they can be set up with the commands above. Full dependency information can be found at [Software Dependencies](https://github.com/rose-compiler/rose/wiki/Software-Dependencies)
 ```
 export PREFIX=/path/to/rose/home
 export NUM_PROCESSORS=10 #Assume 16gb of RAM
@@ -161,6 +158,8 @@ ROSE is distributed on [GitHub](https://github.com/rose-compiler/rose). Use the 
 cd rose/src
 ./build
 ```
+You then need to generate the configure files inside of the source tree by running the build script.
+
 ### Configure 
 ```
 cd ../build
@@ -169,9 +168,11 @@ cd ../build
                  --with-boost="${BOOST_ROOT}"
 ```
 This step generates the Makefile for the specific configuration of ROSE that we want to install. The arguments to the configure script are:
- * specify the installation directory: `--prefix=${PREFIX}/install`
- * enable only C/C++ support:          `--enable-languages=c,c++`
- * specify location of Boost:          `--with-boost="${BOOST_ROOT}"`
+ * specify the installation directory:   `--prefix=${PREFIX}/install`
+ * enable only C/C++ and binary support: `--enable-languages=c,c++`
+ * specify location of Boost:            `--with-boost="${BOOST_ROOT}"`
+
+More information about configure options can be found by running `${PREFIx}/rose/src/configure --help`.
 
 ### Compile 
 ```
