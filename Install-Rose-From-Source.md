@@ -1,8 +1,8 @@
 This page describes the basics of installing ROSE from source. These instructions assume you have the necessary dependencies including a compatible version of GCC and Boost, see [Supported Configurations](https://github.com/rose-compiler/rose/wiki/Supported-Configurations). Go to [Installing compiler and boost from source](https://github.com/rose-compiler/rose/wiki/Installing-the-compiler-and-boost-from-source) for more information about GCC and Boost. Go to [Software Dependencies](https://github.com/rose-compiler/rose/wiki/Software-Dependencies) for more information about ROSE dependencies. 
 
 System specific instructions are available for the following systems.
-* [Ubuntu](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-Ubuntu)
-* [CentOS](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-CentOS)
+* [Ubuntu](https://github.com/rose-compiler/rose/wiki/Installation-on-Ubuntu-From-Source)
+* [CentOS](https://github.com/rose-compiler/rose/wiki/Installation-on-CentOS-From-Source)
 
 ### Summary
 Here is a summary of the commands needed to install ROSE. 
