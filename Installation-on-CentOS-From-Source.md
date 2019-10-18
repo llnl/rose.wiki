@@ -1,4 +1,4 @@
-In this tutorial, we show how to build ROSE Compiler on CentOS 7.6. These instructions were tested using Docker (`docker run -ti centos:7.6.1810`). This tutorial is restricted to installing ROSE for C/C++ and binaries.
+In this tutorial, we show how to build ROSE Compiler on CentOS 7.6. These instructions were tested using Docker (`docker run -ti centos:7.6.1810`). This tutorial is restricted to installing ROSE for C/C++ and binaries.  This tutorial shows using the release branch of ROSE which undergoes extensive testing though is updated infrequently. If you want the latest version of rose you should use the develop branch which can be updated multiple times per day but undergoes more limited testing.
 
 # From source code
 The following code section shows all the command required to install ROSE, we will go into more detail in the following sections. If you are not running as root in a docker image do not forget to add `sudo` to the yum lines in order to install dependencies. Finally, you only need the last line if you interested into one of the ROSE's tool maintained internally.
