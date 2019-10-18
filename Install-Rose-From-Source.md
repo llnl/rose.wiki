@@ -14,7 +14,7 @@ PREFIX=/path/to/my/rose/directory
 NUM_PROCESSORS=10 
 BOOST_ROOT=/path/to/my/boost/installation/directory
 export LD_LIBRARY_PATH="${BOOST_ROOT}/lib:$LD_LIBRARY_PATH"
-git clone https://github.com/rose-compiler/rose "${PREFIX}/src"
+git clone -b release https://github.com/rose-compiler/rose "${PREFIX}/src"
 cd "${PREFIX}/src"
 ./build
 mkdir ../build
