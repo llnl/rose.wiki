@@ -4,6 +4,11 @@
  * [Recent News](https://github.com/rose-compiler/rose/wiki/Recent-News)
  * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
 ### [How to Set Up ROSE](https://github.com/rose-compiler/rose/wiki/How-to-Set-Up-ROSE)
+   * Binary Installation:
+      * [Ubuntu 18.04 Install Using apt-get](https://github.com/rose-compiler/rose/wiki/Install-Using-apt-get)
+   * From Source: 
+      * General ROSE installation instructions: [Install Rose From Source](https://github.com/rose-compiler/rose/wiki/Install-Rose-From-Source).
+     * System specific instructions: [Ubuntu](https://github.com/rose-compiler/rose/wiki/Installation-on-Ubuntu-From-Source), [CentOS](https://github.com/rose-compiler/rose/wiki/Installation-on-CentOS-From-Source)
 ### How to Get Started Using ROSE
  * [For Users of ROSE-based Tools](https://github.com/rose-compiler/rose/wiki/Using-ROSE-Based-Tools)
  * [For Developers of ROSE-based Tools](https://github.com/rose-compiler/rose/wiki/Developing-ROSE-based-Tools)
