@@ -1,36 +1,28 @@
 # Overview
 
-The goal of this tutorial is to learn how to use a few pre-built tools of ROSE to generate dot graphs of AST. AST stands for Abstract Syntax Tree, which is the internal tree representation of an input source code. Getting familiar with AST is the first step to develop program analysis and translation tools operating on AST.
+The goal of this tutorial is to learn how to use a few pre-built tools of ROSE to generate dot graphs of AST. AST stands for Abstract Syntax Tree, which is the internal tree representation of an input source code. Getting familiar with AST is the first step to develop program analysis and translation tools operating on AST. It is best to use programs that do not include header files as these will significantly increase the size of the tree and make it harder to understand. All example ASTs can be found in the [repo](https://github.com/chunhualiao/rose-ast). 
 
 # Build/Install AST Tools
 
-Build the pdf generator
+Build the pdf generator and dot graph generators.
 
 ```
 make -C $ROSE_BUILD/exampleTranslators/PDFGenerator install
-```
-
-Build and install the dot graph generators
-
-```
 make -C $ROSE_BUILD/exampleTranslators/DOTGenerator install
 ```
 
 # Obtain Example Input Codes
 
-Clone the rose-ast git repo
+Clone and enter the rose-ast git repo.
 ```
 git clone https://github.com/chunhualiao/rose-ast.git
-```
-Enter rose-ast
-```
 cd rose-ast
 ```
 Change a script which sets the environment variables for using ROSE
 ```
 vim set.rose
 ```
-Please replace ROSE_INS’s value to be /opt/install/rose_install
+Replace ROSE_INS’s value to be the ROSE install directory.
 Finally, source it to set the environment variables.
 ```
 source ./set.rose
