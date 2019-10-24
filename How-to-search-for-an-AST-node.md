@@ -7,7 +7,7 @@ When using any of the methods of searching the AST It is usually a good idea to
 
 ### AST Query
 
-Via AST Query: Node query returns a list of AST nodes in the same type which is often enough to do simple translations. The following code will generate a list of all nodes in the AST that are SgProgramHeaderStatement then iterate over that list.
+Node query returns a list of AST nodes in the same type which is often enough to do simple translations. The following code will generate a list of all nodes in the AST that are SgProgramHeaderStatement then iterate over that list.
 ```c++ 
 Rose_STL_Container<SgNode*> ProgramHeaderStatementList = NodeQuery::querySubTree (project,V_SgProgramHeaderStatement);
 for (Rose_STL_Container<SgNode*>::iterator i = ProgramHeaderStatementList.begin(); i != ProgramHeaderStatementList.end(); i++)
@@ -55,7 +55,7 @@ int main ( int argc, char* argv[] ){
 ```
 
 ### AST Iterator
-The Rose AST iterator will traverse the tree rooted at the specified node.
+The Rose AST iterator will traverse the tree rooted at the specified node using a preorder traversal.
 ```c++
 SgProject* project = frontend(argc,argv);
 RoseAst ast(project);
