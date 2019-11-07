@@ -16,7 +16,7 @@
 
 ### Community 
   * The ROSE [Wikibook](http://wiki.rosecompiler.org/) is the community editable documentation.
-
+    * https://en.wikibooks.org/wiki/ROSE_Compiler_Framework 
 ### Old Resources
 These resources are no longer maintained and may be out of date, but still contain useful information.
   * Developer's Guide ([pdf](http://rosecompiler.org/uploads/ROSE_DeveloperInstructions.pdf))
