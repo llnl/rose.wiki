@@ -6,11 +6,16 @@ sudo apt-get install rose
 sudo apt-get install rose-tools # Optional: Installs ROSE tools in addition to ROSE Core
 ```
 See [below](https://github.com/rose-compiler/rose/wiki/Install-Using-apt-get#using-behind-firewall) for additional instructions when installing behind some firewalls like at LLNL.
+
+### GCC and Boost
+This package uses the default system version of GCC and Boost which for Ubuntu 18.04 is GCC 7 and Boost 1_65_1.
+
 ### What was installed
 You can get a list of installed ROSE tools by running the following command. 
 ```
 dpkg -L rose rose-tools | grep /usr/bin/
 ```
+
 ### Testing
 You can test the installation of ROSE by making and running a ROSE tool called backstroke. This will test using rose-config to link and run a ROSE tool. The following command will compile and run backstroke.
 ```
