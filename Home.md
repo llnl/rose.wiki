@@ -6,6 +6,7 @@
 ### [How to Set Up ROSE](https://github.com/rose-compiler/rose/wiki/How-to-Set-Up-ROSE)
    * Binary Installation:
       * [Ubuntu 18.04 Install Using apt-get](https://github.com/rose-compiler/rose/wiki/Install-Using-apt-get)
+      * [CentOS/Red Hat 7 Install Using yum](https://github.com/rose-compiler/rose/wiki/Install-Using-yum)
    * From Source: 
       * General ROSE installation instructions: [Install Rose From Source](https://github.com/rose-compiler/rose/wiki/Install-Rose-From-Source).
      * System specific instructions: [Ubuntu](https://github.com/rose-compiler/rose/wiki/Installation-on-Ubuntu-From-Source), [CentOS](https://github.com/rose-compiler/rose/wiki/Installation-on-CentOS-From-Source)
@@ -27,5 +28,5 @@ These resources are no longer maintained and may be out of date, but still conta
 
 |   Branch    |  Version    |    Date    |
 | ----------- | ---------   | ---------- |
-| **release** | v0.9.11.0   | 05/07/2019 |
-| **develop** | v0.9.11.115 | 09/10/2019 |
+| **release** | v0.9.12.0   | 10/27/2019 |
+| **develop** | v0.9.12.19  | 10/8/2019  |
