@@ -9,6 +9,10 @@ You can also specify the specific release version or develop branch you want.
 spack install rose@0.9.13.0
 spack install rose@develop
 ```
+You can then use Spack to load ROSE into your environment.
+```
+spack load rose
+``` 
 
 For more information on the ROSE variants and versions available you can run the following.
 ```
