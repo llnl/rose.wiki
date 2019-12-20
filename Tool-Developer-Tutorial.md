@@ -84,7 +84,7 @@ int main ( int argc, char* argv[] ){
 There are two kinds of nodes in the ROSE AST that contain scope information, [SgStatement](http://rosecompiler.org/ROSE_HTML_Reference/classSgStatement.html) and [SgInitializedName](http://rosecompiler.org/ROSE_HTML_Reference/classSgInitializedName.html). The SgStatements is a node representing all the different statements that may appear in the code. A SgInitializedName represents the notion of a declared variable.
 
 ### Tree Traversal
-This tool uses the tree traversal mechanism in ROSE to process the AST. To define what should be done on this traversal we create our own subclass of [AstSimpleProcessing](http://rosecompiler.org/ROSE_HTML_Reference/classAstSimpleProcessing.html) and override the visit method. 
+This tool uses the tree traversal mechanism in ROSE to process the AST ([How to search for an AST node](https://github.com/rose-compiler/rose/wiki/How-to-search-for-an-AST-node)). To define what should be done on this traversal we create our own subclass of [AstSimpleProcessing](http://rosecompiler.org/ROSE_HTML_Reference/classAstSimpleProcessing.html) and override the visit method. 
 ```c++
 class visitorTraversal : public AstSimpleProcessing{
     public:
