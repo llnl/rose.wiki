@@ -5,5 +5,5 @@ Use an existing ROSE Tool to examine, analyze, or transform code.  Will need to:
 * Get the ROSE Tool (Many tools are included with ROSE core):
 * [Run the ROSE Tool](https://github.com/rose-compiler/rose/wiki/Tool-User-Tutorial)
 
-## More Info
+### More Info
  * [ROSE-based Tools](https://github.com/rose-compiler/rose/wiki/ROSE-based-tools) gives an overview of the tools in Rose.
