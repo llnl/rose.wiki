@@ -35,7 +35,7 @@ Yonghong Yan, Anjia Wang, Chunhua Liao, Tom Scogland and Bronis R. de Supinski, 
 
 # 2018
 
-Larisa Stoltzfus, Murali Emani, Pei-Hung Lin, and Chunhua Liao. 2018. Data Placement Optimization in GPU Memory Hierarchy using Predictive Modeling. In Proceedings of the Workshop on Memory Centric High Performance Computing (MCHPC'18). ACM, New York, NY, USA, 45-49.
+Larisa Stoltzfus, Murali Emani, Pei-Hung Lin, and Chunhua Liao. 2018. [Data Placement Optimization in GPU Memory Hierarchy using Predictive Modeling](https://www.osti.gov/servlets/purl/1489447). In Proceedings of the Workshop on Memory Centric High Performance Computing (MCHPC'18). ACM, New York, NY, USA, 45-49. [presentation](https://passlab.github.io/mchpc/mchpc2018/Presentation/09_DataStoltzfus_mchpc108.pdf)
 
 M. Bari, L. Stoltzfus, P. Lin, C. Liao, M. Emani, B.Chapman, [Is Data Placement Optimization Still Relevant on Newer GPUs?](https://github.com/chunhualiao/pubdocs/raw/master/IsDataPlacementRelevant-PMBS18.pdf), The 9th International Workshop on Performance Modeling, Benchmarking, and Simulation of High-Performance Computer Systems (PMBS18), Dallas, TX, Nov 12th, 2018 LLNL-CONF-757796
 
