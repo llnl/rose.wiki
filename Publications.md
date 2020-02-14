@@ -27,7 +27,7 @@ How to cite ROSE, you can cite the following paper:
 
 # 2019
 
-Anjia Wang, Alok Mishra, Chunhua Liao, Yonghong Yan, Barbara Chapman, FreeCompilerCamp.org: Training for OpenMP Compiler Development from Cloud, Sixth SC Workshop on Best Practices for HPC Training and Education: BPHTE19, 2019  LLNL-CONF-791339 (accepted)
+Anjia Wang, Alok Mishra, Chunhua Liao, Yonghong Yan, Barbara Chapman, [FreeCompilerCamp.org: Training for OpenMP Compiler Development from Cloud](https://www.semanticscholar.org/paper/FreeCompilerCamp.org%3A-Training-for-OpenMP-Compiler-Wang/97f455f6db7477b9901522b75986b749385590b3), Sixth SC Workshop on Best Practices for HPC Training and Education: BPHTE19, 2019  LLNL-CONF-791339
 
 Anjia Wang, Yaying Shi, Xinyao Yi, Yonghong Yan, Chunhua Liao and Bronis R. de Supinski, [ompparser: A Standalone and Unified OpenMP Parser](https://www.springerprofessional.de/en/ompparser-a-standalone-and-unified-openmp-parser/17102062), Fifteenth International Workshop on OpenMP (IWOMP 2019), Auckland, New Zealand, September 11–13, 2019. LLNL-CONF-774801.
 
