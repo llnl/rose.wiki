@@ -24,6 +24,9 @@ How to cite ROSE, you can cite the following paper:
   organization={Citeseer}
 }
 ```
+# 2020
+
+Peter Pirkelbauer, Pei-Hung Li, Tristan Vanderbruggen , Chunhua Liao, XPlacer: Automatic Analysis of CPU/GPU Access Patterns, IPDPS 2020 (accepted), LLNL-CONF-795057
 
 # 2019
 
