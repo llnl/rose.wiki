@@ -33,6 +33,14 @@ Anjia Wang, Yaying Shi, Xinyao Yi, Yonghong Yan, Chunhua Liao and Bronis R. de S
 
 Yonghong Yan, Anjia Wang, Chunhua Liao, Tom Scogland and Bronis R. de Supinski, [Extending OpenMP Metadirective Semantics for Runtime Adaptation](https://www.springerprofessional.de/en/extending-openmp-metadirective-semantics-for-runtime-adaptation/17102072), Fifteenth International Workshop on OpenMP (IWOMP 2019), Auckland, New Zealand, September 11–13, 2019. LLNL-CONF-774899
 
+# 2018
+
+Larisa Stoltzfus, Murali Emani, Pei-Hung Lin, and Chunhua Liao. 2018. Data Placement Optimization in GPU Memory Hierarchy using Predictive Modeling. In Proceedings of the Workshop on Memory Centric High Performance Computing (MCHPC'18). ACM, New York, NY, USA, 45-49.
+
+M. Bari, L. Stoltzfus, P. Lin, C. Liao, M. Emani, B.Chapman, [Is Data Placement Optimization Still Relevant on Newer GPUs?](https://ieeexplore.ieee.org/document/8641666), The 9th International Workshop on Performance Modeling, Benchmarking, and Simulation of High-Performance Computer Systems (PMBS18), Dallas, TX, Nov 12th, 2018 LLNL-CONF-757796
+
+Chunhua Liao, Pei-Hung Lin, Markus Schordan and Ian Karlin, [A Semantics-Driven Approach to Improving DataRaceBench's OpenMP Standard Coverage](https://www.osti.gov/servlets/purl/1476186), IWOMP 2018: 14th International Workshop on OpenMP, Barcelona, Spain, September 26-28, 2018, Proceedings. 189-202. 10.1007/978-3-319-98521-3_13.  LLNL-CONF-750770
+
 # 2017
 
 Tristan Vanderbruggen, John Cavazos, Chunhua Liao, Daniel J. Quinlan: Directive-based tile abstraction to distribute loops on accelerators. GPGPU@PPoPP 2017: 53-62
