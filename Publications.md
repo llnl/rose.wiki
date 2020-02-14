@@ -37,7 +37,7 @@ Yonghong Yan, Anjia Wang, Chunhua Liao, Tom Scogland and Bronis R. de Supinski, 
 
 Larisa Stoltzfus, Murali Emani, Pei-Hung Lin, and Chunhua Liao. 2018. Data Placement Optimization in GPU Memory Hierarchy using Predictive Modeling. In Proceedings of the Workshop on Memory Centric High Performance Computing (MCHPC'18). ACM, New York, NY, USA, 45-49.
 
-M. Bari, L. Stoltzfus, P. Lin, C. Liao, M. Emani, B.Chapman, [Is Data Placement Optimization Still Relevant on Newer GPUs?](https://ieeexplore.ieee.org/document/8641666), The 9th International Workshop on Performance Modeling, Benchmarking, and Simulation of High-Performance Computer Systems (PMBS18), Dallas, TX, Nov 12th, 2018 LLNL-CONF-757796
+M. Bari, L. Stoltzfus, P. Lin, C. Liao, M. Emani, B.Chapman, [Is Data Placement Optimization Still Relevant on Newer GPUs?](https://github.com/chunhualiao/pubdocs/raw/master/IsDataPlacementRelevant-PMBS18.pdf), The 9th International Workshop on Performance Modeling, Benchmarking, and Simulation of High-Performance Computer Systems (PMBS18), Dallas, TX, Nov 12th, 2018 LLNL-CONF-757796
 
 Chunhua Liao, Pei-Hung Lin, Markus Schordan and Ian Karlin, [A Semantics-Driven Approach to Improving DataRaceBench's OpenMP Standard Coverage](https://www.osti.gov/servlets/purl/1476186), IWOMP 2018: 14th International Workshop on OpenMP, Barcelona, Spain, September 26-28, 2018, Proceedings. 189-202. 10.1007/978-3-319-98521-3_13.  LLNL-CONF-750770
 
