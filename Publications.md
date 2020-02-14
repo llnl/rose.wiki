@@ -43,6 +43,8 @@ Chunhua Liao, Pei-Hung Lin, Markus Schordan and Ian Karlin, [A Semantics-Driven 
 
 # 2017
 
+Chunhua Liao, Pei-Hung Lin, Joshua Asplund, Markus Schordan and Ian Karlin, [DataRaceBench: A Benchmark Suite for Systematic Evaluation of Data Race Detection Tools](https://github.com/LLNL/dataracebench/raw/master/docs/DataRaceBench-SC17.pdf), The International Conference for High Performance Computing, Networking, Storage and Analysis, Denver, CO, Nov. 12-17, 2017 (Best Paper Nominee).
+
 Tristan Vanderbruggen, John Cavazos, Chunhua Liao, Daniel J. Quinlan: Directive-based tile abstraction to distribute loops on accelerators. GPGPU@PPoPP 2017: 53-62
 
 # 2016
