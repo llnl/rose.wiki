@@ -383,7 +383,7 @@ The usual steps to retrieve information from AST are:
   * Please note: don't include any headers in the sample code. A header (#include <stdio.h> for example) can bring in thousands of nodes into AST.
 * use dotGeneratorWholeASTGraph to generate a detailed AST dot graph of the input code
 * use zgrviewer-0.8.2's run.sh to visualize the dot graph
-* visually/manually locate the information you want in the dot graph, understand what to look and where to look
+* visually/manually locate the information you want in the dot graph, understand what to look and where to look. Each edge has a label (e.g. parent). There is usally an access function correponding to each edge (e.g. get_parent()). So you can call a sequence of access functions to reach one node from an originating node. 
 
 * Some sample AST graphs are available at https://github.com/chunhualiao/rose-ast 
 
