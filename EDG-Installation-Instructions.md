@@ -1,8 +1,17 @@
 ROSE uses the Edison Design Group's software for parsing C/C++.
 
-This is a proprietary parser, although EDG does provide source code licenses. ROSE can use either the EDG source code, or precompiled EDG binaries that the ROSE team makes available. The precompiled EDG libraries depend on the ROSE version and your compiler, and ROSE's build system calculates the name of the EDG tarball and downloads it automatically when necessary.
+This is a proprietary parser, although EDG does provide source code licenses. ROSE can use either the EDG source code, or precompiled EDG binaries that the ROSE team makes available. The precompiled EDG libraries depend on the ROSE version and your compiler, and ROSE's build system calculates the name of the EDG tarball and downloads it automatically when necessary. If c/c++ support is not enabled then EDG is not required.
 
 Automatically calculating the EDG binary name and downloading it has two main modes of failure: either the system where you're running "make" lacks an Internet connection, or your system calculated that it needs a version of EDG which is not available for download. These failure modes can occur both at once also.
+
+# Currently Distributed Binaries
+
+The compilers we distribute binaries for changes as we deprecate support for old compilers and add new ones. There is a set of binaries for each ROSE version that remain available for download. This means that if we no longer distribute binaries for an older compiler there will still be binaries available for that compiler that go along with older versions of ROSE.
+
+The following is a list of compilers which we currently release binaries for. Minor version of the listed compiler versions are also supported.
+
+* GNU
+    * Versions: 4.9, 5, 6, 7, 8
 
 # Installing EDG binaries without an Internet connection
 
