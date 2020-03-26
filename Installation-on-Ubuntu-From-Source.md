@@ -85,3 +85,12 @@ Finally, ROSE is compiled by running `make`. The commands above install and chec
 ```
 make install-tools -j${NUM_PROCESSORS}
 ```
+# Notes for Fortran support
+
+While it can’t pass all tests for now it can work. To the github installation instructions add the following to the initial setup
+```
+apt install gfortran openjdk-8-jdk default-jre
+export LD_LIBRARY_PATH=/usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/server/:$LD_LIBRARY_PATH
+```
+
+Then add fortran to enabled languages and the `–with-java` flag.
