@@ -8,7 +8,7 @@ The following code section shows all the command required to install ROSE, we wi
 ```
 #Initial Setup ------------------------------------------------------------------
 apt-get update -y
-apt-get install -y git wget make automake libtool gcc g++ libboost-all-dev flex bison ghostscript
+apt-get install -y git wget make automake libtool gcc g++ libboost-all-dev flex bison ghostscript iputils-ping
 export ROSE_HOME=/path/to/ROSE/HOME
 export NUM_PROCESSORS=10 #Assume 16gb of RAM
 
