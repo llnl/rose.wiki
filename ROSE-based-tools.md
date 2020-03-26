@@ -23,10 +23,11 @@ Binary analysis tools all show a Unix-style man page when invoked with "--help".
 |-------------|------------|------------|
 | astDiffBinary | ROSE | Computes various edit distance metrics to measure the distance between two binary functions. |
 | bat-ana | Megachiropteran | This tool runs the initial steps needed by almost all other analysis tools: parsing ELF and PE containers, initializing simulated virtual memory; deciding which addresses are instructions and decoding them; partitioning decoded addresses into basic blocks and functions; generating the global control flow graph (CFG) and address usage map (AUM); optionally running post-partitioning analyses such as may-return, stack-delta, calling-convention, etc. The results are saved in a binary analysis state file (*.rba) that can be read by other tools. |
-|bat-arraybounds | Megachiropteran | Statically analyzes binaries to find out-of-bound reads and writes for arrays. |
+|bat-arraybounds | Megachiropteran | Statically analyzes binaries to find out-of-bound reads and writes for arrays. Moved to bat-modelchecker on 2019-12-06. |
 | bat-cc | Megachiropteran | This tool runs the ROSE calling-convention analysis and either reports the results or inserts them into the binary analysis state file. |
 | bat-cfg | Megachiropteran | Prints various kinds of control flow graphs, such as the global CFG, function CFGs, or region CFGs. It can show the CFG in human readable format or as GraphViz output and has numerous switches for controlling the style. |
 | bat-cg | Megachiropteran | Prints information about the function call graph. It can show human-readable information about individual functions (the function's callers and callees), or it can produce GraphViz output of the entire call graph. |
+| bat-conc | Megachiropteran | Binary concolic testing tool added 2019-12-05. |
 | bat-container | Megachiropteran | Prints information about ELF and PE containers. |
 | bat-dis | Megachiropteran | Disassembly lister. This tool reads a binary analysis state file and produces assembly listings. It has numerous switches to control the format of the output. Note that ROSE listings are intended for human consumption and it generally doesn't work to feed them into an assembler to produce a new binary. |
 | bat-dis-simple | Megachiropteran | Similar to bat-dis but all command-line switches default to values that produce a simplified assembly listing. |
@@ -38,7 +39,9 @@ Binary analysis tools all show a Unix-style man page when invoked with "--help".
 | bat-lsd | Megachiropteran | Reads a binary analysis state file and lists information about each static data block. |
 | bat-lsf | Megachiropteran | Reads a binary analysis state file and lists information about each function. The output is intended to be in a format that's easily used by other tools. |
 | bat-mem | Megachiropteran | Reads a binary analysis state file and shows information about the simulated virtual memory. The memory can be output in a variety of formats such as raw memory dumps with a text index file, Motorola S-Records, Intel HEX files, hexdump-style output, etc. |
-| bat-nullptr | Megachiropteran | Static analysis to find possible null pointer dereferences and the inputs that would cause such an execution path to be taken. |
+| bat-modelchecker | Megachiropteran | Various model checking analyses such as null pointer dereference, static array out-of-bounds, and uninitialized variables. Added 2019-12-06. |
+| bat-nullptr | Megachiropteran | Static analysis to find possible null pointer dereferences and the inputs that would cause such an execution path to be taken. Moved to bat-modelchecker on 2019-12-06. |
+| bat-path | Megachiropteran | Path feasibility tool. Added 2020-03-13. |
 | bat-prop | Megachiropteran | Prints various properties about a specimen in an output format intended to be used by shell scripts. |
 | bat-reachable | Megachiropteran | Computes reachability information through the global control flow graph. |
 | bat-stack-deltas | Megachiropteran | Reads a binary analysis state file, runs the stack delta analysis for functions where it hasn't already been run (in parallel), and reports the results in a format that's easy for other tools to read. The output consists of memory address intervals for instruction sequences and how their incoming and outgoing stack pointers relate to the initial stack pointer at the start of the function. This is useful for unwinding call frames when there's no frame pointer register. |
