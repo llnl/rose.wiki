@@ -85,7 +85,7 @@ Finally, ROSE is compiled by running `make`. The commands above install and chec
 ```
 make install-tools -j${NUM_PROCESSORS}
 ```
-# Notes for Fortran support
+## Notes for Fortran support
 
 While it can’t pass all tests for now it can work. To the github installation instructions add the following to the initial setup
 ```
