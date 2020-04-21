@@ -18,6 +18,7 @@ We collect a list of frequently asked questions about ROSE, mostly from the rose
      * [Can ROSE compile C++ Boost library?](#can-rose-compile-c-boost-library)
 * [AST](#ast)
      * [How to find XYZ in AST?](#how-to-find-xyz-in-ast)
+     * [How to visiualize the AST?]
      * [How to get children of an AST node?](#how-to-get-children-of-an-ast-node)
      * [How to filter out header files from AST traversals?](#how-to-filter-out-header-files-from-ast-traversals)
      * [Should SgIfStmt::get_true_body() return SgBasicBlock?](#should-sgifstmtget_true_body-return-sgbasicblock)
@@ -386,6 +387,18 @@ The usual steps to retrieve information from AST are:
 * visually/manually locate the information you want in the dot graph, understand what to look and where to look. Each edge has a label (e.g. parent). There is usally an access function correponding to each edge (e.g. get_parent()). So you can call a sequence of access functions to reach one node from an originating node. 
 
 * Some sample AST graphs are available at https://github.com/chunhualiao/rose-ast 
+
+### How to visiualize the AST?
+
+There are two DOT Graph generators that are built by default as part of ROSE.  (We use zgrviewer to view the restuling DOT graph) They are built by default and reside in exampleTransaltors/DOTGenerator and get installed in $ROSE_HOME/bin.
+
+dotGenerator: Only shows major node types, but gives a lot of detail on each node.
+
+dotGeneratorWholeASTGraph: Lists every node with type specific shapes and colors.  But what it generates for C++ by default is too large for zgrviewer to display, even for the smallest example.  You need to pass: -DSKIP_ROSE_BUILTIN_DECLARATIONS
+example: $ROSE_HOME/bin/dotGeneratorWholeASTGraph -DSKIP_ROSE_BUILTIN_DECLARATIONS input.cpp
+
+You can also generate a whole AST from inside your program, which gives a little more control.  You can set the size of the graph, or a few other details.  There is no function to generate a subgraph though, as that's a bit tricky to define.  See the APIs in utility_functions.h and wholeAST_API.h.
+
 
 ### How to get children of an AST node?
 
