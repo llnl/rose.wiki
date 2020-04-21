@@ -388,7 +388,7 @@ The usual steps to retrieve information from AST are:
 
 * Some sample AST graphs are available at https://github.com/chunhualiao/rose-ast 
 
-### How to visiualize the AST?
+### How to visualize the AST?
 
 There are two DOT Graph generators that are built by default as part of ROSE.  (We use zgrviewer to view the restuling DOT graph) They are built by default and reside in exampleTransaltors/DOTGenerator and get installed in $ROSE_HOME/bin.
 
