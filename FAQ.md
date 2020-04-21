@@ -18,7 +18,7 @@ We collect a list of frequently asked questions about ROSE, mostly from the rose
      * [Can ROSE compile C++ Boost library?](#can-rose-compile-c-boost-library)
 * [AST](#ast)
      * [How to find XYZ in AST?](#how-to-find-xyz-in-ast)
-     * [How to visiualize the AST?]
+     * [How to visualize the AST?](#how-to-visualize-the-ast)
      * [How to get children of an AST node?](#how-to-get-children-of-an-ast-node)
      * [How to filter out header files from AST traversals?](#how-to-filter-out-header-files-from-ast-traversals)
      * [Should SgIfStmt::get_true_body() return SgBasicBlock?](#should-sgifstmtget_true_body-return-sgbasicblock)
