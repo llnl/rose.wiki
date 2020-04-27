@@ -72,6 +72,8 @@ This step generates the Makefile for the specific configuration of ROSE that we 
  * specify location of Boost:            `--with-boost=/usr'
  * specify location of Boost lib:        `--with-boost-libdir=/usr/lib/x86_64-linux-gnu`
 
+You can optionally add debug symbols to ROSE by using the configure option `--with-CXX_DEBUG="-g"`. This will increase the size and time of a ROSE install.
+
 More information about configure options can be found by running `${ROSE_HOME}/src/configure --help`.
 
 
