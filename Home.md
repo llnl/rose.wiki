@@ -24,10 +24,3 @@ These resources are no longer maintained and may be out of date, but still conta
   * Developer's Guide ([pdf](http://rosecompiler.org/uploads/ROSE_DeveloperInstructions.pdf))
   * User Manaual ([pdf](http://rosecompiler.org/uploads/ROSE-UserManual.pdf))
   * General Tutorials ([pdf](http://rosecompiler.org/uploads/ROSE-Tutorial.pdf))
-
-### Latest versions
-
-|   Branch    |  Version    |    Date    |
-| ----------- | ---------   | ---------- |
-| **release** | v0.9.12.0   | 10/27/2019 |
-| **develop** | v0.9.12.19  | 10/8/2019  |
