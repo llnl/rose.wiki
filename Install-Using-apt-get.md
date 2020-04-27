@@ -1,4 +1,4 @@
-Use the commands below for the **experimental** installation of ROSE pre-built binaries packages using apt-get on Ubuntu:18.04. The rose-development archive is periodically updated based on the current development version while the rose-stable archive is updated upon release. These packages are configured to support c,c++, and binaries. The `rose` package includes the core rose libraries that are installed by a `make install-core`. The `rose-tools` package includes the tools installed by `make install-tools` and will also install the `rose` package dependency.
+Use the commands below for the **experimental** installation of ROSE pre-built binaries packages using apt-get on Ubuntu 18.04 and 20.04. The rose-development archive is periodically updated based on the current development version while the rose-stable archive is updated upon release. These packages are configured to support c,c++, and binaries. The `rose` package includes the core rose libraries that are installed by a `make install-core`. The `rose-tools` package includes the tools installed by `make install-tools` and will also install the `rose` package dependency.
 ```
 sudo apt-get install software-properties-common
 sudo add-apt-repository ppa:rosecompiler/rose-development # Replace rose-development with rose-stable for release version
@@ -8,7 +8,7 @@ sudo apt-get install rose-tools # Optional: Installs ROSE tools in addition to R
 See [below](https://github.com/rose-compiler/rose/wiki/Install-Using-apt-get#using-behind-firewall) for additional instructions when installing behind some firewalls like at LLNL.
 
 ### GCC and Boost
-This package uses the default system version of GCC and Boost which for Ubuntu 18.04 is GCC 7 and Boost 1_65_1.
+This package uses the default system version of GCC and Boost which for Ubuntu 18.04 is GCC 7 and Boost 1_65_1 and for Ubuntu 20.04 is GCC 9 and Boost 1_71_0.
 
 ### What was installed
 You can get a list of installed ROSE tools by running the following command. 
@@ -36,10 +36,17 @@ ERROR: '~rosecompiler' user or team does not exist.
 ``` 
 When this happens you need to add the repository to the sources list directly. Add one of the following lines to `/etc/apt/sources.list`
 ```
+#For Ubuntu 18.04
 #For development archive
 deb http://ppa.launchpad.net/rosecompiler/rose-development/ubuntu bionic main
 #For release archive
 deb http://ppa.launchpad.net/rosecompiler/rose-stable/ubuntu bionic main
+
+#For Ubuntu 20.04
+#For development archive
+deb http://ppa.launchpad.net/rosecompiler/rose-development/ubuntu focal main
+#For release archive
+deb http://ppa.launchpad.net/rosecompiler/rose-stable/ubuntu focal main
 ```
 Then run `sudo apt-get update` and `sudo apt-get install rose`.
 
@@ -67,10 +74,17 @@ sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys DF61639161C9A719
 ```
 Then one of the following lines to the file `/etc/apt/sources.list`.
 ```
+#For Ubuntu 18.04
 #For development archive
 deb http://ppa.launchpad.net/rosecompiler/rose-development/ubuntu bionic main
 #For release archive
 deb http://ppa.launchpad.net/rosecompiler/rose-stable/ubuntu bionic main
+
+#For Ubuntu 20.04
+#For development archive
+deb http://ppa.launchpad.net/rosecompiler/rose-development/ubuntu focal main
+#For release archive
+deb http://ppa.launchpad.net/rosecompiler/rose-stable/ubuntu focal main
 ```
 Then finish by running the following commands.
 ```
