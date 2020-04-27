@@ -5,11 +5,11 @@
  * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
 ### [How to Set Up ROSE](https://github.com/rose-compiler/rose/wiki/How-to-Set-Up-ROSE)
    * Binary Installation:
-      * [Ubuntu 18.04 Install Using apt-get](https://github.com/rose-compiler/rose/wiki/Install-Using-apt-get)
-      * [CentOS/Red Hat 7 Install Using yum](https://github.com/rose-compiler/rose/wiki/Install-Using-yum)
+      * [Ubuntu 18.04 and 20.04 Install Using apt-get](https://github.com/rose-compiler/rose/wiki/Install-Using-apt-get)
+      * [CentOS/Red Hat 7 and 8 Install Using yum](https://github.com/rose-compiler/rose/wiki/Install-Using-yum)
    * From Source: 
       * General ROSE installation instructions: [Install Rose From Source](https://github.com/rose-compiler/rose/wiki/Install-Rose-From-Source).
-     * System specific instructions: [Ubuntu](https://github.com/rose-compiler/rose/wiki/Installation-on-Ubuntu-From-Source), [CentOS](https://github.com/rose-compiler/rose/wiki/Installation-on-CentOS-From-Source)
+     * System specific instructions: [Ubuntu 18.04/20.04](https://github.com/rose-compiler/rose/wiki/Installation-on-Ubuntu-From-Source), CentOS [7](https://github.com/rose-compiler/rose/wiki/Installation-on-CentOS-From-Source) [8](https://github.com/rose-compiler/rose/wiki/Installation-on-CentOS-8-From-Source)
      * [Source Install Using Spack](https://github.com/rose-compiler/rose/wiki/Source-Install-Using-Spack)
      * Windows 10 supports Ubuntu through [the Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about). You can install Ubuntu as a Windows App and then [install ROSE inside Ubuntu](https://github.com/rose-compiler/rose/wiki/Installation-on-Ubuntu-From-Source).
 ### How to Get Started Using ROSE
