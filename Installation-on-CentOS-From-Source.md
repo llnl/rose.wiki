@@ -172,6 +172,8 @@ This step generates the Makefile for the specific configuration of ROSE that we 
  * enable only C/C++ and binary support: `--enable-languages=c,c++`
  * specify location of Boost:            `--with-boost="${BOOST_ROOT}"`
 
+You can optionally add debug symbols to ROSE by using the configure option `--with-CXX_DEBUG="-g"`. This will increase the size and time of a ROSE install.
+
 More information about configure options can be found by running `${PREFIx}/rose/src/configure --help`.
 
 ### Compile 
