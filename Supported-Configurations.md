@@ -1,9 +1,9 @@
 # Building Rose From Source
 ROSE is in use and supported on the following:
 ### Operating Systems
-* Ubuntu 16.04, 18.04
-* Red Hat 6/7
-* CentOS 7
+* Ubuntu 16.04, 18.04, 20.04
+* Red Hat 6/7/8
+* CentOS 6/7/8
 * Toss 3.5 (LLNL Red Hat 7 derivative)
 
 ### Compilers
@@ -20,6 +20,8 @@ ROSE is in use and supported on the following:
 * 1.64.0
 * 1.65.1
 * 1.67.0
+* 1.69.0
+* 1.70.0
 
 ### Known Working Combinations
 * CentOS 7 - GCC 7.4 - Boost 1.67
