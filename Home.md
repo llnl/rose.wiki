@@ -12,6 +12,7 @@
      * System specific instructions: [Ubuntu 18.04/20.04](https://github.com/rose-compiler/rose/wiki/Installation-on-Ubuntu-From-Source), CentOS [7](https://github.com/rose-compiler/rose/wiki/Installation-on-CentOS-From-Source) [8](https://github.com/rose-compiler/rose/wiki/Installation-on-CentOS-8-From-Source)
      * [Source Install Using Spack](https://github.com/rose-compiler/rose/wiki/Source-Install-Using-Spack)
      * Windows 10 supports Ubuntu through [the Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about). You can install Ubuntu as a Windows App and then [install ROSE inside Ubuntu](https://github.com/rose-compiler/rose/wiki/Installation-on-Ubuntu-From-Source).
+     * [Install ROSE with Clang as frontend](https://github.com/rose-compiler/rose/wiki/Install-ROSE-with-Clang-as-frontend)
 ### How to Get Started Using ROSE
  * [For Users of ROSE-based Tools](https://github.com/rose-compiler/rose/wiki/Using-ROSE-Based-Tools)
  * [For Developers of ROSE-based Tools](https://github.com/rose-compiler/rose/wiki/Developing-ROSE-based-Tools)
