@@ -48,7 +48,7 @@ mv boost_1_67_0 src
 cd src
 
 ./bootstrap.sh --prefix="../install" --with-libraries=all 
-./b2 --prefix="../install" --std=c++11 install 
+./b2 --prefix="../install" -j${NUM_PROCESSORS} install 
 
 export LD_LIBRARY_PATH="${PREFIX}/boost/1_67_0/install/lib:${LD_LIBRARY_PATH}"
 export BOOST_ROOT="${PREFIX}/boost/1_67_0/install"
