@@ -115,7 +115,17 @@ make core -j6
 make install-core
 ```
 
-# 5. Docker
+# 5. Usage
+
+After building ROSE with Clang and setting up the environment variables, the following code could be executed to compile a program `foo.c`.
+As usual, other compilation parameters may be used accordingly.
+Clang frontend hasn't been fully supported in ROSE. Please check the latest source code of Clang module in ROSE [here](https://github.com/rose-compiler/rose/tree/develop/src/frontend/CxxFrontend/Clang).
+
+```bash
+rose-compiler foo.c
+```
+
+# 6. Docker
 
 Two docker images are created for quick usage.
 
