@@ -50,14 +50,14 @@ Generate a whole dot graph for func1.c using dotGeneratorWholeASTGraph. The resu
 ```
 dotGeneratorWholeASTGraph -c func1.c
 ```
-# Generator a pdf output of AST
+# Generate a pdf output of AST
 Dot graphs cannot be easily visualized. So there is another tool to generate pdf file from large input files.
 Generate a pdf output for class.cpp using pdfGenerator. The result can be found in the [repo](https://github.com/chunhualiao/rose-ast/blob/master/class.cpp.pdf)
 ```
 pdfGenerator -c class.cpp
 ```
 
-# Generator a text output of AST
+# Generate a text output of AST
 textASTGenerator will pretty print AST horizontally into a text format. This is easier to view within a terminal. 
 ```
 textASTGenerator -c test_qualifiedName.cpp
@@ -134,7 +134,7 @@ Several functions are provided so you can call them from gdb to visualize any po
                 └──@0x7fffd7f2c3d8 SgExprListExp transformation 0:0
 
 
-*** To print a portion of AST into a text file
+*** To print a portion of AST into a text file named test.txt
 (gdb) up 10
 #48 0x00007ffff40dce69 in Unparser::unparseFile (this=0x7fffffff8c60, file=0x7fffeb786010, info=..., unparseScope=0x0) at ../../../sourcetree/src/backend/unparser/unparser.C:945
 (gdb) p SageInterface::printAST2TextFile(file,"test.txt")
