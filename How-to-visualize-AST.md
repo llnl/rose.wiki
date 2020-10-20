@@ -4,12 +4,17 @@ The goal of this tutorial is to learn how to use a few pre-built tools of ROSE t
 
 # Build/Install AST Tools
 
-First you need to build the pdf generator and dot graph generators.
+First you need to build the tools separatedly : 
 
 ```
 make -C $ROSE_BUILD/exampleTranslators/PDFGenerator install
 make -C $ROSE_BUILD/exampleTranslators/DOTGenerator install
-make -C $ROSE_BUILD/exampleTranslators/textASTGenerator install
+make -C $ROSE_BUILD/exampleTranslators/defaultTranslator/textASTGenerator install
+
+#alternatively, you can build and install all rose-based tools
+
+make install-tools 
+
 ```
 
 # Obtain Example Input Codes
