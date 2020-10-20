@@ -9,6 +9,7 @@ First you need to build the pdf generator and dot graph generators.
 ```
 make -C $ROSE_BUILD/exampleTranslators/PDFGenerator install
 make -C $ROSE_BUILD/exampleTranslators/DOTGenerator install
+make -C $ROSE_BUILD/exampleTranslators/textASTGenerator install
 ```
 
 # Obtain Example Input Codes
