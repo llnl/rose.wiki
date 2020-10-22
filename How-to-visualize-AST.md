@@ -9,7 +9,7 @@ First you need to build the tools separatedly :
 ```
 make -C $ROSE_BUILD/exampleTranslators/PDFGenerator install
 make -C $ROSE_BUILD/exampleTranslators/DOTGenerator install
-make -C $ROSE_BUILD/exampleTranslators/defaultTranslator/textASTGenerator install
+make -C $ROSE_BUILD/exampleTranslators/defaultTranslator install
 
 #alternatively, you can build and install all rose-based tools
 
