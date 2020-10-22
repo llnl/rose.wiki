@@ -13,7 +13,7 @@ make -C $ROSE_BUILD/exampleTranslators/defaultTranslator install
 
 #alternatively, you can build and install all rose-based tools
 
-make install-tools 
+make -C $ROSE_BUILD install-tools 
 
 ```
 
