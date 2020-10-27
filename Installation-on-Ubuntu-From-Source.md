@@ -22,7 +22,7 @@ cd ${ROSE_HOME}/src
 mkdir ${ROSE_HOME}/build
 cd $ROSE_HOME/build
 ${ROSE_HOME}/src/configure --prefix=${ROSE_HOME}/install \
-                  --enable-languages=c,c++,binaries \
+                  --enable-languages=c,c++ \
                   --with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu 
 
 #Compile ------------------------------------------------------------------------
@@ -68,8 +68,8 @@ ${ROSE_HOME}/src/configure --prefix=${ROSE_HOME}/install \
 ```
 This step generates the Makefile for the specific configuration of ROSE that we want to install. The arguments to the configure script are:
  * specify the installation directory:   `--prefix=${ROSE_HOME}/install`
- * enable only C/C++ and binary support: `--enable-languages=c,c++,binaries`
- * specify location of Boost:            `--with-boost=/usr'
+ * enable only C/C++ support:            `--enable-languages=c,c++`
+ * specify location of Boost:            `--with-boost=/usr`
  * specify location of Boost lib:        `--with-boost-libdir=/usr/lib/x86_64-linux-gnu`
 
 You can optionally add debug symbols to ROSE by using the configure option `--with-CXX_DEBUG="-g"`. This will increase the size and time of a ROSE install.
