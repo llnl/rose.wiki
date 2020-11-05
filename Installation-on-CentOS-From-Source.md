@@ -20,7 +20,7 @@ export NUM_PROCESSORS=10 #Assume 16gb of RAM
 cd $PREFIX
 mkdir -p gcc/7.4.0/build
 cd gcc/7.4.0
-wget -nv https://bigsearcher.com/mirrors/gcc/releases/gcc-7.4.0/gcc-7.4.0.tar.gz
+wget -nv ftp://ftp.gnu.org/gnu/gcc/gcc-7.4.0/gcc-7.4.0.tar.gz
 tar xf gcc-7.4.0.tar.gz
 rm -f gcc-7.4.0.tar.gz
 mv gcc-7.4.0 src
@@ -100,7 +100,7 @@ The default gcc for CentOS is a legacy compiler for ROSE which we no longer supp
 cd $PREFIX
 mkdir -p gcc/7.4.0/build
 cd gcc/7.4.0
-wget -nv https://bigsearcher.com/mirrors/gcc/releases/gcc-7.4.0/gcc-7.4.0.tar.gz
+wget -nv ftp://ftp.gnu.org/gnu/gcc/gcc-7.4.0/gcc-7.4.0.tar.gz
 tar xf gcc-7.4.0.tar.gz
 rm -f gcc-7.4.0.tar.gz
 mv gcc-7.4.0 src
