@@ -61,4 +61,4 @@ export BOOST_ROOT="${PREFIX}/boost_1_67_0/install"
 ```
 # Install ROSE
 
-To finish installing rose see [configuring ROSE](https://github.com/rose-compiler/rose/wiki/Configuration)
+To finish installing rose see [configuring ROSE](https://github.com/rose-compiler/rose/wiki/Configuring-ROSE)
