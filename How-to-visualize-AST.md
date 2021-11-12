@@ -65,6 +65,9 @@ pdfGenerator -c class.cpp
 
 # Generate a text output of AST
 textASTGenerator will pretty print AST horizontally into a text format. This is easier to view within a terminal. 
+
+Again, you first need to install the tool by typing : make -C $ROSE_BUILD install-tools  . 
+
 ```
 textASTGenerator -c test_qualifiedName.cpp
 
