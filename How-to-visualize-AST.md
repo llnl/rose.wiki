@@ -1,25 +1,31 @@
 # Overview
 
-The goal of this tutorial is to learn how to use a few pre-built tools of ROSE to generate dot graphs of AST. AST stands for Abstract Syntax Tree, which is the internal tree representation of an input source code. Getting familiar with AST is the first step to develop program analysis and translation tools operating on AST. It is best to use programs that do not include header files as these will significantly increase the size of the tree and make it harder to understand. All example ASTs can be found in the [repo](https://github.com/chunhualiao/rose-ast). 
+The goal of this tutorial is to learn how to use a few pre-built tools of ROSE to generate visualizations of the ROSE AST. AST stands for Abstract Syntax Tree, which is the internal tree representation of an input source code. Getting familiar with AST is the first step to develop program analysis and translation tools operating on AST. It is best to use programs that do not include header files as these will significantly increase the size of the tree and make it harder to understand. All example ASTs can be found in the [repo](https://github.com/chunhualiao/rose-ast). 
 
-# Build/Install AST Tools
+There are two kinds of tools covered here, (1) the produces dot graphs and (2) produces ASCII output.
 
-First you need to build the tools separatedly : 
+# 1. DOT Graphs
+
+Note that the dot generation tools we initially suggest do not visualize the entire tree, because that's usually too large to be useful, but if you need the whole thing, that will be covered in dotGeneratorWholeASTGraph.
+
+## Build/Install AST Tools
+
+First you need to build the tools, you can do this either by building them all together at once:
+```
+make -C $ROSE_BUILD install-tools 
+```
+
+or separately: 
 
 ```
 make -C $ROSE_BUILD/exampleTranslators/PDFGenerator install
 make -C $ROSE_BUILD/exampleTranslators/DOTGenerator install
 make -C $ROSE_BUILD/exampleTranslators/defaultTranslator install
-
-#alternatively, you can build and install all rose-based tools
-
-make -C $ROSE_BUILD install-tools 
-
 ```
 
-# Obtain Example Input Codes
+## Obtain Example Input Codes
 
-Next clone and enter the rose-ast git repo.
+If you already have a source file you want to visualize, you can use that.  But if you're learning you can use some of our examples by cloning the rose-ast git repo.
 ```
 git clone https://github.com/chunhualiao/rose-ast.git
 cd rose-ast
@@ -37,7 +43,7 @@ The command line above should generate an output like
 ```
 /opt/install/rose_install/bin/rose-compiler
 ```
-# Generate a simple dot graph for an input file
+## Generate a simple dot graph for an input file
 
 rose-ast already stores dot graphs and their pdf and png versions for a set of C/CPP/Fortran files. You can browse these files int the [repo](https://github.com/chunhualiao/rose-ast) or generate them yourself.
 
@@ -50,7 +56,7 @@ Generate a simple dot graph for func1.c using dotGenerator which.
 ```
 dotGenerator -c func1.c
 ```
-# Generate a whole dot graph for an input file
+## Generate a whole dot graph for an input file
 A whole AST dot graph contains more information related to symbol tables, types, etc.
 Generate a whole dot graph for func1.c using dotGeneratorWholeASTGraph. The result can be seen [here](https://github.com/chunhualiao/rose-ast/blob/master/func1.c_WholeAST.dot.pdf).
 ```
@@ -64,7 +70,9 @@ pdfGenerator -c class.cpp
 ```
 
 # Generate a text output of AST
-textASTGenerator will pretty print AST horizontally into a text format. This is easier to view within a terminal. 
+textASTGenerator will pretty print AST horizontally into a text format. This is easier to view within a terminal and sometimes clearer for larger trees.  
+
+Note that after the AST, it prints "Types encountered ...." and lists all the types referenced in the AST.  So, you are most likely looking for information in the top of the file.
 
 Again, you first need to install the tool by typing : make -C $ROSE_BUILD install-tools  . 
 
@@ -124,27 +132,4 @@ cat test_qualifiedName.cpp.AST.txt
             ├── NULL
             ├── NULL
             └── NULL
-```
-Several functions are provided so you can call them from gdb to visualize any portion of AST
-
-```
-*** To print a portion of AST to the screen
-
-(gdb) up
-#7  0x00007ffff418ab5d in Unparse_ExprStmt::unparseExprStmt (this=0x1a1bf950, stmt=0x7fffda63ce30, info=...) at ../../../sourcetree/src/backend/unparser/CxxCodeGeneration/unparseCxx_statements.C:9889
-
-(gdb) p SageInterface::printAST(stmt)
-└──@0x7fffda63ce30 SgExprStatement transformation 0:0
-    └──@0x7fffd8488790 SgFunctionCallExp transformation 0:0
-        ├──@0x7fffe6211910 SgMemberFunctionRefExp transformation 0:0
-        └──@0x7fffd7f2c370 SgExprListExp transformation 0:0
-            └──@0x7fffd8488720 SgFunctionCallExp transformation 0:0
-                ├──@0x7fffe6211988 SgMemberFunctionRefExp transformation 0:0
-                └──@0x7fffd7f2c3d8 SgExprListExp transformation 0:0
-
-
-*** To print a portion of AST into a text file named test.txt
-(gdb) up 10
-#48 0x00007ffff40dce69 in Unparser::unparseFile (this=0x7fffffff8c60, file=0x7fffeb786010, info=..., unparseScope=0x0) at ../../../sourcetree/src/backend/unparser/unparser.C:945
-(gdb) p SageInterface::printAST2TextFile(file,"test.txt")
 ```
