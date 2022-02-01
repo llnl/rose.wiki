@@ -63,7 +63,7 @@ You then need to generate the configure files inside of the source tree by runni
 mkdir ${ROSE_HOME}/build
 cd ${ROSE_HOME}/build
 ${ROSE_HOME}/src/configure --prefix=${ROSE_HOME}/install \
-                  --enable-languages=c,c++,binaries \
+                  --enable-languages=c,c++ \
                   --with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu 
 ```
 This step generates the Makefile for the specific configuration of ROSE that we want to install. The arguments to the configure script are:
