@@ -21,8 +21,10 @@ cd ${ROSE_HOME}/src
 #Configure ----------------------------------------------------------------------
 mkdir ${ROSE_HOME}/build
 cd $ROSE_HOME/build
+#binaries can be added to --enable-languages for Ubuntu 20.04.
+#See note below for insturctions on building binaries on Ubuntu 18.04
 ${ROSE_HOME}/src/configure --prefix=${ROSE_HOME}/install \
-                  --enable-languages=c,c++ \
+                  --enable-languages=c,c++ \ 
                   --with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu 
 
 #Compile ------------------------------------------------------------------------
@@ -62,6 +64,8 @@ You then need to generate the configure files inside of the source tree by runni
 ```
 mkdir ${ROSE_HOME}/build
 cd ${ROSE_HOME}/build
+#binaries can be added to --enable-languages for Ubuntu 20.04.
+#See note below for insturctions on building binaries on Ubuntu 18.04
 ${ROSE_HOME}/src/configure --prefix=${ROSE_HOME}/install \
                   --enable-languages=c,c++ \
                   --with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu 
@@ -96,3 +100,32 @@ export LD_LIBRARY_PATH=/usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/server/:$
 ```
 
 Then add fortran to enabled languages and the `–with-java` flag.
+
+## Notes for Binary Analysis
+
+To enable binary analysis on Ubuntu 20.04 add `binaries` the the enable languages list. On Ubuntu 18.04 the default boost in not compatible with ROSE so a different boost must be used. See below for instructions on building boost and the modified ROSE configure.
+
+```
+#Build Boost --------------------------------------------------------------------
+export PREFIX=/path/to/boost/install/location
+cd "${PREFIX}"
+mkdir -p boost/1_67_0
+
+cd boost/1_67_0
+wget -nv https://sourceforge.net/projects/boost/files/boost/1.67.0/boost_1_67_0.tar.bz2/download -O boost_1_67_0.tar.bz2
+tar jxf boost_1_67_0.tar.bz2
+rm -f boost_1_67_0.tar.bz2
+mv boost_1_67_0 src
+cd src
+
+./bootstrap.sh --prefix="../install" --with-libraries=all 
+./b2 --prefix="../install" -j${NUM_PROCESSORS} install 
+
+export LD_LIBRARY_PATH="${PREFIX}/boost/1_67_0/install/lib:${LD_LIBRARY_PATH}"
+export BOOST_ROOT="${PREFIX}/boost/1_67_0/install"
+
+#Updated ROSE configure
+${ROSE_HOME}/src/configure --prefix=${ROSE_HOME}/install \
+                  --enable-languages=c,c++,binaries \ 
+                  --with-boost=$BOOST_ROOT
+```
