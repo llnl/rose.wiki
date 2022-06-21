@@ -11,7 +11,7 @@ The compilers we distribute binaries for changes as we deprecate support for old
 The following is a list of compilers which we currently release binaries for. Minor version of the listed compiler versions are also supported.
 
 * GNU
-    * Versions: 4.9, 5, 6, 7, 8
+    * Versions: 6, 7, 8, 9, 10
 
 # Installing EDG binaries without an Internet connection
 
