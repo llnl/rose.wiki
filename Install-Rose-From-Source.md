@@ -57,3 +57,16 @@ make install-core -j${NUM_PROCESSORS}
 make check-core -j${NUM_PROCESSORS}
 ```
 The final steps are to run `make core`, `make install-core`, and `make check-core`. This will install the rose core libraries without any tools. Running  `make`, `make install`, and `make core` will make all tools as well which takes significantly more time.
+
+### Setup Environment Variables
+For example, if you use bash, you can use the settings: 
+```
+ROSE_INS=/home/path/to/rose/install
+export ROSE_INS
+
+PATH=$ROSE_INS/bin:$PATH
+export PATH
+
+LD_LIBRARY_PATH=$ROSE_INS/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH
+```
