@@ -4,7 +4,7 @@ In this tutorial, we show how to build ROSE Compiler on Ubuntu 18.04. These inst
 You can follow the [Install Using apt-get](https://github.com/rose-compiler/rose/wiki/Install-Using-apt-get) instructions to install pre-built binaries for Ubuntu 18.04, without building from source files.  
 
 # From source code
-The following code section shows all the command required to install ROSE, we will go into more detail in the following sections. If you are not running as root in a docker image do not forget to add `sudo` to the apt-get lines in order to install dependencies. Finally, you only need the last line if you interested into one of the ROSE's tool maintained internally.
+The following code section shows all the command required to install ROSE, we will go into more detail in the following sections. If you are not running as root in a docker image do not forget to add `sudo` to the apt-get lines in order to install dependencies. Make sure to set the value for NUM_PROCESSORS and ROSE_HOME to values appropriate for your system. Finally, you only need the last line if you interested into one of the ROSE's tool maintained internally.
 ```
 #Initial Setup ------------------------------------------------------------------
 apt-get update -y
@@ -14,7 +14,7 @@ export NUM_PROCESSORS=10 #Assume 16gb of RAM
 
 #Download ROSE ------------------------------------------------------------------
 mkdir -p ${ROSE_HOME}
-git clone -b release https://github.com/rose-compiler/rose.git ${ROSE_HOME}/src
+git clone -b weekly https://github.com/rose-compiler/rose.git ${ROSE_HOME}/src
 cd ${ROSE_HOME}/src
 ./build
 
