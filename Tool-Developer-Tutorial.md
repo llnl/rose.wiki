@@ -29,7 +29,7 @@ A few important things to notice about the code:
 * The function `AstTests::runAllTests(project);` can be run before or after any transformations to ensure the AST remains valid.
 * When transforming code, the call `backend(project)` generates source code based on the AST and calls the backend compiler. If you are writing an analysis tool, this call is not necessary.
 
-The IdentityTranslator can be used as a staring point for developing most tools by adding any transformation or analysis before the call to `backend`.
+The IdentityTranslator can be used as a starting point for developing most tools by adding any transformation or analysis before the call to `backend`.
 
 # Print Scope Information
 This analysis tool will traverse the AST and print out the scope information for nodes that have scope. The code can be seen below and is located in the ROSE repository at `${ROSE_SRC}/tutorials/scopeInformation.C`.
