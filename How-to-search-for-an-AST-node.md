@@ -1,7 +1,7 @@
 # Searching AST
 When using any of the methods of searching the AST It is usually a good idea to
 * separate the searching step from the translation step so one search (traversal) can be reused by all sorts of translations.
-* When designing the order of searching and translation, be careful about if the translation will negatively impact on the searching
+* When designing the order of searching and translation, be careful about whether the translation will negatively impact on the searching:
   * Avoid pre-order traversal since you may end up modifying AST nodes to be visited later on, similar to the effect of iterator invalidation.
   * Use post-order, or reverse order of pre-order for your traversal hooked up with translation
 
