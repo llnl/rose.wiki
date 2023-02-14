@@ -67,7 +67,7 @@ for(RoseAst::iterator i = ast.begin(); i != ast.end(); ++i) {
 ```
 
 # Skip Header Files
-Often times you are only interested in searching through a users code and not include the header files or compiler generated code when searching the AST. You can use the following code to determine if the source of the an AST node was the users code.
+Often times, you are only interested in searching through a user's code, and not include the header files or compiler generated code when searching the AST. You can use the following code to determine if the source of the an AST node was the user's code.
 ```c++
 bool isUserNode(SgNode* node){
       //check if header file
