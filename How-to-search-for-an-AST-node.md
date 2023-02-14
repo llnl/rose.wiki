@@ -2,12 +2,12 @@
 When using any of the methods of searching the AST It is usually a good idea to
 * separate the searching step from the translation step so one search (traversal) can be reused by all sorts of translations.
 * When designing the order of searching and translation, be careful about whether the translation will negatively impact the searching:
-  * Avoid pre-order traversal since you may end up modifying AST nodes to be visited later on, similar to the effect of iterator invalidation.
-  * Use post-order, or reverse order of pre-order for your traversal hooked up with translation
+  * Avoid pre-order traversal, since you may end up modifying AST nodes to be visited later on, similar to the effect of iterator invalidation.
+  * Use post-order, or reverse order of pre-order for your traversal, hooked up with translation.
 
 ### AST Query
 
-Node query returns a list of AST nodes in the same type which is often enough to do simple translations. The following code will generate a list of all nodes in the AST that are SgProgramHeaderStatement then iterate over that list.
+Node query returns a list of AST nodes of the same type, which is often enough to do simple translations. The following code will generate a list of all nodes in the AST that are SgProgramHeaderStatement, then iterate over that list.
 ```c++ 
 Rose_STL_Container<SgNode*> ProgramHeaderStatementList = NodeQuery::querySubTree (project,V_SgProgramHeaderStatement);
 for (Rose_STL_Container<SgNode*>::iterator i = ProgramHeaderStatementList.begin(); i != ProgramHeaderStatementList.end(); i++)
