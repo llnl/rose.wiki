@@ -7,7 +7,7 @@
    * Binary Installation:
       * [Ubuntu 18.04 and 20.04 Install Using apt-get](https://github.com/rose-compiler/rose/wiki/Install-Using-apt-get)
       * [CentOS/Red Hat 7 and 8 Install Using yum](https://github.com/rose-compiler/rose/wiki/Install-Using-yum)
-   * From Source: 
+   * Build From Source: 
       * General ROSE installation instructions: [Install Rose From Source](https://github.com/rose-compiler/rose/wiki/Install-Rose-From-Source).
      * System specific instructions:
        * [Ubuntu 18.04/20.04](https://github.com/rose-compiler/rose/wiki/Installation-on-Ubuntu-From-Source) 
