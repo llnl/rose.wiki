@@ -9,7 +9,10 @@
       * [CentOS/Red Hat 7 and 8 Install Using yum](https://github.com/rose-compiler/rose/wiki/Install-Using-yum)
    * From Source: 
       * General ROSE installation instructions: [Install Rose From Source](https://github.com/rose-compiler/rose/wiki/Install-Rose-From-Source).
-     * System specific instructions: [Ubuntu 18.04/20.04](https://github.com/rose-compiler/rose/wiki/Installation-on-Ubuntu-From-Source), CentOS [Redhat/Centos 7], (https://github.com/rose-compiler/rose/wiki/Installation-on-CentOS-From-Source) [Redhat/Centos 8](https://github.com/rose-compiler/rose/wiki/Installation-on-CentOS-8-From-Source)
+     * System specific instructions:
+       * [Ubuntu 18.04/20.04](https://github.com/rose-compiler/rose/wiki/Installation-on-Ubuntu-From-Source) 
+       * [Redhat/Centos 7](https://github.com/rose-compiler/rose/wiki/Installation-on-CentOS-From-Source) 
+       * [Redhat/Centos 8](https://github.com/rose-compiler/rose/wiki/Installation-on-CentOS-8-From-Source)
      * [Source Install Using Spack](https://github.com/rose-compiler/rose/wiki/Source-Install-Using-Spack)
      * Windows 10 supports Ubuntu through [the Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about). You can install Ubuntu as a Windows App and then [install ROSE inside Ubuntu](https://github.com/rose-compiler/rose/wiki/Installation-on-Ubuntu-From-Source).
      * [Install ROSE with Clang as frontend](https://github.com/rose-compiler/rose/wiki/Install-ROSE-with-Clang-as-frontend)
