@@ -5,7 +5,7 @@
    * From Source: 
       * General ROSE installation instructions: [Install Rose From Source](https://github.com/rose-compiler/rose/wiki/Install-Rose-From-Source).
      * System specific instructions: 
-       * [Ubuntu](https://github.com/rose-compiler/rose/wiki/Installation-on-Ubuntu-From-Source), 
+       * [Ubuntu 18.04/20.04](https://github.com/rose-compiler/rose/wiki/Installation-on-Ubuntu-From-Source), 
        * [CentOS/Redhat 7](https://github.com/rose-compiler/rose/wiki/Installation-on-CentOS-From-Source)
        * [CentOS/Redhat 8](https://github.com/rose-compiler/rose/wiki/Installation-on-CentOS-8-From-Source)
      * [Source Install Using Spack](https://github.com/rose-compiler/rose/wiki/Source-Install-Using-Spack)
