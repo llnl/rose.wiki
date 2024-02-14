@@ -76,6 +76,11 @@ Note that after the AST, it prints "Types encountered ...." and lists all the ty
 
 Again, you first need to install the tool by typing : make -C $ROSE_BUILD install-tools  . 
 
+More information at
+* https://en.wikibooks.org/wiki/ROSE_Compiler_Framework/Abstract_Syntax_Tree#Print_AST_as_horizontal_tree
+  
+
+
 ```
 textASTGenerator -c test_qualifiedName.cpp
 
