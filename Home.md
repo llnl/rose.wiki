@@ -21,6 +21,14 @@
  * [For Developers of ROSE-based Tools](https://github.com/rose-compiler/rose/wiki/Developing-ROSE-based-Tools)
  * [For Developers of ROSE Core libraries](https://github.com/rose-compiler/rose/wiki/Developing-ROSE-Core-Libraries)
 
+### Contributors
+
+Project Lead: Dan Quinlan
+
+Staff:  Chunhua Liao, Robb Matzke 
+
+Post-doc: 
+
 ### Community 
   * The ROSE [Wikibook](https://en.wikibooks.org/wiki/ROSE_Compiler_Framework) is the community editable documentation.
 ### Old Resources
