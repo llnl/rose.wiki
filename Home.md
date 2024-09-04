@@ -33,7 +33,7 @@ ROSE aims to be:
  * [For Developers of ROSE-based Tools](https://github.com/rose-compiler/rose/wiki/Developing-ROSE-based-Tools)
  * [For Developers of ROSE Core libraries](https://github.com/rose-compiler/rose/wiki/Developing-ROSE-Core-Libraries)
 
-### Contributors
+## Contributors
 
 Project Lead: Dan Quinlan
 
