@@ -61,4 +61,5 @@ These resources are no longer maintained and may be out of date, but still conta
   * Developer's Guide ([pdf](http://rosecompiler.org/uploads/ROSE_DeveloperInstructions.pdf))
   * User Manaual ([pdf](http://rosecompiler.org/uploads/ROSE-UserManual.pdf))
   * General Tutorials ([pdf](http://rosecompiler.org/uploads/ROSE-Tutorial.pdf))
+
 As a backup, they are also saved at https://github.com/rose-compiler/docs . 
