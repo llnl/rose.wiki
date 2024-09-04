@@ -8,11 +8,6 @@ ROSE aims to be:
 * A library (and set of associated tools) to quickly and easily apply compiler techniques to one's code in order to improve application performance and developer productivity.
 * A research and development compiler infrastructure for for writing custom source-to-source translators to perform source code transformations, analysis, and optimizations.
 
- * [ROSE main website](http://rosecompiler.org/)
- * [Publications](https://github.com/rose-compiler/rose/wiki/Publications)
- * [Recent News](https://github.com/rose-compiler/rose/wiki/Recent-News)
- * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
-
 ## Approach
 
 * Cutting-edge research on source- and high-level compiler analysis and optimization algorithms.
@@ -45,6 +40,13 @@ Project Lead: Dan Quinlan
 Staff:  Chunhua Liao, Robb Matzke 
 
 Post-doc: 
+
+## Links
+
+ * [ROSE main website](http://rosecompiler.org/)
+ * [Publications](https://github.com/rose-compiler/rose/wiki/Publications)
+ * [Recent News](https://github.com/rose-compiler/rose/wiki/Recent-News)
+ * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
 
 ## Community 
   * The ROSE [Wikibook](https://en.wikibooks.org/wiki/ROSE_Compiler_Framework) is the community editable documentation.
