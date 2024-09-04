@@ -37,7 +37,13 @@ ROSE aims to be:
 
 Project Lead: Dan Quinlan
 
-Staff:  Chunhua Liao, Robb Matzke 
+Staff (listed in alphabetical order by last name):  
+* Chunhua Liao 
+* Pei-Hung Lin 
+* Robb Matzke 
+* Matt Sottile 
+* Tristan Vanderbruggen 
+* Qing Yi
 
 Post-doc: 
 
