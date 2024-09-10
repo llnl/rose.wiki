@@ -38,6 +38,7 @@ ROSE aims to be:
 Project Lead: Dan Quinlan
 
 Staff (listed in alphabetical order by last name):  
+* Jim Leek
 * Chunhua Liao 
 * Pei-Hung Lin 
 * Robb Matzke 
