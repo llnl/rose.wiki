@@ -8,6 +8,22 @@ ROSE aims to be:
 * A library (and set of associated tools) to quickly and easily apply compiler techniques to one's code in order to improve application performance and developer productivity.
 * A research and development compiler infrastructure for for writing custom source-to-source translators to perform source code transformations, analysis, and optimizations.
 
+## Documentation
+
+Links
+ * [ROSE Doxgen API](http://rosecompiler.org/)
+ * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
+ * The ROSE [Wikibook](https://en.wikibooks.org/wiki/ROSE_Compiler_Framework) is the community editable documentation.
+
+Some docs are no longer maintained and may be out of date, but still contain useful information.
+  * Developer's Guide ([pdf](http://rosecompiler.org/uploads/ROSE_DeveloperInstructions.pdf))
+  * User Manaual ([pdf](http://rosecompiler.org/uploads/ROSE-UserManual.pdf))
+  * General Tutorials ([pdf](http://rosecompiler.org/uploads/ROSE-Tutorial.pdf))
+  * [Publications](https://github.com/rose-compiler/rose/wiki/Publications)
+  * [Recent News](https://github.com/rose-compiler/rose/wiki/Recent-News)
+
+As a backup, they are also saved at https://github.com/rose-compiler/docs . 
+
 ## Approach
 
 * Cutting-edge research on source- and high-level compiler analysis and optimization algorithms.
@@ -47,20 +63,3 @@ Staff (listed in alphabetical order by last name):
 * Qing Yi
 
 Post-doc: 
-
-## Links
-
- * [ROSE main website](http://rosecompiler.org/)
- * [Publications](https://github.com/rose-compiler/rose/wiki/Publications)
- * [Recent News](https://github.com/rose-compiler/rose/wiki/Recent-News)
- * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
-
-## Community 
-  * The ROSE [Wikibook](https://en.wikibooks.org/wiki/ROSE_Compiler_Framework) is the community editable documentation.
-## Old Resources
-These resources are no longer maintained and may be out of date, but still contain useful information.
-  * Developer's Guide ([pdf](http://rosecompiler.org/uploads/ROSE_DeveloperInstructions.pdf))
-  * User Manaual ([pdf](http://rosecompiler.org/uploads/ROSE-UserManual.pdf))
-  * General Tutorials ([pdf](http://rosecompiler.org/uploads/ROSE-Tutorial.pdf))
-
-As a backup, they are also saved at https://github.com/rose-compiler/docs . 
