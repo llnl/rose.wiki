@@ -11,7 +11,9 @@ ROSE aims to be:
 ## Documentation
 
 Links
- * [ROSE Doxgen API](http://rosecompiler.org/)
+ * ROSE Doxgen API
+     * Main site: http://rosecompiler.org/
+     * Backup site: https://rose-compiler.github.io/
  * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
  * The ROSE [Wikibook](https://en.wikibooks.org/wiki/ROSE_Compiler_Framework) is the community editable documentation.
 
