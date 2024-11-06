@@ -12,7 +12,7 @@ ROSE aims to be:
 
 Links
  * ROSE Doxgen API
-     * Main site: http://rosecompiler.org/
+     * Main site: http://rosecompiler.org/ROSE_HTML_Reference/index.html
      * Backup site: https://rose-compiler.github.io/
  * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
  * The ROSE [Wikibook](https://en.wikibooks.org/wiki/ROSE_Compiler_Framework) is the community editable documentation.
