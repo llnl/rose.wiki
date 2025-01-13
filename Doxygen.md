@@ -16,6 +16,18 @@ This config file contains important information about
 make html, html-am, html-recursive
 
 
+## build
+
+```
+time make -j core
+time make -j install-tools
+
+# not all tutorial tests pass. We only run these that are needed by doxygen for now
+time make -C tutorial charmSupport.out -j
+time make -C docs/Rose/ doxygen_docs
+
+```
+
 ## XML dump
 
 build_tree/docs/Rose/ROSE_WebPages/xml
