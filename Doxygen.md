@@ -5,6 +5,16 @@ ROSE uses Doxygen-style comments to document source codes. HTML reference html f
 
 The doxygen related configurations are stored in  [docs/Rose/rose.cfg.in](https://github.com/rose-compiler/rose/blob/weekly/docs/Rose/rose.cfg.in).
 
+This config file contains important information about 
+* what file suffixes to scan (or ignore) 
+* which folders or files to look at 
+* what type of outputs are needed
+  * call graph
+  * xml dump
+  * dot or svg output
+
+make html, html-am, html-recursive
+
 
 ## XML dump
 
