@@ -2,7 +2,7 @@ ROSE uses Doxygen-style comments to document source codes. HTML reference html f
 
 ## Prerequisites
 
-The set of packages used by our CI/CD pipeline
+The set of packages used by our CI/CD pipeline on Red Hat 8.10
 
 | Software Package                   | Version                                   | Description                                         | Path                                                      |
 |------------------------------------|-------------------------------------------|-----------------------------------------------------|-----------------------------------------------------------|
@@ -11,7 +11,7 @@ The set of packages used by our CI/CD pipeline
 | Flex                               | 2.6.1                                     | A tool for generating scanners (lexical analyzers) | /opt/dev/flex/2.6.1/gcc8ts/release                      |
 | Gettext                            | 0.19                                      | A tool for internationalization and localization    | /opt/dev/gettext/0.19/gcc8ts/release                    |
 | Libtool                            | 2.4.6                                     | A generic library support script                    | /opt/dev/libtool/2.4.6/gcc8ts/release                   |
-| Boost                              | 1.66.0                                    | A collection of C++ libraries for various tasks     | /opt/dev/boost/1.66.0/gcc8ts/release                    |
+| Boost                              | 1.66.0                                    | A collection of C++ libraries for various tasks     | /opt/dev/boost/1.66.0/gcc8ts/release or /usr/include/boost/                    |
 | Doxygen                            | 1.9.8                                     | A documentation generator for C++, C, and other languages | /opt/dev/doxygen/1.9.8/gcc8ts/release                   |
 | Byacc                              | 20170709                                  | A Berkeley Yacc-compatible parser generator         | /opt/dev/byacc/20170709/gcc8ts/release                  |
 | Xapian                             | 1.4.21                                    | An open-source search engine library                 | /opt/dev/xapian/1.4.21/gcc8ts/release                   |
