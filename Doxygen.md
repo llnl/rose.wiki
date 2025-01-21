@@ -17,7 +17,43 @@ The set of packages used by our CI/CD pipeline
 | Xapian                             | 1.4.21                                    | An open-source search engine library                 | /opt/dev/xapian/1.4.21/gcc8ts/release                   |
 | Java Development Kit (JDK)        | 1.8.0_422.b05-2.el8.x86_64               | A software development kit for Java                  | /usr/lib/jvm/java-1.8.0-openjdk-1.8.0.422.b05-2.el8.x86_64 |
 
+environment settings
 
+```
+source /opt/dev/boost/1.66.0/gcc8ts/release/dev.rc
+source /opt/dev/xapian/1.4.21/gcc8ts/release/dev.rc
+source /opt/dev/doxygen/1.9.8/gcc8ts/release/dev.rc
+source /opt/toolsets/ubi8-gcc8-rose.rc
+
+export LD_LIBRARY_PATH=$XAPIAN_HOME/lib:$LD_LIBRARY_PATH
+export JAVA_HOME=$(ls -d /usr/lib/jvm/java-1.8.0-openjdk-1.8.0*)
+export LD_LIBRARY_PATH=$JAVA_HOME/jre/lib/amd64/server/:$LD_LIBRARY_PATH
+export PATH=$JAVA_HOME/bin:$PATH
+```
+
+## configuration and make targets
+
+```
+
+export ROSE_SOURCE="$(pwd)"
+export ROSE_BUILD="$(pwd)/build_tree"
+export ROSE_INSTALL="$(pwd)/install_tree"
+
+
+export config="--with-doxygen=${DOXYGEN_HOME}/bin/doxygen --with-boost=${BOOST_HOME} --enable-boost-version-check=false"
+
+# expands to 
+/workspace/configure --prefix=/workspace/install_tree --with-doxygen=/opt/dev/doxygen/1.9.8/gcc8ts/release/bin/doxygen --with-boost=/opt/dev/boost/1.66.0/gcc8ts/release --enable-boost-version-check=false
+
+
+time make -j${CORE_NUMBERS} core
+time make -j${CORE_NUMBERS} install-tools || exit 1
+#time make -j${CORE_NUMBERS} docs || exit 1
+# not all tutorial tests pass. We only run these that are needed by doxygen for now
+time make -C tutorial charmSupport.out -j${CORE_NUMBERS} || exit 1
+time make -C docs/Rose/ doxygen_docs || (echo "Doxygen_docs failed!" && exit 1)
+
+```
 
 ## rose.cfg.in
 
