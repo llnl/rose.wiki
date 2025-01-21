@@ -6,6 +6,7 @@ The set of packages used by our CI/CD pipeline
 
 | Software Package                   | Version                                   | Description                                         | Path                                                      |
 |------------------------------------|-------------------------------------------|-----------------------------------------------------|-----------------------------------------------------------|
+| GCC                              | 8.5                                       | Compilers                   | /usr/bin/gcc                       |
 | Bison                              | 3.1                                       | A parser generator for C and C++                   | /opt/dev/bison/3.1/gcc8ts/release                       |
 | Flex                               | 2.6.1                                     | A tool for generating scanners (lexical analyzers) | /opt/dev/flex/2.6.1/gcc8ts/release                      |
 | Gettext                            | 0.19                                      | A tool for internationalization and localization    | /opt/dev/gettext/0.19/gcc8ts/release                    |
