@@ -174,6 +174,17 @@ time make -C docs/Rose/ doxygen_docs -j
 
 ```
 
+The Makefile has the following content
+
+```
+doxygen_docs: rose.cfg
+        $(DOXYGEN) rose.cfg
+        if [ "$(DOXYINDEXER)" != "" -a -e ROSE_WebPages/searchdata.xml ]; then  \
+            $(DOXYINDEXER) ROSE_WebPages/searchdata.xml;                        \
+        fi
+```
+
+
 ## XML dump
 
 build_tree/docs/Rose/ROSE_WebPages/xml
