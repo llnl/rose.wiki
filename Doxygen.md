@@ -2,8 +2,9 @@ ROSE uses Doxygen-style comments to document source codes. HTML reference html f
 
 ## Prerequisites
 Use default packages and versions on Red Hat 8.10
-* 
-
+* sudo dnf install doxygen
+* sudo dnf install java-1.8.0-openjdk-devel
+* boost 1.66
 
 Or the set of packages used by our CI/CD pipeline on Red Hat 8.10
 
