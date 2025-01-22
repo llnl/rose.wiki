@@ -52,7 +52,9 @@ export config="--with-doxygen=${DOXYGEN_HOME}/bin/doxygen --with-boost=${BOOST_H
 
 # or default packages
 
-../configure --prefix=/home/liao6/workspace/2.code2doc/rose/install_tree --with-boost=/usr --with-boost-libdir=/usr/lib64
+../configure --prefix=/home/liao6/workspace/2.code2doc/rose/install_tree --with-boost=/usr --with-boost-libdir=/usr/lib64 --disable-binary-analysis
+
+# one binary analysis file may cause hanging in compilation. we can disable binary analysis as a workaround. 
 
 
 time make -j${CORE_NUMBERS} core
