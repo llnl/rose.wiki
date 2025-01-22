@@ -170,7 +170,7 @@ time make -j install-tools
 
 # not all tutorial tests pass. We only run these that are needed by doxygen for now
 time make -C tutorial charmSupport.out -j
-time make -C docs/Rose/ doxygen_docs
+time make -C docs/Rose/ doxygen_docs -j
 
 ```
 
