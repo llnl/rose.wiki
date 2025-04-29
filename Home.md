@@ -16,7 +16,8 @@ Links
      * Backup site: https://rose-compiler.github.io/
  * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
  * The ROSE [Wikibook](https://en.wikibooks.org/wiki/ROSE_Compiler_Framework) is the community editable documentation.
-
+ * DeepWiki Generated Docs, Diagrams https://deepwiki.com/rose-compiler/rose
+     * You can also ask questions regarding the codebase
 Some docs are no longer maintained and may be out of date, but still contain useful information.
   * Developer's Guide ([pdf](http://rosecompiler.org/uploads/ROSE_DeveloperInstructions.pdf))
   * User Manaual ([pdf](http://rosecompiler.org/uploads/ROSE-UserManual.pdf))
