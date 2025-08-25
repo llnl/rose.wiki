@@ -13,20 +13,21 @@ ROSE aims to be:
 ## Documentation
 
 Links
- * ROSE Doxgen API
-     * Main site: http://rosecompiler.org/ROSE_HTML_Reference/index.html
-     * Backup site: https://rose-compiler.github.io/
- * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
- * The ROSE [Wikibook](https://en.wikibooks.org/wiki/ROSE_Compiler_Framework) is the community editable documentation.
- * DeepWiki Generated Docs, Diagrams https://deepwiki.com/rose-compiler/rose
-     * You can also ask questions regarding the codebase
-     * https://deepwiki.com/rose-compiler/rose-full  This version includes generated source files
+* ROSE Doxgen API
+   * Main site: http://rosecompiler.org/ROSE_HTML_Reference/index.html
+   * Backup site: https://rose-compiler.github.io/
+* DeepWiki Generated Docs and Diagrams. You can also ask questions regarding the codebase. 
+   * https://deepwiki.com/rose-compiler/rose
+   * https://deepwiki.com/rose-compiler/rose-full  This version includes generated source files
+* [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
+
 Some docs are no longer maintained and may be out of date, but still contain useful information.
   * Developer's Guide ([pdf](http://rosecompiler.org/uploads/ROSE_DeveloperInstructions.pdf))
   * User Manaual ([pdf](http://rosecompiler.org/uploads/ROSE-UserManual.pdf))
   * General Tutorials ([pdf](http://rosecompiler.org/uploads/ROSE-Tutorial.pdf))
   * [Publications](https://github.com/rose-compiler/rose/wiki/Publications)
   * [Recent News](https://github.com/rose-compiler/rose/wiki/Recent-News)
+  * The ROSE [Wikibook](https://en.wikibooks.org/wiki/ROSE_Compiler_Framework) is the community editable documentation.
 
 As a backup, they are also saved at https://github.com/rose-compiler/docs . 
 
