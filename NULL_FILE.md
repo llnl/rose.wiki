@@ -7,8 +7,11 @@ In the ROSETTA code generation system, the file_id field is initialized with NUL
 Similarly, the physical_file_id field also defaults to NULL_FILE_ID.
 
 
+## gdb 
+
+breakpoints do not catch a place it is set
 ```
-[liao6@tux453 rose-agile]$ gdb -args rose-compiler -c main.c
+$ gdb -args rose-compiler -c main.c
 ...
 For help, type "help".
 Type "apropos word" to search for commands related to "word"...
