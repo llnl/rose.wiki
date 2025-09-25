@@ -133,7 +133,7 @@ Breakpoint 5, Sg_File_Info::post_construction_initialization (this=0x7fffe9b3fc9
 ## Q1
 
 what does (computed) mean in the following context?
-
+```
 (gdb) p ((Sg_File_Info*)(0x7fffe9b3fc90))->display()
 Inside of Sg_File_Info::display() of this pointer = 0x7fffe9b3fc90 
      isTransformation                      = false 
@@ -154,7 +154,7 @@ Inside of Sg_File_Info::display() of this pointer = 0x7fffe9b3fc90
      (computed) physical_line       = 0 
      source_sequence_number         = 0 
 $6 = void
-
+```
 
 ### Answer
 
@@ -163,6 +163,7 @@ In the context of the `Sg_File_Info::display()` output you're showing, "(compute
 Looking at the ROSE codebase, `Sg_File_Info` is the core class that stores source position information for AST nodes. rose-full:5340-5354  The "(computed)" prefix appears in debug output to distinguish between values that are:
 
 1. **Stored directly** as data members (like the classification flags)
+
 2. **Computed on-demand** through getter functions that may perform calculations or lookups
 
 For example, the `(computed) filename = NULL_FILE` indicates that when you call `get_filenameString()` or similar methods, the filename is computed from internal file ID mappings rather than being stored as a string directly. rose-full:5551-5552 
