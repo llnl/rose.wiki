@@ -1,3 +1,12 @@
+Default Initialization
+
+The primary place where NULL_FILE_ID (-2) is set is during the default initialization of Sg_File_Info objects. support.C:2202
+
+In the ROSETTA code generation system, the file_id field is initialized with NULL_FILE_ID as its default value. support.C:2221-2222
+
+Similarly, the physical_file_id field also defaults to NULL_FILE_ID.
+
+
 ```
 [liao6@tux453 rose-agile]$ gdb -args rose-compiler -c main.c
 ...
