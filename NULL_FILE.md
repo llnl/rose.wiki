@@ -62,4 +62,12 @@ Inside of Sg_File_Info::display() of this pointer = 0x7fffe9b3fc90
      (computed) physical_line       = 0 
      source_sequence_number         = 0 
 $4 = void
+
+# now try to catch when the file info object is set to NULL_FILE
+
+(gdb) b Sg_File_Info::set_file_id(int)
+Breakpoint 2 at 0x7ffff3550e05: file Cxx_Grammar.C, line 16410.
+
+(gdb) cond 2 (unsigned long)this==(unsigned long)0x7fffe9b3fc90
+(gdb) r
 ```
