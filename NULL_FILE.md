@@ -113,3 +113,119 @@ Breakpoint 5, Sg_File_Info::post_construction_initialization (this=0x7fffe9b3fc9
 #28 0x0000000000413298 in main (argc=3, argv=0x7fffffffa5e8) at ../../src/rose-compiler.C:37
 
 ```
+
+
+# DeepWiki Q&A with Code Context for Repository: rose-compiler/rose-full
+
+
+## Q1
+
+what does (computed) mean in the following context?
+
+(gdb) p ((Sg_File_Info*)(0x7fffe9b3fc90))->display()
+Inside of Sg_File_Info::display() of this pointer = 0x7fffe9b3fc90 
+     isTransformation                      = false 
+     isCompilerGenerated                   = false 
+     isOutputInCodeGeneration              = true (output in code generator) 
+     isShared                              = false 
+     isFrontendSpecific                    = false 
+     isSourcePositionUnavailableInFrontend = true (source position unavailable in frontend) 
+     isCommentOrDirective                  = false 
+     isToken                               = false 
+     isDefaultArgument                     = false 
+     isImplicitCast                        = false 
+     (computed) filename = NULL_FILE 
+     (computed) line     = 0  column = 0 
+     (computed) physical_file_id    = -2 = NULL_FILE 
+     (internal) physical_file_id    = -2 = NULL_FILE 
+     (internal) physical_file_id    = -2 = NULL_FILE 
+     (computed) physical_line       = 0 
+     source_sequence_number         = 0 
+$6 = void
+
+
+### Answer
+
+In the context of the `Sg_File_Info::display()` output you're showing, "(computed)" indicates that these values are calculated dynamically rather than stored directly as data members in the `Sg_File_Info` object. <cite/>
+
+Looking at the ROSE codebase, `Sg_File_Info` is the core class that stores source position information for AST nodes. rose-full:5340-5354  The "(computed)" prefix appears in debug output to distinguish between values that are:
+
+1. **Stored directly** as data members (like the classification flags)
+2. **Computed on-demand** through getter functions that may perform calculations or lookups
+
+For example, the `(computed) filename = NULL_FILE` indicates that when you call `get_filenameString()` or similar methods, the filename is computed from internal file ID mappings rather than being stored as a string directly. rose-full:5551-5552 
+
+The `(computed) physical_file_id = -2 = NULL_FILE` shows that the physical file ID is being computed, and in this case resolves to the special value `-2` which corresponds to `NULL_FILE_ID`. rose-full:5584-5594 
+
+This design allows ROSE to maintain efficient storage while providing computed access to derived information like filenames (which are looked up from ID-to-name mappings) and physical file positions (which may need to account for preprocessor transformations). rose-full:5568-5577 
+
+## Notes
+
+The "(internal)" labels you see in the same output likely refer to raw stored values, contrasting with the "(computed)" values that may involve additional processing or mapping lookups.
+
+Wiki pages you might want to explore:
+- [Core Architecture (rose-compiler/rose-full)](/wiki/rose-compiler/rose-full#3)
+- [Code Generation and Unparsing (rose-compiler/rose-full)](/wiki/rose-compiler/rose-full#6)
+
+
+### Citations
+
+
+**File:** src/ROSETTA/Grammar/Support.code (L5340-5354)
+
+```text
+          enum classifier
+             {
+               e_transformation                          = 0x1,  /*!< classify as a transformation */
+               e_compiler_generated                      = 0x2,  /*!< classify as compiler generated */
+               e_output_in_code_generation               = 0x4,  /*!< classify as required when generating code in unparser (orthogonal concept to transformation and compiler generated) */
+               e_shared                                  = 0x8,  /*!< classify as a shared IR node (part of evolving support for AST merging) */
+               e_frontend_specific                       = 0x10, /*!< classify as frontend specific (e.g. gnu compatable function from rose_edg_required_macros_and_functions.h) */
+               e_source_position_unavailable_in_frontend = 0x20, /*!< classify as explictly unabailable from front-end */
+               e_comment_or_directive                    = 0x40, /*!< classify as a comment or directive (not a part of the language grammar) */
+               e_token                                   = 0x80, /*!< classify as a token from the parser (not a part of the language grammar) */
+            // DQ (4/24/2013): Added support for default arguments.
+               e_default_argument                        = 0x100,/*!< classify as a default arguement to function call expression */
+            // DQ (4/24/2013): Added support for implicit cast.
+               e_implicit_cast                           = 0x200 /*!< classify as a implicit cast */
+             };
+```
+
+**File:** src/ROSETTA/Grammar/Support.code (L5551-5552)
+
+```text
+          static const std::string& getFilenameFromID( int id );
+          static int getIDFromFilename( std::string filename );
+```
+
+**File:** src/ROSETTA/Grammar/Support.code (L5568-5577)
+
+```text
+       //! Access function for static datamember fileidtoname_map.
+          static std::map<int, std::string> & get_fileidtoname_map();
+       //! Access function for map of file names.
+          static void set_fileidtoname_map(std::map<int, std::string> & X);
+
+        // DQ (2/23/2010): Added static access function for static data members (ROSETTA generates only not statuc access functions).
+       //! Access function for static datamember nametofileid_map.
+         static std::map<std::string, int> & get_nametofileid_map();
+       //! Access function for map of file names.
+         static void set_nametofileid_map(std::map<std::string,int> & X);
+```
+
+**File:** src/ROSETTA/Grammar/Support.code (L5584-5594)
+
+```text
+          enum p_fileflags {
+               COPY_FILE_ID                                 = -1, /*!< default value (equivalent to filename with "COPY") */
+               NULL_FILE_ID                                 = -2, /*!< value equivalent to filename with "NULL_FILE" */
+               TRANSFORMATION_FILE_ID                       = -3, /*!< value for all nodes marked as part of a translation */
+               COMPILER_GENERATED_FILE_ID                   = -4, /*!< value for compiler generated IR nodes (NOT marked for output) */
+               COMPILER_GENERATED_MARKED_FOR_OUTPUT_FILE_ID = -5, /*!< value for compiler generated IR nodes (marked for output, deprecated value) */
+            // MK (8/2/05) : Added new enum value to facilitate interface to maps. If we try
+            //               to retrieve the fileid for a filename which isn't in the map, we return
+            //               BAD_FILE_ID to indicate this.
+               BAD_FILE_ID = -6   /*!< value returned if there is no file id mapped to given filename */
+             };
+```
+
