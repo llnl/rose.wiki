@@ -84,6 +84,14 @@ For example, the following changes will turn on additional features, scan extra 
 * Note: to generate complete xml files of the entire ROSE src folder, you may need to set a top src dir and enable recursive search of Doxygen , instead of listing folders and files one by one
 
 ```
+INPUT      = @top_srcdir@/src
+# many include other file suffix patterns too.
+FILE_PATTERNS = *.cpp *.h *.c *.C *.hpp  
+RECURSIVE  = YES
+```
+
+
+```
 diff --git a/docs/Rose/rose.cfg.in b/docs/Rose/rose.cfg.in
 index 3697ebff6..4a3e75dbf 100644
 --- a/docs/Rose/rose.cfg.in
