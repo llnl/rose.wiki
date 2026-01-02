@@ -81,6 +81,7 @@ This config file contains important information about
 make html, html-am, html-recursive
 
 For example, the following changes will turn on additional features, scan extra .C files
+* Note: to generate complete xml files of the entire ROSE src folder, you may need to set a top src dir and enable recursive search of Doxygen , instead of listing folders and files one by one
 
 ```
 diff --git a/docs/Rose/rose.cfg.in b/docs/Rose/rose.cfg.in
