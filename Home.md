@@ -14,8 +14,7 @@ ROSE aims to be:
 
 Links
 * ROSE Doxgen API
-   * Main site: http://rosecompiler.org/ROSE_HTML_Reference/index.html
-   * Backup site: https://rose-compiler.github.io/
+   * Main site: https://rose-compiler.github.io/
 * DeepWiki Generated Docs and Diagrams. You can also ask questions regarding the codebase. 
    * https://deepwiki.com/rose-compiler/rose
    * https://deepwiki.com/rose-compiler/rose-full  This version includes generated source files
