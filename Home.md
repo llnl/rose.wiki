@@ -17,7 +17,7 @@ Links
    * Main site: https://rose-compiler.github.io/
 * DeepWiki Generated Docs and Diagrams. You can also ask questions regarding the codebase. 
    * https://deepwiki.com/rose-compiler/rose
-   * https://deepwiki.com/rose-compiler/rose-full  This version includes generated source files
+   * https://deepwiki.com/rose-compiler/build-artifacts-for-rose  This version includes generated source files
 * [FAQ](https://github.com/rose-compiler/rose/wiki/FAQ)
 
 Some docs are no longer maintained and may be out of date, but still contain useful information.
