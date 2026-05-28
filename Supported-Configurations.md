@@ -25,7 +25,7 @@ ROSE is in use and supported on the following:
 
 ### Known Working Combinations
 * CentOS 7 - GCC 7.4 - Boost 1.67
-* Ubuntu 18.04 - GCC 7.4 - Boost 1.65.1 -- [Binary Available](https://github.com/rose-compiler/rose/wiki/Install-Using-apt-get)
+* Ubuntu 18.04 - GCC 7.4 - Boost 1.65.1 -- [Binary Available](https://github.com/llnl/rose/wiki/Install-Using-apt-get)
 
 # Upcoming
 Support for these system configurations is in progress.

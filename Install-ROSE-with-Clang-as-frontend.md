@@ -104,7 +104,7 @@ export LD_LIBRARY_PATH=$ROSE_PATH/lib:$LD_LIBRARY_PATH
 export LIBRARY_PATH=$ROSE_PATH/lib:$LIBRARY_PATH
 
 mkdir -p $ROSE_BUILD
-git clone -b develop https://github.com/rose-compiler/rose.git $ROSE_SRC
+git clone -b develop https://github.com/llnl/rose.git $ROSE_SRC
 cd $ROSE_SRC
 ./build
 cd $ROSE_BUILD
@@ -119,7 +119,7 @@ make install-core
 
 After building ROSE with Clang and setting up the environment variables, the following code could be executed to compile a program `foo.c`.
 As usual, other compilation parameters may be used accordingly.
-Clang frontend hasn't been fully supported in ROSE. Please check the latest source code of Clang module in ROSE [here](https://github.com/rose-compiler/rose/tree/develop/src/frontend/CxxFrontend/Clang).
+Clang frontend hasn't been fully supported in ROSE. Please check the latest source code of Clang module in ROSE [here](https://github.com/llnl/rose/tree/develop/src/frontend/CxxFrontend/Clang).
 
 ```bash
 rose-compiler foo.c

@@ -1,7 +1,7 @@
 In this tutorial, we show how to build ROSE Compiler on CentOS 8. These instructions were tested using Docker (docker run -ti centos:8). This tutorial is restricted to installing ROSE for C/C++ and binaries. This tutorial shows using the release branch of ROSE which undergoes extensive testing though is updated infrequently. If you want the latest version of rose you should use the develop branch which can be updated multiple times per day but undergoes more limited testing.
 
 # yum Installation
-You can follow the [Install Using yum](https://github.com/rose-compiler/rose/wiki/Install-Using-yum) instructions to install pre-built binaries for CentOS 8, without building from source files.  
+You can follow the [Install Using yum](https://github.com/llnl/rose/wiki/Install-Using-yum) instructions to install pre-built binaries for CentOS 8, without building from source files.  
 
 # From source code
 The following code section shows all the command required to install ROSE, we will go into more detail in the following sections. If you are not running as root in a docker image do not forget to add `sudo` to the yum lines in order to install dependencies. Finally, you only need the last line if you interested into one of the ROSE's tool maintained internally.
@@ -22,7 +22,7 @@ export NUM_PROCESSORS=10 #Assume 16gb of RAM
 
 #Download ROSE ------------------------------------------------------------------
 mkdir -p ${ROSE_HOME}
-git clone -b release https://github.com/rose-compiler/rose.git ${ROSE_HOME}/src
+git clone -b release https://github.com/llnl/rose.git ${ROSE_HOME}/src
 cd ${ROSE_HOME}/src
 ./build
 
@@ -54,7 +54,7 @@ yum install -y \
 	gcc gcc-c++ \
         boost-devel
 ```
-If your system does not have the prerequisites for ROSE they can be set up with the commands above. Full dependency information can be found at [Software Dependencies](https://github.com/rose-compiler/rose/wiki/Software-Dependencies)
+If your system does not have the prerequisites for ROSE they can be set up with the commands above. Full dependency information can be found at [Software Dependencies](https://github.com/llnl/rose/wiki/Software-Dependencies)
 ```
 export ROSE_HOME=/path/to/ROSE/HOME
 export NUM_PROCESSORS=10 #Assume 16gb of RAM
@@ -64,9 +64,9 @@ ROSE_HOME is the location ROSE will be installed. NUM_PROCESSORS is used in the 
 ### Download ROSE
 ```
 mkdir -p ${ROSE_HOME}
-git clone -b release https://github.com/rose-compiler/rose.git ${ROSE_HOME}/src
+git clone -b release https://github.com/llnl/rose.git ${ROSE_HOME}/src
 ```
-ROSE is distributed on [GitHub](https://github.com/rose-compiler/rose). Use the release branch for a more stable experience. Other versions of ROSE (include latest development) are available via tagged commits or the develop branch.
+ROSE is distributed on [GitHub](https://github.com/llnl/rose). Use the release branch for a more stable experience. Other versions of ROSE (include latest development) are available via tagged commits or the develop branch.
 ```
 cd ${ROSE_HOME}/src
 ./build

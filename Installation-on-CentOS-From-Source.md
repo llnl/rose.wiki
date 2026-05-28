@@ -56,7 +56,7 @@ export BOOST_ROOT="${PREFIX}/boost/1_67_0/install"
 #Download ROSE ------------------------------------------------------------------
 cd "${PREFIX}"
 mkdir -p rose/build rose/install
-git clone -b release https://github.com/rose-compiler/rose.git rose/src
+git clone -b release https://github.com/llnl/rose.git rose/src
 
 cd rose/src
 ./build
@@ -87,7 +87,7 @@ yum install -y \
         flex bison ghostscript byacc \
 	gcc gcc-c++
 ``` 
-If your system does not have the basic prerequisites for ROSE, C++ compiler and Boost, they can be set up with the commands above. Full dependency information can be found at [Software Dependencies](https://github.com/rose-compiler/rose/wiki/Software-Dependencies)
+If your system does not have the basic prerequisites for ROSE, C++ compiler and Boost, they can be set up with the commands above. Full dependency information can be found at [Software Dependencies](https://github.com/llnl/rose/wiki/Software-Dependencies)
 ```
 export PREFIX=/path/to/rose/home
 export NUM_PROCESSORS=10 #Assume 16gb of RAM
@@ -150,9 +150,9 @@ Set up appropriate environment variables for ROSE to find Boost.
 ```
 cd "${PREFIX}"
 mkdir -p rose/build rose/install
-git clone -b release https://github.com/rose-compiler/rose.git rose/src
+git clone -b release https://github.com/llnl/rose.git rose/src
 ```
-ROSE is distributed on [GitHub](https://github.com/rose-compiler/rose). Use the release branch for a more stable experience. Other versions of ROSE (include latest development) are available via tagged commits or the develop branch.
+ROSE is distributed on [GitHub](https://github.com/llnl/rose). Use the release branch for a more stable experience. Other versions of ROSE (include latest development) are available via tagged commits or the develop branch.
 
 ```
 cd rose/src

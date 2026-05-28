@@ -5,7 +5,7 @@ sudo add-apt-repository ppa:rosecompiler/rose-development # Replace rose-develop
 sudo apt-get install rose
 sudo apt-get install rose-tools # Optional: Installs ROSE tools in addition to ROSE Core
 ```
-See [below](https://github.com/rose-compiler/rose/wiki/Install-Using-apt-get#using-behind-firewall) for additional instructions when installing behind some firewalls like at LLNL.
+See [below](https://github.com/llnl/rose/wiki/Install-Using-apt-get#using-behind-firewall) for additional instructions when installing behind some firewalls like at LLNL.
 
 ### GCC and Boost
 This package uses the default system version of GCC and Boost which for Ubuntu 18.04 is GCC 7 and Boost 1_65_1 and for Ubuntu 20.04 is GCC 9 and Boost 1_71_0.

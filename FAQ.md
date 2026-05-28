@@ -340,7 +340,7 @@ are thankful to their liberal research license.
 
 ### Cannot download the EDG binary tar ball
 
-Information about obtaining EDG is located in [EDG Installation Instructions](https://github.com/rose-compiler/rose/wiki/EDG-Installation-Instructions).
+Information about obtaining EDG is located in [EDG Installation Instructions](https://github.com/llnl/rose/wiki/EDG-Installation-Instructions).
 
 ### How to access EDG or EDG-SAGE connection code?
 
@@ -441,7 +441,7 @@ SgLocatedNode * SageInterface::ensureBasicBlockAsParent (SgStatement *s)
 
 It is called preprocessing info. within ROSE's AST. They are attached before, after, or within a nearby AST node (only the one with source location information.)
 
-An example translator is provided to traverse the input code's AST and dump information about the found preprocessing information. The source code of this translator is [here](https://github.com/rose-compiler/rose/blob/master/exampleTranslators/defaultTranslator/preprocessingInfoDumper.C).
+An example translator is provided to traverse the input code's AST and dump information about the found preprocessing information. The source code of this translator is [here](https://github.com/llnl/rose/blob/master/exampleTranslators/defaultTranslator/preprocessingInfoDumper.C).
 
 To use the translator:
 ```
@@ -556,7 +556,7 @@ std::vector< SgExpression * > 	SageInterface::get_C_array_dimensions (const SgAr
 // 	Get the element type of an array. 
  SgType * 	SageInterface::getArrayElementType (SgType *t)
 ```
-Some example code using these functions can be found [here](https://github.com/rose-compiler/rose-develop/blob/master/src/midend/programTransformation/ompLowering/omp_lowering.cpp)
+Some example code using these functions can be found [here](https://github.com/llnl/rose-develop/blob/master/src/midend/programTransformation/ompLowering/omp_lowering.cpp)
 
 For example, void linearizeArrayAccess(SgPntrArrRefExp* top_array_ref) rewrites array reference using multiple-dimension subscripts to a reference using one-dimension subscripts:
 
@@ -920,7 +920,7 @@ If the original compiler used by you implicitly include or link anything, you ma
 
 The ROSE outliner has an option to output the generated function into a new file.
 
-https://github.com/rose-compiler/rose/blob/master/src/midend/programTransformation/astOutlining/Outliner.hh
+https://github.com/llnl/rose/blob/master/src/midend/programTransformation/astOutlining/Outliner.hh
 ```
 ...
 // Generate the outlined function into a separated new source file
@@ -1067,10 +1067,10 @@ ROSE has various binary disassemblers (x86, ARM, MIPS, PowerPC) that, like sourc
 ### git clone returns error: SSL certificate problem?
 Symptom:
 ```
-git clone https://github.com/rose-compiler/rose.git
+git clone https://github.com/llnl/rose.git
 Cloning into rose...
 error: SSL certificate problem, verify that the CA cert is OK. Details:
-error:14090086:SSL routines:SSL3_GET_SERVER_CERTIFICATE:certificate verify failed while accessing https://github.com/rose-compiler/rose.git/info/refs
+error:14090086:SSL routines:SSL3_GET_SERVER_CERTIFICATE:certificate verify failed while accessing https://github.com/llnl/rose.git/info/refs
 
 fatal: HTTP request failed
 ```

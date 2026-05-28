@@ -1,7 +1,7 @@
 ## ROSE Core Developer
 
 Update, extend, or repair ROSE Core.   Will need to:
-* [Set up ROSE](https://github.com/rose-compiler/rose/wiki/How-to-Set-Up-ROSE)
+* [Set up ROSE](https://github.com/llnl/rose/wiki/How-to-Set-Up-ROSE)
 
 ### More Info
  * ROSE Library API Doxygen docs: [html](http://rosecompiler.org/ROSE_HTML_Reference/index.html)

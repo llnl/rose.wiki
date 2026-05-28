@@ -68,7 +68,7 @@ time make -C docs/Rose/ doxygen_docs || (echo "Doxygen_docs failed!" && exit 1)
 
 ## rose.cfg.in
 
-The doxygen related configurations are stored in  [docs/Rose/rose.cfg.in](https://github.com/rose-compiler/rose/blob/weekly/docs/Rose/rose.cfg.in).
+The doxygen related configurations are stored in  [docs/Rose/rose.cfg.in](https://github.com/llnl/rose/blob/weekly/docs/Rose/rose.cfg.in).
 
 This config file contains important information about 
 * what file suffixes to scan (or ignore) 

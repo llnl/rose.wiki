@@ -127,7 +127,7 @@ Breakpoint 5, Sg_File_Info::post_construction_initialization (this=0x7fffe9b3fc9
 ```
 
 
-# DeepWiki Q&A with Code Context for Repository: rose-compiler/rose-full
+# DeepWiki Q&A with Code Context for Repository: rose-compiler/build-artifacts-for-rose
 
 
 ## Q1
@@ -160,25 +160,25 @@ $6 = void
 
 In the context of the `Sg_File_Info::display()` output you're showing, "(computed)" indicates that these values are calculated dynamically rather than stored directly as data members in the `Sg_File_Info` object. <cite/>
 
-Looking at the ROSE codebase, `Sg_File_Info` is the core class that stores source position information for AST nodes. rose-full:5340-5354  The "(computed)" prefix appears in debug output to distinguish between values that are:
+Looking at the ROSE codebase, `Sg_File_Info` is the core class that stores source position information for AST nodes. build-artifacts-for-rose:5340-5354  The "(computed)" prefix appears in debug output to distinguish between values that are:
 
 1. **Stored directly** as data members (like the classification flags)
 
 2. **Computed on-demand** through getter functions that may perform calculations or lookups
 
-For example, the `(computed) filename = NULL_FILE` indicates that when you call `get_filenameString()` or similar methods, the filename is computed from internal file ID mappings rather than being stored as a string directly. rose-full:5551-5552 
+For example, the `(computed) filename = NULL_FILE` indicates that when you call `get_filenameString()` or similar methods, the filename is computed from internal file ID mappings rather than being stored as a string directly. build-artifacts-for-rose:5551-5552 
 
-The `(computed) physical_file_id = -2 = NULL_FILE` shows that the physical file ID is being computed, and in this case resolves to the special value `-2` which corresponds to `NULL_FILE_ID`. rose-full:5584-5594 
+The `(computed) physical_file_id = -2 = NULL_FILE` shows that the physical file ID is being computed, and in this case resolves to the special value `-2` which corresponds to `NULL_FILE_ID`. build-artifacts-for-rose:5584-5594 
 
-This design allows ROSE to maintain efficient storage while providing computed access to derived information like filenames (which are looked up from ID-to-name mappings) and physical file positions (which may need to account for preprocessor transformations). rose-full:5568-5577 
+This design allows ROSE to maintain efficient storage while providing computed access to derived information like filenames (which are looked up from ID-to-name mappings) and physical file positions (which may need to account for preprocessor transformations). build-artifacts-for-rose:5568-5577 
 
 ## Notes
 
 The "(internal)" labels you see in the same output likely refer to raw stored values, contrasting with the "(computed)" values that may involve additional processing or mapping lookups.
 
 Wiki pages you might want to explore:
-- [Core Architecture (rose-compiler/rose-full)](/wiki/rose-compiler/rose-full#3)
-- [Code Generation and Unparsing (rose-compiler/rose-full)](/wiki/rose-compiler/rose-full#6)
+- [Core Architecture (rose-compiler/build-artifacts-for-rose)](/wiki/rose-compiler/build-artifacts-for-rose#3)
+- [Code Generation and Unparsing (rose-compiler/build-artifacts-for-rose)](/wiki/rose-compiler/build-artifacts-for-rose#6)
 
 
 ### Citations

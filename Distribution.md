@@ -1,5 +1,5 @@
 # Licensing
-ROSE is distributed under a [**modified BSD license**](https://raw.githubusercontent.com/rose-compiler/rose/release/COPYRIGHT).
+ROSE is distributed under a [**modified BSD license**](https://raw.githubusercontent.com/llnl/rose/refs/heads/weekly/LICENSE).
 
 # Source code on GitHub
 
@@ -8,18 +8,18 @@ ROSE can be downloaded with standard Git commands.
 
 ## Release Branch (recommended)
 
-Once every few months the development branch goes through extensive testing process. If successful a release is pushed to the ["release" branch](https://github.com/rose-compiler/rose) on GitHub.
+Once every few months the development branch goes through extensive testing process. If successful a release is pushed to the ["release" branch](https://github.com/llnl/rose) on GitHub.
 
 ```
-git clone -b release https://github.com/rose-compiler/rose
+git clone -b release https://github.com/llnl/rose
 ```
 
 ## Development Branch
 
-This [branch](https://github.com/rose-compiler/rose/tree/develop) undergoes a limited amount of testing and is intended for those users that require the latest bleeding edge versions and aren't afraid to get their hands dirty in source code. The "limited" testing includes running more than 50,000 tests on numerous operating systems and backend compilers for approximately three hours.
+This [branch](https://github.com/llnl/rose/tree/develop) undergoes a limited amount of testing and is intended for those users that require the latest bleeding edge versions and aren't afraid to get their hands dirty in source code. The "limited" testing includes running more than 50,000 tests on numerous operating systems and backend compilers for approximately three hours.
 
 ```
-git clone -b develop https://github.com/rose-compiler/rose
+git clone -b develop https://github.com/llnl/rose
 ```
 
 ## Tagged Version
@@ -28,5 +28,5 @@ Each time a version of the development branch is released it receives a tag. Thi
 
 
 ```
-git clone -b v0.9.11.107 develop https://github.com/rose-compiler/rose
+git clone -b v2.0.0 develop https://github.com/llnl/rose
 ```

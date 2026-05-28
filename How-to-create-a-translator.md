@@ -17,7 +17,7 @@ Get familiar with the ASTs before and after your translation. So you know for su
 
 The best way is to prepare simplest sample codes and carefully examine the whole dot graphs of them.
 
-More details for visualize AST are available at [How to visualize AST](https://github.com/rose-compiler/rose/wiki/How-to-visualize-AST).
+More details for visualize AST are available at [How to visualize AST](https://github.com/llnl/rose/wiki/How-to-visualize-AST).
 
 ## Identity Translator
 

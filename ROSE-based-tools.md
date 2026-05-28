@@ -16,7 +16,7 @@
 
 Binary analysis tools all show a Unix-style man page when invoked with "--help". This list gives the location of the tool and a brief description of what it does. The locations are:
 
-* ROSE: You can find the source code for the tool in the ROSE repository, usually in the [projects/BinaryAnalysisTools](https://github.com/rose-compiler/rose/tree/release/projects/BinaryAnalysisTools) directory.
+* ROSE: You can find the source code for the tool in the ROSE repository, usually in the [projects/BinaryAnalysisTools](https://github.com/llnl/rose/tree/release/projects/BinaryAnalysisTools) directory.
 * Megachiropteran: these tools are available to collaborators and are mostly useful for debugging. They can be found at Livermore Computing's [BitBucket](https://lc.llnl.gov/bitbucket/projects/BAT/repos/bat-source/browse). BTW, megachiropteran means "big BAT" and "BAT" stands for "binary analysis tool". It also has the distinction of being one half of the most complex common anagram pair in the English language (I'll leave it to you to find the other word, which is much more common than megachiropteran).
 
 | __Name__ | __Location__ | __Purpose__ |
@@ -334,7 +334,7 @@ void foo()
 
 ### Using Annotations
 
-Annotation files provide additional program information which is traditionally hard for compilers to extract, such as aliasing, side effect information. Multiple annotations files can be loaded in one command line Example annotation files are https://github.com/rose-compiler/rose-develop/blob/master/projects/autoParallelization/tests/floatArray.annot and https://github.com/rose-compiler/rose-develop/blob/master/projects/autoParallelization/tests/funcs.annot .
+Annotation files provide additional program information which is traditionally hard for compilers to extract, such as aliasing, side effect information. Multiple annotations files can be loaded in one command line Example annotation files are https://github.com/llnl/rose-develop/blob/master/projects/autoParallelization/tests/floatArray.annot and https://github.com/llnl/rose-develop/blob/master/projects/autoParallelization/tests/funcs.annot .
 
 To use annotation files:
 
@@ -406,8 +406,8 @@ This tool will move variable declarations to their innermost possible used scope
 
 * For a single use place, move to the innermost scope.
 * For the case of multiple uses, we may need to duplicate the declarations and move to two scopes if there is no variable reuse in between, otherwise, we move the declaration into the innermost common scope of the multiple uses.
-* source code: https://github.com/rose-compiler/rose-develop/blob/master/tests/nonsmoke/functional/roseTests/astInterfaceTests/moveDeclarationToInnermostScope.C
-* tests: make move_diff_check defined in https://github.com/rose-compiler/rose-develop/blob/master/tests/nonsmoke/functional/roseTests/astInterfaceTests/Makefile.am
+* source code: https://github.com/llnl/rose-develop/blob/master/tests/nonsmoke/functional/roseTests/astInterfaceTests/moveDeclarationToInnermostScope.C
+* tests: make move_diff_check defined in https://github.com/llnl/rose-develop/blob/master/tests/nonsmoke/functional/roseTests/astInterfaceTests/Makefile.am
 
 ## User Instructions
 

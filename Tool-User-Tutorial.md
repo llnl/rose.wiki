@@ -1,7 +1,7 @@
 The purpose of this tutorial is to show user the basic components of running ROSE based tools. This tutorial will look at analysis and transformation tools. 
 # Initial Setup
 ### ROSE Setup
-The first step to running any ROSE based tool is to install ROSE core. Instructions on how to do this can be found on [How to Set Up ROSE](https://github.com/rose-compiler/rose/wiki/How-to-Set-Up-ROSE).
+The first step to running any ROSE based tool is to install ROSE core. Instructions on how to do this can be found on [How to Set Up ROSE](https://github.com/llnl/rose/wiki/How-to-Set-Up-ROSE).
 ### Install Tool
 To build and install the tools navigate to `${ROSE_BUILD}/tools` and run `make install`. This will run the install process for a few different tools including the ones this tutorial will cover.
 ### Environment Setup
